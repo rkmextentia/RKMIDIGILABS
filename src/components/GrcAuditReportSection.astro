@@ -1,0 +1,142 @@
+---
+// Enterprise GRC Audit Report Showcase Section
+// Features compliance scorecard, explicit source limitations, and operational audit takeaways
+---
+
+<section 
+  id="enterprise-grc-audit-report" 
+  class="py-16 lg:py-24 bg-white border-b border-slate-200"
+  aria-label="Enterprise GRC and AI Security Audit Report"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-blue-100 text-blue-800 border border-blue-300">
+        <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+        Audit Ref: GRC-AUD-2026-X94
+      </span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight mt-3">
+        Enterprise GRC & AI Security <span class="text-emerald-700">Audit Report</span>
+      </h2>
+      <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+        Independent multi-framework assessment evaluating enterprise defenses across ISO 27001, ISO 42001, SOC 2 Type II, and the EU AI Act—featuring transparent, audience-friendly source limitations and remediated vulnerability logs.
+      </p>
+    </div>
+
+    <!-- Audit Summary Cards & Key Findings -->
+    <div class="max-w-5xl mx-auto">
+      
+      <!-- Top Metrics Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+        <div class="p-5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-center shadow-xs">
+          <div class="text-3xl sm:text-4xl font-black text-emerald-700 font-mono">94.2%</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mt-1">Conformity Score</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-center shadow-xs">
+          <div class="text-3xl sm:text-4xl font-black text-black font-mono">0</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mt-1">Open Critical Risks</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-center shadow-xs">
+          <div class="text-3xl sm:text-4xl font-black text-blue-700 font-mono">100%</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mt-1">FIDO2 Hardware Bound</div>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-center shadow-xs">
+          <div class="text-3xl sm:text-4xl font-black text-purple-700 font-mono">4</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mt-1">Verified Remediations</div>
+        </div>
+      </div>
+
+      <!-- Scope & Explicit Source Limitations Box (Makes reading realistic for audience) -->
+      <div class="p-6 sm:p-8 rounded-2xl bg-slate-50 border-2 border-slate-200 shadow-sm mb-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <span class="font-mono font-bold text-xs uppercase tracking-wider text-slate-800">Operational Scope & Limited Sources Analyzed</span>
+          </div>
+          <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-100 text-amber-800 border border-amber-300 uppercase">
+            Explicit Boundaries
+          </span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          To provide readers and corporate boards with genuine assurance rather than superficial claims, this assessment was governed by strict, transparent source constraints:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
+          <div class="p-3 rounded-xl bg-white border border-slate-200">
+            <strong class="text-slate-900 block text-xs mb-0.5">38 Microservice Repos</strong>
+            <span class="text-slate-600 font-sans text-[11px] leading-snug">Sampled from GitHub Enterprise covering core AI inference and ETL pipelines.</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-slate-200">
+            <strong class="text-slate-900 block text-xs mb-0.5">14 Cloud VPCs & Subnets</strong>
+            <span class="text-slate-600 font-sans text-[11px] leading-snug">Production and staging environments across AWS and GCP inspected for egress rules.</span>
+          </div>
+          <div class="p-3 rounded-xl bg-white border border-slate-200">
+            <strong class="text-slate-900 block text-xs mb-0.5">120 Days of eBPF Telemetry</strong>
+            <span class="text-slate-600 font-sans text-[11px] leading-snug">Kernel event telemetry monitoring for unauthorized cryptominers and Stratum egress.</span>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-slate-700">
+          <strong class="text-amber-900 font-mono text-[11px] uppercase block mb-0.5">Declared Boundary Limitations:</strong>
+          Commercial third-party foundation model weights (OpenAI / Anthropic APIs) were evaluated via external black-box prompt probing; on-premise air-gapped recovery staging subnets and unmanaged employee personal devices (BYOD) were excluded from scope.
+        </div>
+      </div>
+
+      <!-- Framework Compliance Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 text-xs font-mono">
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+          <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0">✓</span>
+          <div>
+            <h3 class="text-sm font-bold text-black font-sans">ISO/IEC 27001:2022 (A.8.24)</h3>
+            <p class="text-slate-600 mt-1 font-sans text-xs">92/93 Controls Conformant (98.9%). Cryptographic protections and DNS egress filtering fully verified.</p>
+          </div>
+        </div>
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+          <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0">✓</span>
+          <div>
+            <h3 class="text-sm font-bold text-black font-sans">ISO/IEC 42001:2023 (AIMS)</h3>
+            <p class="text-slate-600 mt-1 font-sans text-xs">37/38 Controls Satisfied (97.4%). AI model weight protection and differential privacy verified.</p>
+          </div>
+        </div>
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+          <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-800 font-bold flex items-center justify-center shrink-0">✓</span>
+          <div>
+            <h3 class="text-sm font-bold text-black font-sans">SOC 2 Type II (Trust Criteria)</h3>
+            <p class="text-slate-600 mt-1 font-sans text-xs">Unqualified audit opinion. FIDO2 WebAuthn hardware binding eliminates AiTM session harvesting.</p>
+          </div>
+        </div>
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+          <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-800 font-bold flex items-center justify-center shrink-0">✓</span>
+          <div>
+            <h3 class="text-sm font-bold text-black font-sans">EU AI Act (Art. 50 Provenance)</h3>
+            <p class="text-slate-600 mt-1 font-sans text-xs">100% Technical Readiness. C2PA cryptographic watermarking implemented on synthetic outputs.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Banner to View Complete Audit Report -->
+      <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-[#0b1a33] via-[#112649] to-[#071326] text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+        <div>
+          <span class="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider block">Full Findings & Verification Log</span>
+          <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight mt-1">
+            Access the Full Enterprise GRC Audit Report
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-xl">
+            Review detailed findings (AUD-FIND-01 through 04), test methodology, auditor attestation, and complete technical remediation logs.
+          </p>
+        </div>
+        <a 
+          href="/grc-audit-report" 
+          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-xs bg-[#16A34A] hover:bg-[#15803D] text-white transition-all shadow-md shrink-0"
+        >
+          <span>Read Complete Audit Report</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</section>

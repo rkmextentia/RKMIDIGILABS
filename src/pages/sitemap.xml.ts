@@ -8,6 +8,7 @@ export async function GET(context: APIContext) {
   const staticPages = [
     '',
     '/threat-research/',
+    '/grc-audit-report/',
     '/courses/',
     '/courses/iso-42001-lead-implementer-masterclass/',
     '/courses/eu-ai-act-technical-compliance-risk-assessment/',
@@ -32,7 +33,7 @@ export async function GET(context: APIContext) {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allUrls.map(url => `  <url>
     <loc>${baseUrl}${url}</loc>
-    <changefreq>${url === '' || url.startsWith('/threat-research') || url.startsWith('/courses') || url.startsWith('/specialised') || url.startsWith('/corporate') ? 'daily' : 'weekly'}</changefreq>
+    <changefreq>${url === '' || url.startsWith('/threat-research') || url.startsWith('/grc-audit-report') || url.startsWith('/courses') || url.startsWith('/specialised') || url.startsWith('/corporate') ? 'daily' : 'weekly'}</changefreq>
     <priority>${url === '' ? '1.0' : url.startsWith('/threat-research') || url.startsWith('/courses') || url.startsWith('/certifications') ? '0.95' : url.startsWith('/specialised') || url.startsWith('/corporate') || url.startsWith('/case-studies') ? '0.9' : url.startsWith('/blog/') ? '0.85' : '0.8'}</priority>
   </url>`).join('\n')}
 </urlset>`;
