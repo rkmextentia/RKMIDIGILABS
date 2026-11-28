@@ -5,6 +5,8 @@ import YouTubeEmbed from '../components/YouTubeEmbed.astro';
 import PostCard from '../components/PostCard.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import SecuralSystemToolbar from '../components/SecuralSystemToolbar.astro';
+import CyberThreatsSection from '../components/CyberThreatsSection.astro';
+import WebsiteOwnerDossier from '../components/WebsiteOwnerDossier.astro';
 import { getCollection } from 'astro:content';
 
 const allPosts = (await getCollection('blog')).filter(p => p.data.published !== false);
@@ -272,6 +274,9 @@ const recentPosts = sortedPosts.filter(p => p.id !== featuredPost?.id).slice(0, 
     </div>
   </section>
 
+  <!-- GRC & Cyberattacks Threat Intelligence Matrix: Data Espionage, Account Takeover, Indirect Sourcing, Cryptojacking & Social Media Vectors -->
+  <CyberThreatsSection />
+
   <!-- Featured "Dispatch of the Day" Section -->
   {featuredPost && (
     <section id="home-featured-section" data-slug={featuredPost.slug} class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
@@ -419,6 +424,9 @@ const recentPosts = sortedPosts.filter(p => p.id !== featuredPost?.id).slice(0, 
       </div>
     </div>
   </section>
+
+  <!-- Official Website Owner Dossier & Executive Governance Registry (Complete Proper Ordered List) -->
+  <WebsiteOwnerDossier />
 
   <!-- Recent Blog Articles & Video Episodes -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
