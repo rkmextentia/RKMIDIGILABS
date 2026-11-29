@@ -10,6 +10,13 @@ Disallow: /admin/
 Disallow: /dashboard/
 Disallow: /api/
 
+User-agent: Googlebot-Image
+Allow: /images/
+Allow: /
+
+User-agent: Googlebot-Mobile
+Allow: /
+
 User-agent: Bingbot
 Allow: /
 Disallow: /admin/
@@ -23,6 +30,15 @@ User-agent: LinkedInBot
 Allow: /
 
 User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: YandexBot
 Allow: /
 
 Sitemap: https://rkmidigilabs.vercel.app/sitemap.xml

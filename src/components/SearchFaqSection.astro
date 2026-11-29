@@ -1,0 +1,117 @@
+---
+// FAQ and Search Visibility Section with Google-compliant FAQPage Structured Data
+// Enhances SERP visibility with rich snippet accordion dropdowns on Google Search
+
+const faqs = [
+  {
+    question: "What is the official URL of RKMIDIGILABS?",
+    answer: "The official live production platform of RKMIDIGILABS is https://rkmidigilabs.vercel.app. All official regulatory toolkits, Enterprise GRC Audit Reports, Academy courses, and verified video dispatches are canonically published under this verified address."
+  },
+  {
+    question: "What is the RKMIDIGILABS Enterprise GRC Audit Report?",
+    answer: "The RKMIDIGILABS Enterprise GRC Audit Report (Reference: GRC-AUD-2026-X94) is an authoritative multi-framework evaluation assessing 94.2% compliance across ISO/IEC 27001:2022, ISO/IEC 42001:2023 (AIMS), SOC 2 Type II, and the EU AI Act. It details concrete source limits (38 repositories, 14 cloud VPCs, 120 days of eBPF logs, 4 AI models) and verified vulnerability remediations."
+  },
+  {
+    question: "How does RKMIDIGILABS support EU AI Act and ISO 42001 compliance?",
+    answer: "RKMIDIGILABS delivers end-to-end technical governance: Annex III high-risk AI system classifications, Fundamental Rights Impact Assessments (FRIA), Article 50 C2PA cryptographic watermarking verification, and ISO/IEC 42001 AI Management System (AIMS) audit implementation."
+  },
+  {
+    question: "How does RKMIDIGILABS defend against data espionage, model theft, and cryptojacking?",
+    answer: "Our practice engineers active countermeasures against advanced threat vectors: hardware-enforced Trusted Execution Environments (TEEs) against AI model weight theft, Linux kernel eBPF sensors detecting low-and-slow cryptominers in Kubernetes, and FIDO2 WebAuthn hardware binding against AiTM reverse-proxy session hijacks."
+  },
+  {
+    question: "What corporate training and certification tracks are offered?",
+    answer: "RKMIDIGILABS Academy provides specialized cohorts including IAPP Certified Artificial Intelligence Governance Professional (AIGP) bootcamps, ISO 42001 Lead Implementer workshops, and hands-on AI red-teaming courses with continuing professional education (CPE) credits."
+  },
+  {
+    question: "How can enterprise teams contact RKMIDIGILABS for advisory engagements?",
+    answer: "Enterprise leaders and CISOs can initiate advisory engagements directly by contacting rkmvedant@gmail.com, calling +91 9371650121, or visiting the official inquiry portal at https://rkmidigilabs.vercel.app/contact."
+  }
+];
+
+const jsonLdFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://rkmidigilabs.vercel.app/#faq",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+---
+
+<!-- Google SERP FAQPage Structured Data -->
+<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLdFaq)} />
+
+<section 
+  id="search-faq-directory" 
+  class="py-16 lg:py-24 bg-slate-50 border-b border-slate-200"
+  aria-label="Frequently Asked Questions and Search Engine Indexing Directory"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-widest bg-emerald-100 text-emerald-800 border border-emerald-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+        Official Knowledge Directory
+      </span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight mt-3">
+        Frequently Asked Questions & <span class="text-emerald-700">Official Directory</span>
+      </h2>
+      <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+        Key facts regarding official URLs, regulatory advisory services, GRC audit scopes, and enterprise AI safety frameworks.
+      </p>
+    </div>
+
+    <div class="max-w-4xl mx-auto space-y-4">
+      {faqs.map((faq, index) => (
+        <details class="group bg-white rounded-2xl border-2 border-slate-200 hover:border-emerald-500 transition-all shadow-xs overflow-hidden">
+          <summary class="flex items-center justify-between p-5 sm:p-6 cursor-pointer list-none select-none">
+            <span class="font-bold text-base sm:text-lg text-slate-900 group-open:text-emerald-700 transition-colors pr-4">
+              {faq.question}
+            </span>
+            <span class="w-8 h-8 rounded-full bg-slate-100 group-open:bg-emerald-100 group-open:text-emerald-800 text-slate-500 flex items-center justify-center shrink-0 transition-transform group-open:rotate-180">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </span>
+          </summary>
+          <div class="px-5 pb-6 sm:px-6 sm:pb-6 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-4">
+            <p>{faq.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <!-- Official URL Canonical Trust Callout -->
+    <div class="mt-12 max-w-4xl mx-auto p-5 rounded-2xl bg-[#0b172a] text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg border border-slate-700">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-950 flex items-center justify-center text-emerald-400 font-mono font-bold text-xs shrink-0 border border-emerald-700/50">
+          HTTPS
+        </div>
+        <div>
+          <span class="text-xs text-slate-400 font-mono block">Official Production Endpoint</span>
+          <strong class="text-sm sm:text-base text-emerald-300 font-mono">https://rkmidigilabs.vercel.app</strong>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a 
+          href="/grc-audit-report" 
+          class="px-4 py-2 rounded-lg text-xs font-bold font-mono bg-[#16A34A] hover:bg-[#15803D] text-white transition-colors"
+        >
+          View GRC Audit Report
+        </a>
+        <a 
+          href="/sitemap.xml" 
+          target="_blank" 
+          class="px-4 py-2 rounded-lg text-xs font-bold font-mono bg-white/10 hover:bg-white/20 text-slate-200 transition-colors"
+        >
+          Sitemap.xml ↗
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>

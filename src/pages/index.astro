@@ -7,6 +7,7 @@ import ServiceCard from '../components/ServiceCard.astro';
 import SecuralSystemToolbar from '../components/SecuralSystemToolbar.astro';
 import CyberThreatsSection from '../components/CyberThreatsSection.astro';
 import GrcAuditReportSection from '../components/GrcAuditReportSection.astro';
+import SearchFaqSection from '../components/SearchFaqSection.astro';
 import { getCollection } from 'astro:content';
 
 const allPosts = (await getCollection('blog')).filter(p => p.data.published !== false);
@@ -16,8 +17,8 @@ const recentPosts = sortedPosts.filter(p => p.id !== featuredPost?.id).slice(0, 
 ---
 
 <BaseLayout 
-  title="RKMIDIGILABS — Enterprise AI Governance & GRC Practice"
-  description="Executive AI Governance, Enterprise GRC Advisory, and Corporate Training by RKMIDIGILABS. Translating the EU AI Act, NIST AI RMF, and ISO 42001 into audit-ready systems."
+  title="RKMIDIGILABS — Official Platform | Enterprise AI Governance & GRC Audit Report"
+  description="Official website of RKMIDIGILABS (https://rkmidigilabs.vercel.app). Access the 2026 Enterprise GRC Audit Report, AI Governance frameworks (ISO 42001, EU AI Act, NIST AI RMF), Cyber Threat Research on data espionage & cryptojacking, and corporate training."
 >
   <!-- Instant Pre-paint Script: Suppresses deleted or drafted post cards before browser paint -->
   <script is:inline>
@@ -670,6 +671,9 @@ const recentPosts = sortedPosts.filter(p => p.id !== featuredPost?.id).slice(0, 
     });
     setInterval(syncHomePosts, 3000);
   </script>
+
+  <!-- FAQ and Search Visibility Section with Google-compliant FAQPage Structured Data -->
+  <SearchFaqSection />
 
   <!-- Direct Inquiries & Contact Banner -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 mb-8">

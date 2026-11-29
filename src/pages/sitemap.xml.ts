@@ -3,12 +3,13 @@ import type { APIContext } from 'astro';
 
 export async function GET(context: APIContext) {
   const posts = (await getCollection('blog')).filter(p => p.data.published !== false);
-  const baseUrl = context.site?.toString().replace(/\/$/, '') || 'https://rkmidigilabs.vercel.app';
+  const baseUrl = 'https://rkmidigilabs.vercel.app';
+  const currentDate = '2026-11-29';
 
   const staticPages = [
     '',
-    '/threat-research/',
     '/grc-audit-report/',
+    '/threat-research/',
     '/courses/',
     '/courses/iso-42001-lead-implementer-masterclass/',
     '/courses/eu-ai-act-technical-compliance-risk-assessment/',
@@ -30,17 +31,20 @@ export async function GET(context: APIContext) {
   const allUrls = [...staticPages, ...postUrls];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 ${allUrls.map(url => `  <url>
     <loc>${baseUrl}${url}</loc>
-    <changefreq>${url === '' || url.startsWith('/threat-research') || url.startsWith('/grc-audit-report') || url.startsWith('/courses') || url.startsWith('/specialised') || url.startsWith('/corporate') ? 'daily' : 'weekly'}</changefreq>
-    <priority>${url === '' ? '1.0' : url.startsWith('/threat-research') || url.startsWith('/courses') || url.startsWith('/certifications') ? '0.95' : url.startsWith('/specialised') || url.startsWith('/corporate') || url.startsWith('/case-studies') ? '0.9' : url.startsWith('/blog/') ? '0.85' : '0.8'}</priority>
+    <lastmod>${currentDate}</lastmod>
+    <changefreq>${url === '' || url.startsWith('/grc-audit-report') || url.startsWith('/threat-research') || url.startsWith('/courses') ? 'daily' : 'weekly'}</changefreq>
+    <priority>${url === '' ? '1.0' : url.startsWith('/grc-audit-report') || url.startsWith('/threat-research') || url.startsWith('/courses') || url.startsWith('/certifications') ? '0.95' : url.startsWith('/specialised') || url.startsWith('/corporate') || url.startsWith('/case-studies') ? '0.9' : url.startsWith('/blog/') ? '0.85' : '0.8'}</priority>
   </url>`).join('\n')}
 </urlset>`;
 
   return new Response(xml, {
     headers: {
-      'Content-Type': 'application/xml',
+      'Content-Type': 'application/xml; charset=utf-8',
+      'X-Robots-Tag': 'noindex, follow',
+      'Cache-Control': 'public, max-age=3600'
     },
   });
 }
