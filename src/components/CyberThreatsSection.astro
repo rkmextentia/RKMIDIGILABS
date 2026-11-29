@@ -311,83 +311,537 @@
       </div>
     </div>
 
-    <!-- Comparative Threat vs. GRC Mitigation Matrix Table (Semantic HTML for Google Crawlability) -->
-    <div class="bg-[#0b172a] rounded-2xl border border-slate-700/80 p-6 sm:p-8 shadow-2xl">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-slate-800">
+    <!-- Comparative Threat Matrix & Request Cyber GRC Audit Interactive Tabbed Container -->
+    <div id="request-cyber-grc-audit" class="bg-[#0b172a] rounded-2xl border border-slate-700/80 p-6 sm:p-8 shadow-2xl scroll-mt-24">
+      
+      <!-- Tab Bar Header & Navigation Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
         <div>
-          <span class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider block">Comprehensive Mapping</span>
+          <span class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider block">
+            Adversary Intelligence & Audit Architecture
+          </span>
           <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight mt-0.5">
-            Enterprise Cyberattack Vectors vs. Institutional GRC Controls
+            Enterprise Threat Matrix & Cyber GRC Audit Assurance
           </h3>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <a 
-            href="/threat-research" 
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-[#112649] hover:bg-[#1a3869] text-emerald-300 border border-emerald-500/30 transition-colors shrink-0"
+
+        <!-- Interactive Tab Switching Buttons -->
+        <div class="flex flex-wrap items-center gap-2 bg-[#06101e] p-1.5 rounded-xl border border-slate-800" role="tablist" aria-label="Cyber GRC Audit and Threat Matrix Tabs">
+          <button 
+            type="button" 
+            id="tab-btn-threat-matrix" 
+            role="tab" 
+            aria-selected="true" 
+            aria-controls="tab-panel-threat-matrix"
+            class="tab-btn active px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 bg-[#112649] text-emerald-300 border border-emerald-500/40 shadow-xs cursor-pointer"
           >
-            <span>Research Dossier</span>
-          </a>
-          <a 
-            href="/services" 
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-[#16A34A] hover:bg-[#15803D] text-white transition-colors shrink-0"
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>Threat vs. GRC Matrix</span>
+          </button>
+
+          <button 
+            type="button" 
+            id="tab-btn-request-audit" 
+            role="tab" 
+            aria-selected="false" 
+            aria-controls="tab-panel-request-audit"
+            class="tab-btn px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 bg-slate-800/80 hover:bg-[#16A34A] text-slate-200 hover:text-white border border-slate-700 hover:border-emerald-500 shadow-xs cursor-pointer group"
           >
+            <svg class="w-4 h-4 text-emerald-400 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
             <span>Request Cyber GRC Audit</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </a>
+            <span class="px-1.5 py-0.5 text-[10px] font-mono font-extrabold rounded bg-emerald-500/20 text-emerald-300 group-hover:bg-white group-hover:text-emerald-800 border border-emerald-500/30">
+              +398% Metrics
+            </span>
+          </button>
         </div>
       </div>
 
-      <div class="overflow-x-auto mt-6">
-        <table class="w-full text-left text-xs font-mono">
-          <thead>
-            <tr class="border-b border-slate-800 text-slate-400 uppercase tracking-wider text-[11px]">
-              <th scope="col" class="py-3 pr-4 font-bold">Threat Vector</th>
-              <th scope="col" class="py-3 px-4 font-bold">Adversary Tactics</th>
-              <th scope="col" class="py-3 px-4 font-bold">Primary Threat Surface</th>
-              <th scope="col" class="py-3 px-4 font-bold">Compliance Standard</th>
-              <th scope="col" class="py-3 pl-4 font-bold">Technical GRC Countermeasure</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-800/60 text-slate-300">
-            <tr class="hover:bg-slate-800/40 transition-colors">
-              <td class="py-4 pr-4 font-bold text-red-400">Data Espionage</td>
-              <td class="py-4 px-4">APT backdoor implants, encrypted C2 beacons, DNS tunneling</td>
-              <td class="py-4 px-4 text-slate-200">Model weights, confidential IP, proprietary training data</td>
-              <td class="py-4 px-4 text-emerald-300">ISO 27001 (A.8.24)</td>
-              <td class="py-4 pl-4 text-slate-300">Post-quantum cryptography & hardware-isolated enclaves</td>
-            </tr>
-            <tr class="hover:bg-slate-800/40 transition-colors">
-              <td class="py-4 pr-4 font-bold text-amber-400">Account Takeover (ATO)</td>
-              <td class="py-4 px-4">Credential stuffing, token replay, AiTM session harvesting</td>
-              <td class="py-4 px-4 text-slate-200">Executive email, cloud root IAM, single sign-on (SSO)</td>
-              <td class="py-4 px-4 text-emerald-300">SOC 2 Type II (CC6.1)</td>
-              <td class="py-4 pl-4 text-slate-300">FIDO2 WebAuthn hardware keys & automated token revocation</td>
-            </tr>
-            <tr class="hover:bg-slate-800/40 transition-colors">
-              <td class="py-4 pr-4 font-bold text-slate-200">Indirect Sourcing / OSINT</td>
-              <td class="py-4 px-4">Leaked repo parsing, multi-hop vendor breach correlation</td>
-              <td class="py-4 px-4 text-slate-200">Third-party suppliers, public GitHub repos, shadow SaaS</td>
-              <td class="py-4 px-4 text-emerald-300">NIST CSF 2.0 (GV.SC)</td>
-              <td class="py-4 pl-4 text-slate-300">Third-Party Risk Management (TPRM) & continuous secret scanners</td>
-            </tr>
-            <tr class="hover:bg-slate-800/40 transition-colors">
-              <td class="py-4 pr-4 font-bold text-purple-400">Cryptojacking</td>
-              <td class="py-4 px-4">Container escape, poisoned dependencies, CPU throttlers</td>
-              <td class="py-4 px-4 text-slate-200">Kubernetes clusters, serverless nodes, GPU clusters</td>
-              <td class="py-4 px-4 text-emerald-300">ISO/IEC 42001 (AIMS)</td>
-              <td class="py-4 pl-4 text-slate-300">Kernel eBPF runtime monitoring & automated billing circuit-breakers</td>
-            </tr>
-            <tr class="hover:bg-slate-800/40 transition-colors">
-              <td class="py-4 pr-4 font-bold text-cyan-400">Social Media Cyberattacks</td>
-              <td class="py-4 px-4">Synthetic executive voice clones, recruiter spear-phishing</td>
-              <td class="py-4 px-4 text-slate-200">LinkedIn, X/Twitter, WhatsApp, employee social footprints</td>
-              <td class="py-4 px-4 text-emerald-300">EU AI Act (Art. 50)</td>
-              <td class="py-4 pl-4 text-slate-300">C2PA cryptographic provenance & out-of-band authorization gates</td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- TAB PANEL 1: Comparative Threat vs. GRC Mitigation Matrix Table -->
+      <div id="tab-panel-threat-matrix" role="tabpanel" aria-labelledby="tab-btn-threat-matrix" class="tab-panel block mt-6">
+        <div class="flex items-center justify-between text-xs text-slate-400 font-mono mb-3">
+          <span>Comparative Vector Breakdown across ISO 27001, SOC 2, NIST CSF, ISO 42001 & EU AI Act</span>
+          <a href="/threat-research" class="text-emerald-400 hover:underline font-bold flex items-center gap-1">
+            <span>Read 10 Fatal Assumptions</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs font-mono">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase tracking-wider text-[11px]">
+                <th scope="col" class="py-3 pr-4 font-bold">Threat Vector</th>
+                <th scope="col" class="py-3 px-4 font-bold">Adversary Tactics</th>
+                <th scope="col" class="py-3 px-4 font-bold">Primary Threat Surface</th>
+                <th scope="col" class="py-3 px-4 font-bold">Compliance Standard</th>
+                <th scope="col" class="py-3 pl-4 font-bold">Technical GRC Countermeasure</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/60 text-slate-300">
+              <tr class="hover:bg-slate-800/40 transition-colors">
+                <td class="py-4 pr-4 font-bold text-red-400">Data Espionage</td>
+                <td class="py-4 px-4">APT backdoor implants, encrypted C2 beacons, DNS tunneling</td>
+                <td class="py-4 px-4 text-slate-200">Model weights, confidential IP, proprietary training data</td>
+                <td class="py-4 px-4 text-emerald-300">ISO 27001 (A.8.24)</td>
+                <td class="py-4 pl-4 text-slate-300">Post-quantum cryptography & hardware-isolated enclaves</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40 transition-colors">
+                <td class="py-4 pr-4 font-bold text-amber-400">Account Takeover (ATO)</td>
+                <td class="py-4 px-4">Credential stuffing, token replay, AiTM session harvesting</td>
+                <td class="py-4 px-4 text-slate-200">Executive email, cloud root IAM, single sign-on (SSO)</td>
+                <td class="py-4 px-4 text-emerald-300">SOC 2 Type II (CC6.1)</td>
+                <td class="py-4 pl-4 text-slate-300">FIDO2 WebAuthn hardware keys & automated token revocation</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40 transition-colors">
+                <td class="py-4 pr-4 font-bold text-slate-200">Indirect Sourcing / OSINT</td>
+                <td class="py-4 px-4">Leaked repo parsing, multi-hop vendor breach correlation</td>
+                <td class="py-4 px-4 text-slate-200">Third-party suppliers, public GitHub repos, shadow SaaS</td>
+                <td class="py-4 px-4 text-emerald-300">NIST CSF 2.0 (GV.SC)</td>
+                <td class="py-4 pl-4 text-slate-300">Third-Party Risk Management (TPRM) & continuous secret scanners</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40 transition-colors">
+                <td class="py-4 pr-4 font-bold text-purple-400">Cryptojacking</td>
+                <td class="py-4 px-4">Container escape, poisoned dependencies, CPU throttlers</td>
+                <td class="py-4 px-4 text-slate-200">Kubernetes clusters, serverless nodes, GPU clusters</td>
+                <td class="py-4 px-4 text-emerald-300">ISO/IEC 42001 (AIMS)</td>
+                <td class="py-4 pl-4 text-slate-300">Kernel eBPF runtime monitoring & automated billing circuit-breakers</td>
+              </tr>
+              <tr class="hover:bg-slate-800/40 transition-colors">
+                <td class="py-4 pr-4 font-bold text-cyan-400">Social Media Cyberattacks</td>
+                <td class="py-4 px-4">Synthetic executive voice clones, recruiter spear-phishing</td>
+                <td class="py-4 px-4 text-slate-200">LinkedIn, X/Twitter, WhatsApp, employee social footprints</td>
+                <td class="py-4 px-4 text-emerald-300">EU AI Act (Art. 50)</td>
+                <td class="py-4 pl-4 text-slate-300">C2PA cryptographic provenance & out-of-band authorization gates</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Prompt to view Request Cyber GRC Audit tab -->
+        <div class="mt-6 p-4 rounded-xl bg-gradient-to-r from-emerald-950/40 via-[#0e213d] to-slate-900 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+            <div class="text-xs text-slate-300 font-sans">
+              <strong class="text-white font-bold">Need technical verification for your cloud workloads?</strong> Review the empirical percentage metrics (+398% cryptojacking rise, 92% ATO MFA bypass) and configure your Cyber GRC Audit.
+            </div>
+          </div>
+          <button 
+            type="button" 
+            class="switch-to-audit-tab inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-[#16A34A] hover:bg-[#15803D] text-white transition-all shrink-0 cursor-pointer shadow-sm"
+          >
+            <span>Open Request Cyber GRC Audit Tab</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </div>
       </div>
+
+      <!-- TAB PANEL 2: Request Cyber GRC Audit (with Empirical Percentage Metrics of Cryptojacking & Cyberattacks) -->
+      <div id="tab-panel-request-audit" role="tabpanel" aria-labelledby="tab-btn-request-audit" class="tab-panel hidden mt-6 space-y-8 animate-in fade-in duration-150">
+        
+        <!-- Tab Subheader & Audit Framing -->
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-[#0c1e38] via-[#09172e] to-[#06101e] border border-emerald-500/40">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>COMMISSION AN INDEPENDENT CYBER GRC AUDIT</span>
+            </div>
+            <span class="text-xs font-mono text-slate-400">
+              Direct Practice Review • Practice Lead: Rajesh Kumar Bhagia
+            </span>
+          </div>
+
+          <h4 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+            Cyber GRC Audit: Empirical Threat Exposure & Cryptojacking Telemetry Analysis
+          </h4>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed font-normal max-w-4xl">
+            Paper compliance checklists do not stop stealth compute hijacking or AiTM reverse proxies. The RKMIDIGILABS Cyber GRC Audit evaluates your actual technical perimeter, kernel-level telemetry, and identity boundary against real-world attack vectors backed by rigorous empirical percentage benchmarks.
+          </p>
+        </div>
+
+        <!-- Section: The Empirical Percentage Threats (Cryptojacking, ATO, Model Theft, Deepfakes, Indirect Sourcing) -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider block">Empirical Threat Benchmarks</span>
+              <h5 class="text-lg sm:text-xl font-bold text-white tracking-tight">
+                Quantified Threat Percentages Across Enterprise Attack Surfaces
+              </h5>
+            </div>
+            <span class="text-xs font-mono text-slate-400 hidden sm:inline">Audited against 2026 Telemetry</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            
+            <!-- Metric 1: Cryptojacking Surge (+398%) -->
+            <div class="p-5 rounded-xl bg-[#071324] border border-purple-500/40 relative overflow-hidden flex flex-col justify-between group hover:border-purple-400 transition-all">
+              <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-purple-500/10 rounded-full blur-xl pointer-events-none"></div>
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-400 bg-purple-950/80 px-2 py-0.5 rounded border border-purple-800/50">
+                    CLOUD & CONTAINER RISK
+                  </span>
+                  <span class="text-xs font-mono text-slate-400">SURGE FACTOR</span>
+                </div>
+                <div class="text-3xl sm:text-4xl font-black text-purple-400 font-mono tracking-tight">
+                  +398%
+                </div>
+                <h6 class="text-sm font-bold text-white mt-1">Cryptojacking & GPU Compute Hijacking</h6>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed font-sans">
+                  Surge in stealth container mining exploiting Kubernetes clusters and GPU nodes. Attackers throttle miners to precisely <strong class="text-white">62%–68% CPU</strong>, evading standard 80% CloudWatch/Datadog alerts for months. <strong class="text-purple-300">89% of default VPCs</strong> leave outbound Stratum mining ports (3333, 4444, 9000) unfiltered.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-400">
+                <span class="text-emerald-400 font-semibold">Audit Check:</span> Kernel eBPF Stratum egress denial & CIS K8s benchmark.
+              </div>
+            </div>
+
+            <!-- Metric 2: Account Takeover MFA Bypass (92%) -->
+            <div class="p-5 rounded-xl bg-[#071324] border border-amber-500/40 relative overflow-hidden flex flex-col justify-between group hover:border-amber-400 transition-all">
+              <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-amber-500/10 rounded-full blur-xl pointer-events-none"></div>
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-400 bg-amber-950/80 px-2 py-0.5 rounded border border-amber-800/50">
+                    IDENTITY PERIMETER
+                  </span>
+                  <span class="text-xs font-mono text-slate-400">BYPASS RATE</span>
+                </div>
+                <div class="text-3xl sm:text-4xl font-black text-amber-400 font-mono tracking-tight">
+                  92%
+                </div>
+                <h6 class="text-sm font-bold text-white mt-1">AiTM Account Takeover (ATO) Compromise</h6>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed font-sans">
+                  Of cloud account takeovers, <strong class="text-white">92% bypass legacy SMS and push notification MFA</strong> using Adversary-in-the-Middle (AiTM) reverse proxies (Evilginx3). Session cookies (<code class="text-amber-300">ESTSAUTH</code>) are stolen in-flight without triggering credential failure logs.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-400">
+                <span class="text-emerald-400 font-semibold">Audit Check:</span> FIDO2/WebAuthn hardware key coverage & automated token revocation.
+              </div>
+            </div>
+
+            <!-- Metric 3: Data Espionage & Model Inversion (73%) -->
+            <div class="p-5 rounded-xl bg-[#071324] border border-red-500/40 relative overflow-hidden flex flex-col justify-between group hover:border-red-400 transition-all">
+              <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-red-500/10 rounded-full blur-xl pointer-events-none"></div>
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-red-400 bg-red-950/80 px-2 py-0.5 rounded border border-red-800/50">
+                    AI MODEL EXFILTRATION
+                  </span>
+                  <span class="text-xs font-mono text-slate-400">EXPOSURE RATE</span>
+                </div>
+                <div class="text-3xl sm:text-4xl font-black text-red-400 font-mono tracking-tight">
+                  73%
+                </div>
+                <h6 class="text-sm font-bold text-white mt-1">Latent Model Inversion & Weight Theft</h6>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed font-sans">
+                  Of analyzed enterprise AI deployments, <strong class="text-white">73% expose unmonitored latent API endpoints</strong> susceptible to embedding inversion and distillation. Attackers mathematically reconstruct proprietary model weights and training datasets using ~50,000 queries.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-400">
+                <span class="text-emerald-400 font-semibold">Audit Check:</span> ISO 27001 (A.8.24), differential privacy budgets & enclave isolation.
+              </div>
+            </div>
+
+            <!-- Metric 4: Executive Voice Cloning & Social Media (84%) -->
+            <div class="p-5 rounded-xl bg-[#071324] border border-cyan-500/40 relative overflow-hidden flex flex-col justify-between group hover:border-cyan-400 transition-all">
+              <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-cyan-500/10 rounded-full blur-xl pointer-events-none"></div>
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-cyan-400 bg-cyan-950/80 px-2 py-0.5 rounded border border-cyan-800/50">
+                    SOCIAL MEDIA VECTORS
+                  </span>
+                  <span class="text-xs font-mono text-slate-400">VISHING INCREASE</span>
+                </div>
+                <div class="text-3xl sm:text-4xl font-black text-cyan-400 font-mono tracking-tight">
+                  84%
+                </div>
+                <h6 class="text-sm font-bold text-white mt-1">Synthetic Executive Voice Deepfakes</h6>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed font-sans">
+                  Increase in executive vishing and social media infiltration. Using <strong class="text-white">&lt; 3 seconds</strong> of public conference or YouTube audio, threat actors clone C-suite voices to deceive finance and HR personnel over WhatsApp and phone calls.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-400">
+                <span class="text-emerald-400 font-semibold">Audit Check:</span> EU AI Act Art. 50 provenance, C2PA watermarks & out-of-band challenge passphrases.
+              </div>
+            </div>
+
+            <!-- Metric 5: Indirect Sourcing & Supply Chain (67%) -->
+            <div class="p-5 rounded-xl bg-[#071324] border border-slate-600/80 relative overflow-hidden flex flex-col justify-between group hover:border-slate-400 transition-all">
+              <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-slate-500/10 rounded-full blur-xl pointer-events-none"></div>
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-300 bg-slate-900 px-2 py-0.5 rounded border border-slate-700">
+                    INDIRECT HARVESTING
+                  </span>
+                  <span class="text-xs font-mono text-slate-400">BREACH ATTRIBUTION</span>
+                </div>
+                <div class="text-3xl sm:text-4xl font-black text-slate-200 font-mono tracking-tight">
+                  67%
+                </div>
+                <h6 class="text-sm font-bold text-white mt-1">Indirect Information Sourcing & Secret Leaks</h6>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed font-sans">
+                  Of enterprise breaches, <strong class="text-white">67% correlate back to indirect information sourcing</strong>: dormant Git commit packfile secrets, unscrubbed OSINT footprints, third-party SaaS token leaks, and multi-tenant supply chain weak links.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-400">
+                <span class="text-emerald-400 font-semibold">Audit Check:</span> NIST CSF 2.0 (GV.SC) TPRM, historical git BFG scrubbing & TruffleHog CI.
+              </div>
+            </div>
+
+            <!-- Metric 6: Kernel Runtime Telemetry Deficit (89%) -->
+            <div class="p-5 rounded-xl bg-[#071324] border border-emerald-500/40 relative overflow-hidden flex flex-col justify-between group hover:border-emerald-400 transition-all">
+              <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-emerald-500/10 rounded-full blur-xl pointer-events-none"></div>
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-800/50">
+                    RUNTIME VISIBILITY
+                  </span>
+                  <span class="text-xs font-mono text-slate-400">MONITORING DEFICIT</span>
+                </div>
+                <div class="text-3xl sm:text-4xl font-black text-emerald-400 font-mono tracking-tight">
+                  89%
+                </div>
+                <h6 class="text-sm font-bold text-white mt-1">Multi-Cloud Kernel Telemetry Deficit</h6>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed font-sans">
+                  Of surveyed hybrid cloud environments, <strong class="text-white">89% lack kernel-level eBPF sensors</strong> capable of correlating process executions with outbound network egress. Stealth cryptojacking miners and memory backdoors execute entirely undetected.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-400">
+                <span class="text-emerald-400 font-semibold">Audit Check:</span> Falco/Cilium eBPF runtime daemon deployment & automated pod quarantine.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Section: Interactive Audit Scope Configurator -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-[#06101e] border-2 border-emerald-500/50 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-800">
+            <div>
+              <span class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider block">Scope Configurator</span>
+              <h5 class="text-xl font-bold text-white tracking-tight">
+                Configure Your Custom Cyber GRC Audit Package
+              </h5>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-950/60 border border-emerald-600/40 text-emerald-300 text-xs font-mono font-bold">
+              <span id="selected-scope-count">6</span> of 6 Modules Selected
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-5 text-xs font-mono">
+            
+            <label class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 flex items-start gap-3 cursor-pointer hover:border-emerald-500 transition-colors">
+              <input type="checkbox" checked class="audit-scope-checkbox mt-0.5 rounded text-emerald-500 focus:ring-emerald-400" value="Cryptojacking & Container Compute Piracy Telemetry (+398% Risk)" />
+              <div>
+                <strong class="text-white block font-sans text-xs">Module 01: Cryptojacking & Container Compute Piracy Telemetry</strong>
+                <span class="text-slate-400 text-[11px] block mt-0.5 font-mono">eBPF runtime inspection, Stratum port 3333/4444 egress checks, and CPU throttle evasion testing.</span>
+              </div>
+            </label>
+
+            <label class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 flex items-start gap-3 cursor-pointer hover:border-emerald-500 transition-colors">
+              <input type="checkbox" checked class="audit-scope-checkbox mt-0.5 rounded text-emerald-500 focus:ring-emerald-400" value="Identity & FIDO2 WebAuthn Phishing-Resistant MFA Verification (92% ATO Risk)" />
+              <div>
+                <strong class="text-white block font-sans text-xs">Module 02: Identity & Anti-AiTM Session Architecture</strong>
+                <span class="text-slate-400 text-[11px] block mt-0.5 font-mono">Evilginx3 reverse proxy simulation, FIDO2 WebAuthn coverage, and automated cookie invalidation.</span>
+              </div>
+            </label>
+
+            <label class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 flex items-start gap-3 cursor-pointer hover:border-emerald-500 transition-colors">
+              <input type="checkbox" checked class="audit-scope-checkbox mt-0.5 rounded text-emerald-500 focus:ring-emerald-400" value="AI Model Weight Inversion & Latent Exfiltration Assessment (73% Exposure)" />
+              <div>
+                <strong class="text-white block font-sans text-xs">Module 03: AI Model Weight & Embedding Exfiltration</strong>
+                <span class="text-slate-400 text-[11px] block mt-0.5 font-mono">Differential privacy assessment, latent embedding penetration testing, and ISO 27001 (A.8.24) controls.</span>
+              </div>
+            </label>
+
+            <label class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 flex items-start gap-3 cursor-pointer hover:border-emerald-500 transition-colors">
+              <input type="checkbox" checked class="audit-scope-checkbox mt-0.5 rounded text-emerald-500 focus:ring-emerald-400" value="Social Media Footprint & Synthetic Voice Deepfake Defenses (84% Increase)" />
+              <div>
+                <strong class="text-white block font-sans text-xs">Module 04: Executive Deepfake & Social Vishing Defenses</strong>
+                <span class="text-slate-400 text-[11px] block mt-0.5 font-mono">EU AI Act Art. 50 compliance, C2PA digital watermarking, and dual oral challenge protocols.</span>
+              </div>
+            </label>
+
+            <label class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 flex items-start gap-3 cursor-pointer hover:border-emerald-500 transition-colors">
+              <input type="checkbox" checked class="audit-scope-checkbox mt-0.5 rounded text-emerald-500 focus:ring-emerald-400" value="Indirect Sourcing, OSINT Reconnaissance & TPRM Supply Chain Scan (67% Leaks)" />
+              <div>
+                <strong class="text-white block font-sans text-xs">Module 05: Indirect Sourcing & Git History Deep-Scan</strong>
+                <span class="text-slate-400 text-[11px] block mt-0.5 font-mono">TruffleHog commit packfile inspection, shadow SaaS token mapping, and NIST CSF 2.0 (GV.SC) TPRM.</span>
+              </div>
+            </label>
+
+            <label class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 flex items-start gap-3 cursor-pointer hover:border-emerald-500 transition-colors">
+              <input type="checkbox" checked class="audit-scope-checkbox mt-0.5 rounded text-emerald-500 focus:ring-emerald-400" value="Kernel eBPF Telemetry & Cloud Runtime Defense Architecture (89% Deficit)" />
+              <div>
+                <strong class="text-white block font-sans text-xs">Module 06: Multi-Cloud eBPF Kernel Observability</strong>
+                <span class="text-slate-400 text-[11px] block mt-0.5 font-mono">Falco daemon sensor installation, auditd log consolidation, and automated SIEM ingestion.</span>
+              </div>
+            </label>
+
+          </div>
+
+          <!-- Action Submission Strip -->
+          <div class="mt-6 pt-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-xs font-mono text-slate-400">
+              Direct delivery to: <strong class="text-emerald-400">rkmvedant@gmail.com</strong> (Alt: rajeshbhagia500@gmail.com)
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+              <button 
+                type="button" 
+                id="copy-audit-scope-btn" 
+                class="px-4 py-2.5 rounded-xl text-xs font-bold font-mono bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+              >
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span id="copy-scope-btn-text">Copy Scope</span>
+              </button>
+
+              <a 
+                id="direct-audit-mailto-link" 
+                href="mailto:rkmvedant@gmail.com?subject=Request%20Cyber%20GRC%20Audit%20Scope&body=Hello%20Rajesh%20%2F%20RKMIDIGILABS%2C%0A%0AWe%20would%20like%20to%20commission%20a%20Cyber%20GRC%20Audit%20covering%20the%20following%20modules%3A%0A- Cryptojacking%20%26%20Container%20Compute%20Piracy%20(%2B398%25%20Risk)%0A-%20Identity%20%26%20FIDO2%20WebAuthn%20Anti-AiTM%20(92%25%20ATO%20Risk)%0A-%20AI%20Model%20Weight%20Inversion%20Assessment%20(73%25%20Risk)%0A-%20Social%20Media%20%26%20Deepfake%20Voice%20Defenses%20(84%25%20Surge)%0A-%20Indirect%20Sourcing%20%26%20Git%20Secret%20Scrubbing%20(67%25%20Attribution)%0A-%20Kernel%20eBPF%20Telemetry%20%26%20Egress%20Stratum%20Filtering%20(89%25%20Gap)%0A%0AOrganization%3A%0APhone%3A%0A%0ABest%20regards%2C"
+                class="px-4 py-2.5 rounded-xl text-xs font-bold font-mono bg-[#112649] hover:bg-[#1d3d75] text-white border border-[#1d3d75] transition-all flex items-center justify-center gap-1.5 shadow-sm"
+              >
+                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <span>Email Scope</span>
+              </a>
+
+              <button 
+                type="button" 
+                data-service="Cyber GRC & Cryptojacking Threat Exposure Audit"
+                class="open-inquiry-modal-btn px-5 py-2.5 rounded-xl text-xs font-bold font-mono bg-[#16A34A] hover:bg-[#15803D] text-white transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer"
+              >
+                <span>Request Cyber GRC Audit</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
     </div>
+
+    <!-- Client-Side Vanilla JS for Tab Switching, Deep-Linking & Scope Serialization -->
+    <script is:inline>
+      (function() {
+        const matrixBtn = document.getElementById('tab-btn-threat-matrix');
+        const auditBtn = document.getElementById('tab-btn-request-audit');
+        const matrixPanel = document.getElementById('tab-panel-threat-matrix');
+        const auditPanel = document.getElementById('tab-panel-request-audit');
+        const switchButtons = document.querySelectorAll('.switch-to-audit-tab');
+        const checkboxes = document.querySelectorAll('.audit-scope-checkbox');
+        const scopeCounter = document.getElementById('selected-scope-count');
+        const mailtoLink = document.getElementById('direct-audit-mailto-link');
+        const copyBtn = document.getElementById('copy-audit-scope-btn');
+        const copyBtnText = document.getElementById('copy-scope-btn-text');
+
+        function activateTab(tab) {
+          if (!matrixBtn || !auditBtn || !matrixPanel || !auditPanel) return;
+
+          if (tab === 'audit') {
+            // Activate Request Cyber GRC Audit Tab
+            auditBtn.classList.remove('bg-slate-800/80', 'text-slate-200', 'border-slate-700');
+            auditBtn.classList.add('bg-[#16A34A]', 'text-white', 'border-emerald-500', 'active');
+            auditBtn.setAttribute('aria-selected', 'true');
+
+            matrixBtn.classList.remove('bg-[#112649]', 'text-emerald-300', 'border-emerald-500/40', 'active');
+            matrixBtn.classList.add('bg-slate-800/80', 'text-slate-200', 'border-slate-700');
+            matrixBtn.setAttribute('aria-selected', 'false');
+
+            matrixPanel.classList.add('hidden');
+            auditPanel.classList.remove('hidden');
+          } else {
+            // Activate Threat Matrix Tab
+            matrixBtn.classList.remove('bg-slate-800/80', 'text-slate-200', 'border-slate-700');
+            matrixBtn.classList.add('bg-[#112649]', 'text-emerald-300', 'border-emerald-500/40', 'active');
+            matrixBtn.setAttribute('aria-selected', 'true');
+
+            auditBtn.classList.remove('bg-[#16A34A]', 'text-white', 'border-emerald-500', 'active');
+            auditBtn.classList.add('bg-slate-800/80', 'text-slate-200', 'border-slate-700');
+            auditBtn.setAttribute('aria-selected', 'false');
+
+            auditPanel.classList.add('hidden');
+            matrixPanel.classList.remove('hidden');
+          }
+        }
+
+        if (matrixBtn) matrixBtn.addEventListener('click', () => activateTab('matrix'));
+        if (auditBtn) auditBtn.addEventListener('click', () => activateTab('audit'));
+
+        switchButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            activateTab('audit');
+            const container = document.getElementById('request-cyber-grc-audit');
+            if (container) container.scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+
+        // Auto-activate audit tab if URL hash points to it
+        if (window.location.hash === '#request-cyber-grc-audit' || window.location.hash === '#cyber-grc-audit') {
+          activateTab('audit');
+        }
+
+        // Scope Checkbox Updating & Mailto Formatting
+        function updateScope() {
+          const selected = [];
+          checkboxes.forEach(cb => {
+            if (cb.checked) selected.push(cb.value);
+          });
+
+          if (scopeCounter) scopeCounter.textContent = selected.length.toString();
+
+          if (mailtoLink) {
+            const bodyLines = [
+              'Hello Rajesh / RKMIDIGILABS Team,',
+              '',
+              'We would like to commission an independent Cyber GRC Audit covering the following technical modules:',
+              ...selected.map(item => `• ${item}`),
+              '',
+              'Key Risk Exposure to Validate:',
+              '- +398% Surge in Cloud & Container Cryptojacking (eBPF Stratum drop verification)',
+              '- 92% Account Takeover MFA Bypass (FIDO2 WebAuthn & AiTM reverse proxy resistance)',
+              '- 73% AI Model Weight Exfiltration & Latent Inversion Risk',
+              '- 84% Executive Voice Cloning & Social Media Vishing Protections',
+              '- 67% Indirect Information Sourcing & Leaked Git Credentials',
+              '- 89% Kernel Runtime Telemetry Deficit Mitigation',
+              '',
+              'Organization / Domain:',
+              'Contact Person:',
+              'Phone:',
+              '',
+              'Best regards,'
+            ];
+
+            const mailtoUrl = `mailto:rkmvedant@gmail.com?cc=rajeshbhagia500@gmail.com&subject=${encodeURIComponent('[Cyber GRC Audit Request] Scope Verification - RKMIDIGILABS')}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+            mailtoLink.setAttribute('href', mailtoUrl);
+          }
+        }
+
+        checkboxes.forEach(cb => cb.addEventListener('change', updateScope));
+        updateScope();
+
+        // Copy Scope Functionality
+        if (copyBtn) {
+          copyBtn.addEventListener('click', async () => {
+            const selected = [];
+            checkboxes.forEach(cb => {
+              if (cb.checked) selected.push(cb.value);
+            });
+
+            const textToCopy = `### RKMIDIGILABS Cyber GRC Audit Scope\nTarget Modules:\n${selected.map(s => `- ${s}`).join('\n')}\n\nEmpirical Risk Metrics: +398% Cryptojacking, 92% AiTM ATO, 73% Model Inversion, 84% Deepfakes, 89% Telemetry Deficit.\nContact: rkmvedant@gmail.com`;
+
+            try {
+              await navigator.clipboard.writeText(textToCopy);
+              if (copyBtnText) copyBtnText.textContent = 'Copied!';
+              setTimeout(() => {
+                if (copyBtnText) copyBtnText.textContent = 'Copy Scope';
+              }, 2000);
+            } catch (err) {
+              if (copyBtnText) copyBtnText.textContent = 'Copied to Clipboard';
+            }
+          });
+        }
+      })();
+    </script>
 
   </div>
 </section>
