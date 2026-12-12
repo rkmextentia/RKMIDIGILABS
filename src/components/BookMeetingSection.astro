@@ -1,15 +1,14 @@
 ---
-// Book a Meeting with Rajesh Bhagia Direct
-// Features: Relevant Tabs, Topic Selector, Live EST -> Indian TimeZone (IST) Schedule Editor,
-// and Full Contact Information (Name, Last Name, Email, Phone, Company, Reasons of Meeting)
+// Calendly-Style Book a Meeting with Rajesh Bhagia Direct
+// Features: Main Host Panel with Live Total Slots Booked under 10:00 AM - 7:00 PM IST Availability Timeline,
+// Interactive 10 AM - 7 PM Slot Grid with EST <-> IST Conversion, and Contact Info + Reasons of Meeting Form
 ---
 
 <section
   id="book-meeting"
   class="py-16 lg:py-24 bg-[#071120] text-white border-y border-emerald-950/70 relative overflow-hidden scroll-mt-16"
-  aria-label="Book a Meeting with Rajesh Bhagia Direct"
+  aria-label="Calendly-Style Meeting Scheduler with Rajesh Bhagia Direct"
 >
-  <!-- Ambient Background -->
   <div class="absolute inset-0 bg-[radial-gradient(circle_at_15%_25%,rgba(16,185,129,0.08),transparent_55%)] pointer-events-none"></div>
   <div class="absolute inset-0 bg-[radial-gradient(circle_at_85%_80%,rgba(59,130,246,0.07),transparent_55%)] pointer-events-none"></div>
 
@@ -19,13 +18,13 @@
     <div class="text-center max-w-3xl mx-auto mb-12">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-bold uppercase tracking-wider mb-4">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>DIRECT EXECUTIVE SCHEDULING • EST ↔ INDIAN TIMEZONE (IST)</span>
+        <span>CALENDLY-STYLE EXECUTIVE SCHEDULER • 10:00 AM – 7:00 PM IST</span>
       </div>
       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
         Book a Meeting with <span class="text-emerald-400">Rajesh Bhagia Direct</span>
       </h2>
       <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-        Select your consultation topic, edit your preferred slot in <strong>EST</strong> (automatically converted to <strong>Indian Standard Time — IST</strong>), and submit your contact details and reasons for the meeting.
+        View live availability under the Main Host (<strong>10:00 AM – 7:00 PM IST</strong>), inspect total booked slots, edit your slot in <strong>EST</strong> or <strong>IST</strong>, and confirm your consultation.
       </p>
     </div>
 
@@ -34,7 +33,7 @@
 
       <!-- Relevant Tabs Navigation Bar -->
       <div class="bg-[#06101e] px-4 sm:px-6 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Meeting Booking and Scheduling Tabs">
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Meeting Booking and Availability Tabs">
           <button
             type="button"
             role="tab"
@@ -43,7 +42,7 @@
             class="bm-tab-btn active px-4 py-2 rounded-lg text-xs font-bold font-mono bg-[#16A34A] text-white border border-emerald-500 transition-all cursor-pointer flex items-center gap-2"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            <span>Book a Meeting (Rajesh Bhagia Direct)</span>
+            <span>Book a Meeting (Calendly View)</span>
           </button>
 
           <button
@@ -70,268 +69,343 @@
         </div>
 
         <div class="text-[11px] font-mono text-slate-400 hidden md:block">
-          Direct Host: <strong class="text-emerald-400">Rajesh Kumar Bhagia</strong> • +91 9371650121
+          Main Host: <strong class="text-emerald-400">Rajesh Kumar Bhagia</strong> • 10:00 AM – 7:00 PM IST
         </div>
       </div>
 
-      <!-- TAB 1: Book a Meeting (Rajesh Bhagia Direct) -->
-      <div id="bm-panel-book" role="tabpanel" class="bm-tab-panel p-6 sm:p-8 lg:p-10">
-        <form id="bm-meeting-form" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- TAB 1: Calendly-Style Book a Meeting View -->
+      <div id="bm-panel-book" role="tabpanel" class="bm-tab-panel">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
 
-          <!-- Left Column (5 cols): Topic & EST -> Indian TimeZone (IST) Scheduler -->
-          <div class="lg:col-span-5 space-y-6">
-            <div class="p-5 sm:p-6 rounded-2xl bg-[#071324] border border-slate-700/80 space-y-5">
-              <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
-                  Step 1 // Topic &amp; TimeZone Schedule
-                </span>
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-950 text-emerald-300 border border-emerald-700/50">
-                  EST → IST
-                </span>
-              </div>
-
-              <!-- Meeting Topic -->
+          <!-- LEFT SIDEBAR (4 cols): Main Host Profile, Total Slots Booked & 10am-7pm Availability Timeline -->
+          <aside class="lg:col-span-4 p-6 sm:p-7 bg-[#071324] border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col justify-between space-y-6">
+            <div class="space-y-5">
+              <!-- Main Host Badge & Identity -->
               <div>
-                <label for="bm-topic" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                  Meeting Topic <span class="text-red-400">*</span>
-                </label>
-                <select
-                  id="bm-topic"
-                  required
-                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#0b172a] border border-slate-600 text-xs text-white font-semibold focus:ring-2 focus:ring-emerald-500 focus:border-transparent focus:outline-none"
-                >
-                  <option value="Cyber GRC Audit & Cryptojacking Defense (+398% Risk)">Cyber GRC Audit &amp; Cryptojacking Defense (+398% Risk)</option>
-                  <option value="AI Governance & EU AI Act Readiness (Annex III / FRIA)">AI Governance &amp; EU AI Act Readiness (Annex III / FRIA)</option>
-                  <option value="Enterprise GRC Advisory (ISO 27001 / ISO 42001 / SOC 2)">Enterprise GRC Advisory (ISO 27001 / ISO 42001 / SOC 2)</option>
-                  <option value="Corporate AI & Red-Teaming Training Workshop">Corporate AI &amp; Red-Teaming Training Workshop</option>
-                  <option value="Executive Security Briefing & Threat Intelligence">Executive Security Briefing &amp; Threat Intelligence</option>
-                  <option value="Custom Consultation Topic">Custom Consultation Topic</option>
-                </select>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-950 text-emerald-300 border border-emerald-700/50 mb-3">
+                  MAIN HOST • DIRECT CALENDAR
+                </span>
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-500 to-[#112649] border-2 border-emerald-400 flex items-center justify-center font-black text-white text-base shrink-0 shadow-md">
+                    RB
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-black text-white leading-tight">Rajesh Kumar Bhagia</h3>
+                    <p class="text-xs font-mono text-emerald-400">Principal AI Governance &amp; GRC Lead</p>
+                  </div>
+                </div>
               </div>
 
-              <!-- Editable Topic Detail (optional override) -->
-              <div>
-                <label for="bm-custom-topic" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">
-                  Topic Focus / Agenda Headline (Editable)
-                </label>
-                <input
-                  type="text"
-                  id="bm-custom-topic"
-                  value="Cyber GRC Audit & Cryptojacking Defense"
-                  placeholder="Edit specific topic title..."
-                  class="w-full px-3.5 py-2 rounded-lg bg-[#0b172a] border border-slate-700 text-xs text-slate-200 focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-                />
+              <!-- Meeting Metadata -->
+              <div class="space-y-2.5 text-xs text-slate-300 border-y border-slate-800 py-4 font-mono">
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span>Window: <strong class="text-white">10:00 AM – 7:00 PM IST</strong></span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  <span>Video / Direct Call: <strong class="text-white">+91 9371650121</strong></span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+                  <span>TimeZone: <strong class="text-white">IST (UTC+5:30) / EST (UTC-5)</strong></span>
+                </div>
               </div>
 
-              <!-- Date & Duration -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Total No. of Slots Booked under Availability Timeline (10 AM - 7 PM) -->
+              <div class="p-4 rounded-xl bg-[#0b172a] border border-slate-700/80 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-300">
+                    Availability Timeline (10AM–7PM)
+                  </span>
+                  <span id="bm-host-date-badge" class="text-[10px] font-mono text-emerald-400 font-bold">
+                    --
+                  </span>
+                </div>
+
+                <!-- Counters -->
+                <div class="grid grid-cols-2 gap-2.5 text-center font-mono">
+                  <div class="p-2.5 rounded-lg bg-[#071324] border border-amber-500/40">
+                    <div id="bm-total-booked-count" class="text-2xl font-black text-amber-400">0</div>
+                    <div class="text-[10px] text-slate-400 uppercase mt-0.5">Total Slots Booked</div>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-[#071324] border border-emerald-500/40">
+                    <div id="bm-total-available-count" class="text-2xl font-black text-emerald-400">18</div>
+                    <div class="text-[10px] text-slate-400 uppercase mt-0.5">Open Slots (of 18)</div>
+                  </div>
+                </div>
+
+                <!-- Visual 10am-7pm Segmented Timeline Strip -->
                 <div>
-                  <label for="bm-date" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                    Meeting Date (EST) <span class="text-red-400">*</span>
+                  <div class="flex items-center justify-between text-[9px] font-mono text-slate-400 mb-1">
+                    <span>10 AM</span>
+                    <span>12 PM</span>
+                    <span>3 PM</span>
+                    <span>5 PM</span>
+                    <span>7 PM</span>
+                  </div>
+                  <div id="bm-timeline-strip" class="grid gap-0.5 h-3 rounded overflow-hidden bg-slate-900 p-0.5 border border-slate-800" style="grid-template-columns: repeat(18, minmax(0, 1fr));"></div>
+                  <div class="flex items-center gap-3 text-[10px] font-mono text-slate-400 mt-1.5">
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-emerald-500"></span> Open</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-amber-500"></span> Booked</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-cyan-400"></span> Selected</span>
+                  </div>
+                </div>
+
+                <!-- Booked Slots Log under Main Host -->
+                <div class="pt-2 border-t border-slate-800">
+                  <div class="text-[10px] font-mono font-bold uppercase text-slate-400 mb-1.5">
+                    Booked Slots on Selected Date:
+                  </div>
+                  <div id="bm-booked-slots-list" class="space-y-1 max-h-32 overflow-y-auto text-[11px] font-mono text-slate-300">
+                    <div class="text-slate-500">No slots booked yet for this date.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-[11px] font-mono text-slate-400 pt-2 border-t border-slate-800">
+              Direct Email: <strong class="text-emerald-400">rkmvedant@gmail.com</strong>
+            </div>
+          </aside>
+
+          <!-- RIGHT WORKSPACE (8 cols): Calendly Slot Picker + Contact Info & Reasons Form -->
+          <div class="lg:col-span-8 p-6 sm:p-8">
+            <form id="bm-meeting-form" class="space-y-6">
+
+              <!-- Step 1: Date, Duration, EST<->IST Editor & 10am-7pm Slot Grid -->
+              <div class="p-5 rounded-2xl bg-[#071324] border border-slate-700/80 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                  <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
+                    1. Select Date, Topic &amp; Availability Slot (10:00 AM – 7:00 PM IST)
+                  </span>
+                  <span id="bm-selected-slot-pill" class="px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-emerald-950 text-emerald-300 border border-emerald-600/50">
+                    Selected: 10:00 AM IST
+                  </span>
+                </div>
+
+                <!-- Date, Duration & Topic Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label for="bm-date" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
+                      Date <span class="text-red-400">*</span>
+                    </label>
+                    <input
+                      type="date"
+                      id="bm-date"
+                      required
+                      class="w-full px-3 py-2 rounded-lg bg-[#0b172a] border border-slate-600 text-xs text-white font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="bm-duration" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
+                      Duration
+                    </label>
+                    <select
+                      id="bm-duration"
+                      class="w-full px-3 py-2 rounded-lg bg-[#0b172a] border border-slate-600 text-xs text-white font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    >
+                      <option value="30 mins">30 Minutes</option>
+                      <option value="45 mins" selected>45 Minutes</option>
+                      <option value="60 mins">60 Minutes</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="bm-topic" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
+                      Meeting Topic <span class="text-red-400">*</span>
+                    </label>
+                    <select
+                      id="bm-topic"
+                      required
+                      class="w-full px-3 py-2 rounded-lg bg-[#0b172a] border border-slate-600 text-xs text-white font-semibold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    >
+                      <option value="Cyber GRC Audit & Cryptojacking Defense (+398% Risk)">Cyber GRC Audit &amp; Cryptojacking Defense</option>
+                      <option value="AI Governance & EU AI Act Readiness (Annex III / FRIA)">AI Governance &amp; EU AI Act Readiness</option>
+                      <option value="Enterprise GRC Advisory (ISO 27001 / ISO 42001 / SOC 2)">Enterprise GRC (ISO 27001 / 42001 / SOC 2)</option>
+                      <option value="Corporate AI & Red-Teaming Training Workshop">Corporate AI &amp; Red-Teaming Workshop</option>
+                      <option value="Executive Security Briefing">Executive Security Briefing</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Calendly 10:00 AM - 7:00 PM IST Slot Grid -->
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-[11px] font-mono font-bold uppercase text-slate-300">
+                      Available Timings (10:00 AM – 7:00 PM IST • Click a Slot)
+                    </span>
+                    <span class="text-[10px] font-mono text-slate-400">
+                      Shows Indian TimeZone (IST) + EST Equivalent
+                    </span>
+                  </div>
+                  <div id="bm-slots-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2"></div>
+                </div>
+
+                <!-- Edit Through EST Live Sync Box -->
+                <div class="p-3.5 rounded-xl bg-[#0b172a] border border-slate-700/80 grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                  <div>
+                    <label for="bm-est-time" class="block text-[10px] font-mono font-bold uppercase tracking-wider text-cyan-400 mb-1">
+                      Edit Time Through EST (UTC-5)
+                    </label>
+                    <input
+                      type="time"
+                      id="bm-est-time"
+                      value="23:30"
+                      required
+                      class="w-full px-3 py-1.5 rounded-lg bg-[#071324] border border-cyan-500/50 text-xs text-cyan-300 font-mono font-bold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    />
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-500/40">
+                    <div class="text-[10px] font-mono uppercase text-emerald-400 font-bold">
+                      Indian TimeZone (IST • UTC+5:30)
+                    </div>
+                    <div id="bm-ist-display" class="text-sm font-black font-mono text-white mt-0.5">
+                      10:00 AM IST
+                    </div>
+                    <div id="bm-ist-date-display" class="text-[10px] font-mono text-emerald-300">
+                      Synchronized with EST
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 2: Contact Information & Reasons of Meeting -->
+              <div class="space-y-4">
+                <div class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400 border-b border-slate-800 pb-2">
+                  2. Contact Information &amp; Reasons of Meeting
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="bm-first-name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+                      Name (First Name) <span class="text-red-400">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="bm-first-name"
+                      required
+                      placeholder="e.g. Aarav"
+                      class="w-full px-3.5 py-2.5 rounded-lg bg-[#071324] border border-slate-600 text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="bm-last-name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+                      Last Name <span class="text-red-400">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="bm-last-name"
+                      required
+                      placeholder="e.g. Mehta"
+                      class="w-full px-3.5 py-2.5 rounded-lg bg-[#071324] border border-slate-600 text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label for="bm-email" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+                      Email <span class="text-red-400">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="bm-email"
+                      required
+                      placeholder="name@company.com"
+                      class="w-full px-3.5 py-2.5 rounded-lg bg-[#071324] border border-slate-600 text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="bm-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+                      Phone <span class="text-red-400">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      id="bm-phone"
+                      required
+                      placeholder="+91 / +1 ..."
+                      class="w-full px-3.5 py-2.5 rounded-lg bg-[#071324] border border-slate-600 text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="bm-company" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+                      Company <span class="text-red-400">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="bm-company"
+                      required
+                      placeholder="Organization Name"
+                      class="w-full px-3.5 py-2.5 rounded-lg bg-[#071324] border border-slate-600 text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="bm-reasons" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                    Reasons of Meeting <span class="text-red-400">*</span>
                   </label>
-                  <input
-                    type="date"
-                    id="bm-date"
+                  <div class="flex flex-wrap gap-1.5 mb-2">
+                    <button type="button" class="bm-reason-chip px-2.5 py-1 rounded-full bg-slate-800 hover:bg-emerald-800 text-[11px] font-mono text-slate-200 border border-slate-700 cursor-pointer transition-colors">Cyber GRC Audit Scope</button>
+                    <button type="button" class="bm-reason-chip px-2.5 py-1 rounded-full bg-slate-800 hover:bg-emerald-800 text-[11px] font-mono text-slate-200 border border-slate-700 cursor-pointer transition-colors">EU AI Act / ISO 42001</button>
+                    <button type="button" class="bm-reason-chip px-2.5 py-1 rounded-full bg-slate-800 hover:bg-emerald-800 text-[11px] font-mono text-slate-200 border border-slate-700 cursor-pointer transition-colors">Cryptojacking &amp; eBPF Defense</button>
+                    <button type="button" class="bm-reason-chip px-2.5 py-1 rounded-full bg-slate-800 hover:bg-emerald-800 text-[11px] font-mono text-slate-200 border border-slate-700 cursor-pointer transition-colors">Corporate Team Training</button>
+                  </div>
+                  <textarea
+                    id="bm-reasons"
                     required
-                    class="w-full px-3 py-2 rounded-lg bg-[#0b172a] border border-slate-600 text-xs text-white font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-                  />
+                    rows="3"
+                    placeholder="Describe your reasons of meeting, frameworks, or audit objectives..."
+                    class="w-full px-3.5 py-2.5 rounded-lg bg-[#071324] border border-slate-600 text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none leading-relaxed"
+                  ></textarea>
                 </div>
-                <div>
-                  <label for="bm-duration" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                    Duration
-                  </label>
-                  <select
-                    id="bm-duration"
-                    class="w-full px-3 py-2 rounded-lg bg-[#0b172a] border border-slate-600 text-xs text-white font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div class="text-[11px] font-mono text-slate-400">
+                    Booking locks the selected slot under Main Host &amp; dispatches to <strong class="text-emerald-400">rkmvedant@gmail.com</strong>
+                  </div>
+                  <button
+                    type="submit"
+                    id="bm-submit-btn"
+                    class="w-full sm:w-auto px-6 py-3 rounded-xl text-xs font-bold font-mono bg-[#16A34A] hover:bg-[#15803D] text-white shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer shrink-0"
                   >
-                    <option value="30 mins">30 Minutes</option>
-                    <option value="45 mins" selected>45 Minutes</option>
-                    <option value="60 mins">60 Minutes</option>
-                  </select>
+                    <span>Confirm &amp; Book Slot</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  </button>
                 </div>
               </div>
 
-              <!-- Edit Time through EST -->
+            </form>
+
+            <!-- Confirmation View -->
+            <div id="bm-confirmation-view" class="hidden p-6 sm:p-8 rounded-2xl bg-[#071324] border border-emerald-500/50 text-center space-y-5">
+              <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </div>
               <div>
-                <label for="bm-est-time" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                  Edit Schedule Time in EST (UTC-5) <span class="text-red-400">*</span>
-                </label>
-                <input
-                  type="time"
-                  id="bm-est-time"
-                  value="09:00"
-                  required
-                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#0b172a] border border-emerald-500/60 text-sm text-emerald-300 font-mono font-bold focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-                />
-                <!-- Quick EST Presets -->
-                <div class="flex flex-wrap gap-1.5 mt-2">
-                  <button type="button" data-est="08:30" class="bm-est-preset px-2 py-1 rounded bg-slate-800 hover:bg-emerald-700 text-[10px] font-mono text-slate-200 cursor-pointer transition-colors">08:30 EST</button>
-                  <button type="button" data-est="09:00" class="bm-est-preset px-2 py-1 rounded bg-slate-800 hover:bg-emerald-700 text-[10px] font-mono text-slate-200 cursor-pointer transition-colors">09:00 EST</button>
-                  <button type="button" data-est="10:30" class="bm-est-preset px-2 py-1 rounded bg-slate-800 hover:bg-emerald-700 text-[10px] font-mono text-slate-200 cursor-pointer transition-colors">10:30 EST</button>
-                  <button type="button" data-est="12:00" class="bm-est-preset px-2 py-1 rounded bg-slate-800 hover:bg-emerald-700 text-[10px] font-mono text-slate-200 cursor-pointer transition-colors">12:00 EST</button>
-                  <button type="button" data-est="14:00" class="bm-est-preset px-2 py-1 rounded bg-slate-800 hover:bg-emerald-700 text-[10px] font-mono text-slate-200 cursor-pointer transition-colors">14:00 EST</button>
-                </div>
+                <span class="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">Slot Booked Under Main Host</span>
+                <h3 class="text-2xl font-black text-white mt-1">Meeting Scheduled with Rajesh Bhagia</h3>
+                <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto mt-1">
+                  Your slot has been recorded in the <strong>10:00 AM – 7:00 PM IST</strong> availability timeline. Send your confirmation directly via Email or WhatsApp below.
+                </p>
               </div>
 
-              <!-- Live Converted Indian TimeZone (IST) Card -->
-              <div class="p-4 rounded-xl bg-gradient-to-br from-emerald-950/60 to-[#0b172a] border border-emerald-500/50 space-y-1.5">
-                <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold">
-                  <span>Converted Indian TimeZone (IST • UTC+5:30)</span>
-                  <span>+10h 30m</span>
-                </div>
-                <div id="bm-ist-display" class="text-lg sm:text-xl font-black font-mono text-white">
-                  07:30 PM IST
-                </div>
-                <div id="bm-ist-date-display" class="text-xs font-mono text-emerald-300">
-                  Same Day • Confirmed against EST input
-                </div>
+              <div id="bm-summary-card" class="max-w-xl mx-auto p-4 rounded-xl bg-[#0b172a] border border-slate-700 text-left text-xs font-mono space-y-1.5 text-slate-200"></div>
+
+              <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a id="bm-mailto-btn" href="#" class="px-5 py-2.5 rounded-xl text-xs font-bold font-mono bg-[#16A34A] hover:bg-[#15803D] text-white transition-all shadow-sm">
+                  Send via Email (rkmvedant@gmail.com)
+                </a>
+                <a id="bm-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl text-xs font-bold font-mono bg-[#112649] hover:bg-[#1d3d75] text-emerald-300 border border-emerald-500/40 transition-all">
+                  Confirm on WhatsApp (+91 9371650121)
+                </a>
+                <button type="button" id="bm-edit-again-btn" class="px-4 py-2.5 rounded-xl text-xs font-bold font-mono bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
+                  Book Another Slot
+                </button>
               </div>
             </div>
           </div>
 
-          <!-- Right Column (7 cols): Contact Information & Reasons of Meeting -->
-          <div class="lg:col-span-7 space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-              <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
-                Step 2 // Contact Information &amp; Reasons of Meeting
-              </span>
-              <span class="text-[11px] font-mono text-slate-400">Direct to Rajesh Bhagia</span>
-            </div>
-
-            <!-- Name & Last Name -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="bm-first-name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                  Name (First Name) <span class="text-red-400">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="bm-first-name"
-                  required
-                  placeholder="e.g. Aarav"
-                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#071324] border border-slate-600 text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-                />
-              </div>
-              <div>
-                <label for="bm-last-name" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                  Last Name <span class="text-red-400">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="bm-last-name"
-                  required
-                  placeholder="e.g. Mehta"
-                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#071324] border border-slate-600 text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <!-- Email & Phone -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="bm-email" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                  Email <span class="text-red-400">*</span>
-                </label>
-                <input
-                  type="email"
-                  id="bm-email"
-                  required
-                  placeholder="name@company.com"
-                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#071324] border border-slate-600 text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-                />
-              </div>
-              <div>
-                <label for="bm-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                  Phone <span class="text-red-400">*</span>
-                </label>
-                <input
-                  type="tel"
-                  id="bm-phone"
-                  required
-                  placeholder="+1 (555) 234-5678 or +91 98765 43210"
-                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#071324] border border-slate-600 text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <!-- Company -->
-            <div>
-              <label for="bm-company" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                Company / Organization <span class="text-red-400">*</span>
-              </label>
-              <input
-                type="text"
-                id="bm-company"
-                required
-                placeholder="e.g. Acme FinTech Holdings"
-                class="w-full px-3.5 py-2.5 rounded-lg bg-[#071324] border border-slate-600 text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-              />
-            </div>
-
-            <!-- Reasons of Meeting -->
-            <div>
-              <label for="bm-reasons" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                Reasons of Meeting <span class="text-red-400">*</span>
-              </label>
-              <div class="flex flex-wrap gap-1.5 mb-2">
-                <button type="button" class="bm-reason-chip px-2.5 py-1 rounded-full bg-slate-800 hover:bg-emerald-800 text-[11px] font-mono text-slate-200 border border-slate-700 cursor-pointer transition-colors">Cyber GRC Audit Scope</button>
-                <button type="button" class="bm-reason-chip px-2.5 py-1 rounded-full bg-slate-800 hover:bg-emerald-800 text-[11px] font-mono text-slate-200 border border-slate-700 cursor-pointer transition-colors">EU AI Act / ISO 42001</button>
-                <button type="button" class="bm-reason-chip px-2.5 py-1 rounded-full bg-slate-800 hover:bg-emerald-800 text-[11px] font-mono text-slate-200 border border-slate-700 cursor-pointer transition-colors">Cryptojacking &amp; eBPF Defense</button>
-                <button type="button" class="bm-reason-chip px-2.5 py-1 rounded-full bg-slate-800 hover:bg-emerald-800 text-[11px] font-mono text-slate-200 border border-slate-700 cursor-pointer transition-colors">Corporate Team Training</button>
-              </div>
-              <textarea
-                id="bm-reasons"
-                required
-                rows="3"
-                placeholder="Describe your reasons for meeting, target compliance frameworks, current security concerns, or audit timeline..."
-                class="w-full px-3.5 py-2.5 rounded-lg bg-[#071324] border border-slate-600 text-xs text-white focus:ring-2 focus:ring-emerald-500 focus:outline-none leading-relaxed"
-              ></textarea>
-            </div>
-
-            <!-- Submit Button -->
-            <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div class="text-[11px] font-mono text-slate-400">
-                Delivered to <strong class="text-emerald-400">rkmvedant@gmail.com</strong> &amp; Rajesh Bhagia
-              </div>
-              <button
-                type="submit"
-                id="bm-submit-btn"
-                class="w-full sm:w-auto px-6 py-3 rounded-xl text-xs font-bold font-mono bg-[#16A34A] hover:bg-[#15803D] text-white shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
-              >
-                <span>Confirm &amp; Book Meeting with Rajesh Bhagia</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-              </button>
-            </div>
-          </div>
-
-        </form>
-
-        <!-- Confirmation View (Hidden until booked) -->
-        <div id="bm-confirmation-view" class="hidden p-6 sm:p-8 rounded-2xl bg-[#071324] border border-emerald-500/50 text-center space-y-5">
-          <div class="w-14 h-14 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-          </div>
-          <div>
-            <span class="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">Meeting Request Prepared</span>
-            <h3 class="text-2xl font-black text-white mt-1">Rajesh Bhagia Direct Meeting Confirmed</h3>
-            <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto mt-1">
-              Your meeting details have been formatted in both <strong>EST</strong> and <strong>Indian TimeZone (IST)</strong>. Use the direct dispatch buttons below to send immediately.
-            </p>
-          </div>
-
-          <div id="bm-summary-card" class="max-w-xl mx-auto p-4 rounded-xl bg-[#0b172a] border border-slate-700 text-left text-xs font-mono space-y-1.5 text-slate-200"></div>
-
-          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <a id="bm-mailto-btn" href="#" class="px-5 py-2.5 rounded-xl text-xs font-bold font-mono bg-[#16A34A] hover:bg-[#15803D] text-white transition-all shadow-sm">
-              Send via Email (rkmvedant@gmail.com)
-            </a>
-            <a id="bm-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl text-xs font-bold font-mono bg-[#112649] hover:bg-[#1d3d75] text-emerald-300 border border-emerald-500/40 transition-all">
-              Confirm on WhatsApp (+91 9371650121)
-            </a>
-            <button type="button" id="bm-edit-again-btn" class="px-4 py-2.5 rounded-xl text-xs font-bold font-mono bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
-              Edit Schedule / Details
-            </button>
-          </div>
         </div>
       </div>
 
@@ -372,24 +446,23 @@
       <!-- TAB 3: EST <-> IST TimeZone Guide -->
       <div id="bm-panel-timezone" role="tabpanel" class="bm-tab-panel hidden p-6 sm:p-8 lg:p-10">
         <div class="mb-4">
-          <h3 class="text-lg font-black text-white">US Eastern (EST, UTC-5) to Indian Standard Time (IST, UTC+5:30) Overlap</h3>
-          <p class="text-xs text-slate-300 mt-1">India Standard Time is <strong>+10 hours 30 minutes</strong> ahead of EST. Morning slots in EST align cleanly with evening executive hours in India.</p>
+          <h3 class="text-lg font-black text-white">Main Host Availability Window: 10:00 AM – 7:00 PM IST (UTC+5:30)</h3>
+          <p class="text-xs text-slate-300 mt-1">Indian Standard Time is <strong>+10 hours 30 minutes</strong> ahead of US Eastern Standard Time (EST, UTC-5).</p>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs font-mono">
             <thead>
               <tr class="border-b border-slate-800 text-slate-400 uppercase">
-                <th class="py-2.5 pr-4">EST (UTC-5)</th>
-                <th class="py-2.5 px-4">Indian TimeZone (IST, UTC+5:30)</th>
-                <th class="py-2.5 pl-4">Availability Window</th>
+                <th class="py-2.5 pr-4">Indian TimeZone (IST • Host Window)</th>
+                <th class="py-2.5 px-4">EST Equivalent (UTC-5)</th>
+                <th class="py-2.5 pl-4">Session Type</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-800/70 text-slate-200">
-              <tr><td class="py-2.5 pr-4">08:00 AM EST</td><td class="py-2.5 px-4 text-emerald-400 font-bold">06:30 PM IST (Same Day)</td><td class="py-2.5 pl-4">Optimal Executive Overlap</td></tr>
-              <tr><td class="py-2.5 pr-4">09:00 AM EST</td><td class="py-2.5 px-4 text-emerald-400 font-bold">07:30 PM IST (Same Day)</td><td class="py-2.5 pl-4">Primary Advisory Slot</td></tr>
-              <tr><td class="py-2.5 pr-4">10:30 AM EST</td><td class="py-2.5 px-4 text-emerald-400 font-bold">09:00 PM IST (Same Day)</td><td class="py-2.5 pl-4">Standard Technical Briefing</td></tr>
-              <tr><td class="py-2.5 pr-4">12:00 PM EST</td><td class="py-2.5 px-4 text-emerald-400 font-bold">10:30 PM IST (Same Day)</td><td class="py-2.5 pl-4">Late Evening IST Slot</td></tr>
-              <tr><td class="py-2.5 pr-4">02:00 PM EST</td><td class="py-2.5 px-4 text-amber-300 font-bold">12:30 AM IST (+1 Day)</td><td class="py-2.5 pl-4">By Prior Request</td></tr>
+              <tr><td class="py-2.5 pr-4 text-emerald-400 font-bold">10:00 AM – 12:00 PM IST</td><td class="py-2.5 px-4">11:30 PM – 01:30 AM EST (-1 Day)</td><td class="py-2.5 pl-4">APAC / India Morning</td></tr>
+              <tr><td class="py-2.5 pr-4 text-emerald-400 font-bold">12:00 PM – 03:30 PM IST</td><td class="py-2.5 px-4">01:30 AM – 05:00 AM EST</td><td class="py-2.5 pl-4">EMEA / India Midday</td></tr>
+              <tr><td class="py-2.5 pr-4 text-emerald-400 font-bold">03:30 PM – 05:30 PM IST</td><td class="py-2.5 px-4">05:00 AM – 07:00 AM EST</td><td class="py-2.5 pl-4">EU / UK Overlap</td></tr>
+              <tr><td class="py-2.5 pr-4 text-emerald-400 font-bold">05:30 PM – 07:00 PM IST</td><td class="py-2.5 px-4">07:00 AM – 08:30 AM EST</td><td class="py-2.5 pl-4">US East Coast Overlap</td></tr>
             </tbody>
           </table>
         </div>
@@ -401,6 +474,75 @@
 
 <script is:inline>
   (function() {
+    // 18 half-hour slots between 10:00 AM and 7:00 PM IST (10:00 through 18:30)
+    const HOST_SLOTS_IST = [];
+    for (let mins = 10 * 60; mins < 19 * 60; mins += 30) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      const key = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      HOST_SLOTS_IST.push({ key, mins, h, m });
+    }
+
+    const STORAGE_KEY = 'rkmidigi_calendly_bookings_v1';
+
+    function loadBookings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveBookings(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (_) {}
+    }
+
+    function format12h(h24, m) {
+      const ampm = h24 >= 12 ? 'PM' : 'AM';
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${ampm}`;
+    }
+
+    // Given IST minutes (0..1439), compute EST (IST - 630 mins)
+    function istMinsToEst(istMins) {
+      let estMins = istMins - 630;
+      let dayShift = 0;
+      if (estMins < 0) {
+        estMins += 1440;
+        dayShift = -1;
+      }
+      const h = Math.floor(estMins / 60);
+      const m = estMins % 60;
+      return {
+        h,
+        m,
+        time24: `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`,
+        label: `${format12h(h, m)} EST${dayShift < 0 ? ' (-1d)' : ''}`
+      };
+    }
+
+    // Given EST HH:MM, compute IST (EST + 630 mins)
+    function estToIst(estTimeStr) {
+      const [hhStr, mmStr] = (estTimeStr || '23:30').split(':');
+      const estH = parseInt(hhStr, 10) || 0;
+      const estM = parseInt(mmStr, 10) || 0;
+      const totalEst = estH * 60 + estM;
+      const totalIst = totalEst + 630;
+      const dayShift = Math.floor(totalIst / 1440);
+      const istRem = totalIst % 1440;
+      const istH = Math.floor(istRem / 60);
+      const istM = istRem % 60;
+      return {
+        estLabel: `${format12h(estH, estM)} EST`,
+        istLabel: `${format12h(istH, istM)} IST`,
+        istKey: `${String(istH).padStart(2, '0')}:${String(istM).padStart(2, '0')}`,
+        dayShift
+      };
+    }
+
     const tabBtns = document.querySelectorAll('.bm-tab-btn');
     const panels = {
       book: document.getElementById('bm-panel-book'),
@@ -424,86 +566,125 @@
       });
     });
 
-    const topicSelect = document.getElementById('bm-topic');
-    const customTopicInput = document.getElementById('bm-custom-topic');
     const dateInput = document.getElementById('bm-date');
     const estTimeInput = document.getElementById('bm-est-time');
+    const topicSelect = document.getElementById('bm-topic');
     const durationSelect = document.getElementById('bm-duration');
     const istDisplay = document.getElementById('bm-ist-display');
     const istDateDisplay = document.getElementById('bm-ist-date-display');
-    const presets = document.querySelectorAll('.bm-est-preset');
+    const slotsGrid = document.getElementById('bm-slots-grid');
+    const timelineStrip = document.getElementById('bm-timeline-strip');
+    const totalBookedEl = document.getElementById('bm-total-booked-count');
+    const totalAvailEl = document.getElementById('bm-total-available-count');
+    const bookedListEl = document.getElementById('bm-booked-slots-list');
+    const hostDateBadge = document.getElementById('bm-host-date-badge');
+    const selectedSlotPill = document.getElementById('bm-selected-slot-pill');
     const reasonChips = document.querySelectorAll('.bm-reason-chip');
     const reasonsTextarea = document.getElementById('bm-reasons');
 
-    // Set default date to tomorrow
     if (dateInput && !dateInput.value) {
       const d = new Date();
       d.setDate(d.getDate() + 1);
       dateInput.value = d.toISOString().slice(0, 10);
     }
 
-    if (topicSelect && customTopicInput) {
-      topicSelect.addEventListener('change', () => {
-        if (topicSelect.value !== 'Custom Consultation Topic') {
-          customTopicInput.value = topicSelect.value;
+    let selectedIstKey = '10:00';
+
+    function renderAvailability() {
+      const dateStr = dateInput?.value || '';
+      const allBookings = loadBookings();
+      const dayBookings = allBookings[dateStr] || [];
+      const bookedKeys = new Set(dayBookings.map(b => b.slotKey));
+
+      if (hostDateBadge) hostDateBadge.textContent = dateStr || 'Selected Date';
+      if (totalBookedEl) totalBookedEl.textContent = String(dayBookings.length);
+      if (totalAvailEl) totalAvailEl.textContent = String(Math.max(0, HOST_SLOTS_IST.length - dayBookings.length));
+
+      // Update booked slots list under Main Host
+      if (bookedListEl) {
+        if (dayBookings.length === 0) {
+          bookedListEl.innerHTML = '<div class="text-slate-500">0 slots booked yet on ' + dateStr + '. All 18 slots (10 AM–7 PM IST) open.</div>';
         } else {
-          customTopicInput.value = '';
-          customTopicInput.focus();
+          bookedListEl.innerHTML = dayBookings.map(b =>
+            `<div class="px-2 py-1 rounded bg-amber-950/50 border border-amber-700/40 flex items-center justify-between gap-2">
+              <span class="text-amber-300 font-bold">${b.istLabel}</span>
+              <span class="text-slate-300 truncate">${b.name} (${b.company})</span>
+            </div>`
+          ).join('');
         }
-      });
-    }
-
-    function format12h(h24, m) {
-      const ampm = h24 >= 12 ? 'PM' : 'AM';
-      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-      return `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${ampm}`;
-    }
-
-    function computeIstFromEst() {
-      if (!estTimeInput || !istDisplay || !istDateDisplay) return { estLabel: '', istLabel: '', istDateLabel: '' };
-      const [hhStr, mmStr] = (estTimeInput.value || '09:00').split(':');
-      const estH = parseInt(hhStr, 10) || 0;
-      const estM = parseInt(mmStr, 10) || 0;
-
-      // IST = EST + 10 hours 30 minutes (630 minutes)
-      const totalEstMins = estH * 60 + estM;
-      const totalIstMins = totalEstMins + 630;
-      const dayShift = Math.floor(totalIstMins / 1440);
-      const istRemMins = totalIstMins % 1440;
-      const istH = Math.floor(istRemMins / 60);
-      const istM = istRemMins % 60;
-
-      const estFormatted = `${format12h(estH, estM)} EST`;
-      const istFormatted = `${format12h(istH, istM)} IST`;
-
-      let istDateStr = 'Same Day';
-      if (dateInput && dateInput.value) {
-        const baseDate = new Date(dateInput.value + 'T00:00:00');
-        baseDate.setDate(baseDate.getDate() + dayShift);
-        const yyyy = baseDate.getFullYear();
-        const mm = String(baseDate.getMonth() + 1).padStart(2, '0');
-        const dd = String(baseDate.getDate()).padStart(2, '0');
-        istDateStr = `${yyyy}-${mm}-${dd}${dayShift > 0 ? ' (+1 Day in India)' : ' (Same Calendar Date)'}`;
-      } else if (dayShift > 0) {
-        istDateStr = '+1 Day in India';
       }
 
-      istDisplay.textContent = istFormatted;
-      istDateDisplay.textContent = `${istDateStr} • Converted from ${estFormatted}`;
+      // Render 10am-7pm segmented timeline strip
+      if (timelineStrip) {
+        timelineStrip.innerHTML = HOST_SLOTS_IST.map(slot => {
+          const isBooked = bookedKeys.has(slot.key);
+          const isSelected = slot.key === selectedIstKey;
+          const color = isBooked ? 'bg-amber-500' : isSelected ? 'bg-cyan-400' : 'bg-emerald-500/80';
+          return `<div title="${format12h(slot.h, slot.m)} IST (${isBooked ? 'Booked' : 'Available'})" class="${color} h-full rounded-[1px]"></div>`;
+        }).join('');
+      }
 
-      return { estLabel: estFormatted, istLabel: istFormatted, istDateLabel: istDateStr };
+      // Render Calendly Slot Grid
+      if (slotsGrid) {
+        slotsGrid.innerHTML = HOST_SLOTS_IST.map(slot => {
+          const isBooked = bookedKeys.has(slot.key);
+          const isSelected = slot.key === selectedIstKey && !isBooked;
+          const istLbl = format12h(slot.h, slot.m);
+          const estInfo = istMinsToEst(slot.mins);
+
+          if (isBooked) {
+            return `<button type="button" disabled class="p-2 rounded-lg border border-amber-700/40 bg-amber-950/30 text-left opacity-65 cursor-not-allowed">
+              <div class="text-[11px] font-mono font-bold text-amber-300 line-through">${istLbl}</div>
+              <div class="text-[9px] font-mono text-amber-400 uppercase">Booked</div>
+            </button>`;
+          }
+
+          return `<button type="button" data-slot-key="${slot.key}" data-est-24="${estInfo.time24}" class="bm-slot-btn p-2 rounded-lg border text-left transition-all cursor-pointer ${
+            isSelected
+              ? 'bg-[#16A34A] border-emerald-400 text-white shadow-sm'
+              : 'bg-[#0b172a] hover:bg-[#112649] border-slate-700 text-slate-200'
+          }">
+            <div class="text-[11px] font-mono font-bold">${istLbl}</div>
+            <div class="text-[9px] font-mono ${isSelected ? 'text-emerald-100' : 'text-slate-400'}">${estInfo.label}</div>
+          </button>`;
+        }).join('');
+
+        slotsGrid.querySelectorAll('.bm-slot-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedIstKey = btn.getAttribute('data-slot-key') || '10:00';
+            const est24 = btn.getAttribute('data-est-24') || '23:30';
+            if (estTimeInput) estTimeInput.value = est24;
+            syncEstDisplay();
+            renderAvailability();
+          });
+        });
+      }
     }
 
-    if (estTimeInput) estTimeInput.addEventListener('input', computeIstFromEst);
-    if (dateInput) dateInput.addEventListener('change', computeIstFromEst);
-    presets.forEach(p => {
-      p.addEventListener('click', () => {
-        if (estTimeInput) {
-          estTimeInput.value = p.getAttribute('data-est');
-          computeIstFromEst();
-        }
+    function syncEstDisplay() {
+      const conv = estToIst(estTimeInput?.value || '23:30');
+      if (istDisplay) istDisplay.textContent = conv.istLabel;
+      if (istDateDisplay) {
+        const dateVal = dateInput?.value || '';
+        istDateDisplay.textContent = `${dateVal}${conv.dayShift > 0 ? ' (+1d from EST)' : ''} • From ${conv.estLabel}`;
+      }
+      if (selectedSlotPill) selectedSlotPill.textContent = `Selected: ${conv.istLabel} (${conv.estLabel})`;
+      selectedIstKey = conv.istKey;
+      return conv;
+    }
+
+    if (estTimeInput) {
+      estTimeInput.addEventListener('input', () => {
+        syncEstDisplay();
+        renderAvailability();
       });
-    });
+    }
+    if (dateInput) {
+      dateInput.addEventListener('change', () => {
+        syncEstDisplay();
+        renderAvailability();
+      });
+    }
 
     reasonChips.forEach(chip => {
       chip.addEventListener('click', () => {
@@ -518,7 +699,8 @@
       });
     });
 
-    computeIstFromEst();
+    syncEstDisplay();
+    renderAvailability();
 
     const form = document.getElementById('bm-meeting-form');
     const confirmView = document.getElementById('bm-confirmation-view');
@@ -530,10 +712,10 @@
     if (form) {
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const conv = computeIstFromEst();
+        const conv = syncEstDisplay();
+        const dateStr = dateInput?.value || '';
         const refId = 'RKM-MTG-' + Date.now().toString(36).toUpperCase();
-        const topic = (customTopicInput?.value || topicSelect?.value || '').trim();
-        const dateEst = dateInput?.value || '';
+        const topic = topicSelect?.value || '';
         const duration = durationSelect?.value || '45 mins';
         const firstName = document.getElementById('bm-first-name')?.value.trim() || '';
         const lastName = document.getElementById('bm-last-name')?.value.trim() || '';
@@ -542,14 +724,32 @@
         const company = document.getElementById('bm-company')?.value.trim() || '';
         const reasons = reasonsTextarea?.value.trim() || '';
 
+        // Save booked slot under Main Host for this date
+        const allBookings = loadBookings();
+        if (!Array.isArray(allBookings[dateStr])) allBookings[dateStr] = [];
+        if (!allBookings[dateStr].some(b => b.slotKey === conv.istKey)) {
+          allBookings[dateStr].push({
+            slotKey: conv.istKey,
+            istLabel: conv.istLabel,
+            estLabel: conv.estLabel,
+            name: `${firstName} ${lastName}`,
+            company,
+            topic,
+            refId
+          });
+          saveBookings(allBookings);
+        }
+        renderAvailability();
+
         const bodyText = [
           `Hello Rajesh Bhagia / RKMIDIGILABS,`,
           ``,
           `Meeting Reference: ${refId}`,
-          `Topic: ${topic}`,
-          `Duration: ${duration}`,
-          `Requested Slot (EST): ${dateEst} at ${conv.estLabel}`,
-          `Indian TimeZone (IST): ${conv.istDateLabel} at ${conv.istLabel}`,
+          `Main Host: Rajesh Kumar Bhagia`,
+          `Topic: ${topic} (${duration})`,
+          `Date: ${dateStr}`,
+          `Indian TimeZone (IST): ${conv.istLabel}`,
+          `EST Equivalent: ${conv.estLabel}`,
           ``,
           `Contact Information:`,
           `- Name: ${firstName} ${lastName}`,
@@ -564,9 +764,10 @@
         if (summaryCard) {
           summaryCard.innerHTML = `
             <div><span class="text-slate-400">Ref ID:</span> <strong class="text-emerald-400">${refId}</strong></div>
+            <div><span class="text-slate-400">Main Host:</span> <strong>Rajesh Kumar Bhagia</strong></div>
             <div><span class="text-slate-400">Topic:</span> <strong>${topic}</strong> (${duration})</div>
-            <div><span class="text-slate-400">EST Slot:</span> <strong>${dateEst} • ${conv.estLabel}</strong></div>
-            <div><span class="text-slate-400">Indian Time (IST):</span> <strong class="text-emerald-300">${conv.istDateLabel} • ${conv.istLabel}</strong></div>
+            <div><span class="text-slate-400">Indian Time (IST):</span> <strong class="text-emerald-300">${dateStr} • ${conv.istLabel}</strong></div>
+            <div><span class="text-slate-400">EST Equivalent:</span> <strong>${conv.estLabel}</strong></div>
             <div><span class="text-slate-400">Contact:</span> <strong>${firstName} ${lastName}</strong> (${company})</div>
             <div><span class="text-slate-400">Email / Phone:</span> ${email} • ${phone}</div>
             <div><span class="text-slate-400">Reasons:</span> ${reasons}</div>
@@ -574,7 +775,7 @@
         }
 
         if (mailtoBtn) {
-          mailtoBtn.setAttribute('href', `mailto:rkmvedant@gmail.com?cc=rajeshbhagia500@gmail.com&subject=${encodeURIComponent(`[Book a Meeting - Rajesh Bhagia Direct] ${topic} (${refId})`)}&body=${encodeURIComponent(bodyText)}`);
+          mailtoBtn.setAttribute('href', `mailto:rkmvedant@gmail.com?cc=rajeshbhagia500@gmail.com&subject=${encodeURIComponent(`[Calendly Booking - Rajesh Bhagia Direct] ${topic} (${refId})`)}&body=${encodeURIComponent(bodyText)}`);
         }
         if (whatsappBtn) {
           whatsappBtn.setAttribute('href', `https://wa.me/919371650121?text=${encodeURIComponent(bodyText)}`);
@@ -582,23 +783,6 @@
 
         form.classList.add('hidden');
         if (confirmView) confirmView.classList.remove('hidden');
-
-        // Optional local API dispatch if running locally
-        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-          try {
-            await fetch('http://localhost:4322/api/inquire', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                name: `${firstName} ${lastName}`,
-                email,
-                phone,
-                service: `Book a Meeting: ${topic}`,
-                description: `Company: ${company}\nEST: ${dateEst} ${conv.estLabel}\nIST: ${conv.istDateLabel} ${conv.istLabel}\nReasons: ${reasons}`
-              })
-            });
-          } catch (_) {}
-        }
       });
     }
 
@@ -606,6 +790,7 @@
       editAgainBtn.addEventListener('click', () => {
         if (confirmView) confirmView.classList.add('hidden');
         if (form) form.classList.remove('hidden');
+        renderAvailability();
       });
     }
   })();
