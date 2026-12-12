@@ -1,5 +1,5 @@
 ---
-// Calendly-Style Book a Meeting with Rajesh Bhagia Direct
+// Calendly-Style Book a Meeting with Rajesh Kishinchand Bhagia Direct
 // Features: Main Host Panel with Live Total Slots Booked under 10:00 AM - 7:00 PM IST Availability Timeline,
 // Interactive 10 AM - 7 PM Slot Grid with EST <-> IST Conversion, and Contact Info + Reasons of Meeting Form
 ---
@@ -7,7 +7,7 @@
 <section
   id="book-meeting"
   class="py-16 lg:py-24 bg-[#071120] text-white border-y border-emerald-950/70 relative overflow-hidden scroll-mt-16"
-  aria-label="Calendly-Style Meeting Scheduler with Rajesh Bhagia Direct"
+  aria-label="Calendly-Style Meeting Scheduler with Rajesh Kishinchand Bhagia Direct"
 >
   <div class="absolute inset-0 bg-[radial-gradient(circle_at_15%_25%,rgba(16,185,129,0.08),transparent_55%)] pointer-events-none"></div>
   <div class="absolute inset-0 bg-[radial-gradient(circle_at_85%_80%,rgba(59,130,246,0.07),transparent_55%)] pointer-events-none"></div>
@@ -21,7 +21,7 @@
         <span>CALENDLY-STYLE EXECUTIVE SCHEDULER • 10:00 AM – 7:00 PM IST</span>
       </div>
       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-        Book a Meeting with <span class="text-emerald-400">Rajesh Bhagia Direct</span>
+        Book a Meeting with <span class="text-emerald-400">Rajesh Kishinchand Bhagia</span>
       </h2>
       <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
         View live availability under the Main Host (<strong>10:00 AM – 7:00 PM IST</strong>), inspect total booked slots, edit your slot in <strong>EST</strong> or <strong>IST</strong>, and confirm your consultation.
@@ -69,7 +69,7 @@
         </div>
 
         <div class="text-[11px] font-mono text-slate-400 hidden md:block">
-          Main Host: <strong class="text-emerald-400">Rajesh Kumar Bhagia</strong> • 10:00 AM – 7:00 PM IST
+          Main Host: <strong class="text-emerald-400">Rajesh Kishinchand Bhagia</strong> • 10:00 AM – 7:00 PM IST
         </div>
       </div>
 
@@ -87,10 +87,10 @@
                 </span>
                 <div class="flex items-center gap-3.5">
                   <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-500 to-[#112649] border-2 border-emerald-400 flex items-center justify-center font-black text-white text-base shrink-0 shadow-md">
-                    RB
+                    RKB
                   </div>
                   <div>
-                    <h3 class="text-lg font-black text-white leading-tight">Rajesh Kumar Bhagia</h3>
+                    <h3 class="text-lg font-black text-white leading-tight">Rajesh Kishinchand Bhagia</h3>
                     <p class="text-xs font-mono text-emerald-400">Principal AI Governance &amp; GRC Lead</p>
                   </div>
                 </div>
@@ -384,7 +384,7 @@
               </div>
               <div>
                 <span class="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">Slot Booked Under Main Host</span>
-                <h3 class="text-2xl font-black text-white mt-1">Meeting Scheduled with Rajesh Bhagia</h3>
+                <h3 class="text-2xl font-black text-white mt-1">Meeting Scheduled with Rajesh Kishinchand Bhagia</h3>
                 <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto mt-1">
                   Your slot has been recorded in the <strong>10:00 AM – 7:00 PM IST</strong> availability timeline. Send your confirmation directly via Email or WhatsApp below.
                 </p>
@@ -742,10 +742,10 @@
         renderAvailability();
 
         const bodyText = [
-          `Hello Rajesh Bhagia / RKMIDIGILABS,`,
+          `Hello Rajesh Kishinchand Bhagia / RKMIDIGILABS,`,
           ``,
           `Meeting Reference: ${refId}`,
-          `Main Host: Rajesh Kumar Bhagia`,
+          `Main Host: Rajesh Kishinchand Bhagia`,
           `Topic: ${topic} (${duration})`,
           `Date: ${dateStr}`,
           `Indian TimeZone (IST): ${conv.istLabel}`,
@@ -764,7 +764,7 @@
         if (summaryCard) {
           summaryCard.innerHTML = `
             <div><span class="text-slate-400">Ref ID:</span> <strong class="text-emerald-400">${refId}</strong></div>
-            <div><span class="text-slate-400">Main Host:</span> <strong>Rajesh Kumar Bhagia</strong></div>
+            <div><span class="text-slate-400">Main Host:</span> <strong>Rajesh Kishinchand Bhagia</strong></div>
             <div><span class="text-slate-400">Topic:</span> <strong>${topic}</strong> (${duration})</div>
             <div><span class="text-slate-400">Indian Time (IST):</span> <strong class="text-emerald-300">${dateStr} • ${conv.istLabel}</strong></div>
             <div><span class="text-slate-400">EST Equivalent:</span> <strong>${conv.estLabel}</strong></div>
@@ -775,7 +775,7 @@
         }
 
         if (mailtoBtn) {
-          mailtoBtn.setAttribute('href', `mailto:rkmvedant@gmail.com?cc=rajeshbhagia500@gmail.com&subject=${encodeURIComponent(`[Calendly Booking - Rajesh Bhagia Direct] ${topic} (${refId})`)}&body=${encodeURIComponent(bodyText)}`);
+          mailtoBtn.setAttribute('href', `mailto:rkmvedant@gmail.com?cc=rajeshbhagia500@gmail.com&subject=${encodeURIComponent(`[Calendly Booking - Rajesh Kishinchand Bhagia] ${topic} (${refId})`)}&body=${encodeURIComponent(bodyText)}`);
         }
         if (whatsappBtn) {
           whatsappBtn.setAttribute('href', `https://wa.me/919371650121?text=${encodeURIComponent(bodyText)}`);
