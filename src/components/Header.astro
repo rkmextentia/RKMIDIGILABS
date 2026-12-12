@@ -30,6 +30,12 @@ const trainingLinks = [
 
 const advisoryLinks = [
   {
+    name: "Book a Meeting (Rajesh Direct)",
+    href: "/#book-meeting",
+    desc: "Schedule in EST → Indian TimeZone (IST)",
+    icon: `<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>`
+  },
+  {
     name: "Virtual Cyber Lab",
     href: "/#virtual-cybersecurity-app",
     desc: "Live Attack & GRC Defense Simulator App",
@@ -283,6 +289,15 @@ const isKnowledgeActive = currentPath.startsWith('/resources') || currentPath.st
         </a>
 
         <!-- Green Corporate Primary CTA Button -->
+        <a 
+          href="/#book-meeting" 
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1d3d75] hover:bg-[#254d93] text-emerald-300 border border-emerald-500/40 transition-all shadow-xs"
+          title="Book a Meeting with Rajesh Bhagia Direct (EST to IST)"
+        >
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="hidden md:inline">Book Meeting</span>
+        </a>
+
         <a 
           href="/contact" 
           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#16A34A] hover:bg-[#15803D] text-white shadow-sm transition-all"
