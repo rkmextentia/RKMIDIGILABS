@@ -141,6 +141,25 @@
                       <div class="text-[10px] text-slate-400 uppercase mt-0.5">Open Slots (of 18)</div>
                     </div>
                   </div>
+                  <!-- Host-Only Lead & Organic Telemetry -->
+                  <div class="grid grid-cols-4 gap-1.5 text-center font-mono text-[10px]">
+                    <div class="p-2 rounded bg-[#071324] border border-slate-700">
+                      <div id="bm-lead-organic" class="text-sm font-black text-cyan-400">0</div>
+                      <div class="text-slate-400 text-[9px]">Organic</div>
+                    </div>
+                    <div class="p-2 rounded bg-[#071324] border border-slate-700">
+                      <div id="bm-lead-whatsapp" class="text-sm font-black text-emerald-400">0</div>
+                      <div class="text-slate-400 text-[9px]">WhatsApp</div>
+                    </div>
+                    <div class="p-2 rounded bg-[#071324] border border-slate-700">
+                      <div id="bm-lead-enquiries" class="text-sm font-black text-amber-300">0</div>
+                      <div class="text-slate-400 text-[9px]">Enquiries</div>
+                    </div>
+                    <div class="p-2 rounded bg-[#071324] border border-slate-700">
+                      <div id="bm-lead-qualified" class="text-sm font-black text-purple-300">0</div>
+                      <div class="text-slate-400 text-[9px]">Qualified</div>
+                    </div>
+                  </div>
                 </div>
 
                 <!-- Visual 10am-7pm Segmented Timeline Strip -->
@@ -624,6 +643,18 @@
       if (isHost) {
         if (totalBookedEl) totalBookedEl.textContent = String(dayBookings.length);
         if (totalAvailEl) totalAvailEl.textContent = String(Math.max(0, HOST_SLOTS_IST.length - dayBookings.length));
+
+        try {
+          const analytics = typeof window.rkmiGetAnalytics === 'function' ? window.rkmiGetAnalytics() : JSON.parse(localStorage.getItem('rkmidigi_lead_analytics_v1') || '{}');
+          const orgEl = document.getElementById('bm-lead-organic');
+          const waEl = document.getElementById('bm-lead-whatsapp');
+          const enqEl = document.getElementById('bm-lead-enquiries');
+          const qualEl = document.getElementById('bm-lead-qualified');
+          if (orgEl) orgEl.textContent = String(analytics.organicVisitors || 0);
+          if (waEl) waEl.textContent = String(analytics.whatsappClicks || 0);
+          if (enqEl) enqEl.textContent = String(analytics.enquiries || 0);
+          if (qualEl) qualEl.textContent = String(analytics.qualifiedLeads || 0);
+        } catch (_) {}
 
         // Update booked slots list for Main Host only
         if (bookedListEl) {
