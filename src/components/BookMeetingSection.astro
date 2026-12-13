@@ -123,15 +123,23 @@
                   </span>
                 </div>
 
-                <!-- Counters -->
-                <div class="grid grid-cols-2 gap-2.5 text-center font-mono">
-                  <div class="p-2.5 rounded-lg bg-[#071324] border border-amber-500/40">
-                    <div id="bm-total-booked-count" class="text-2xl font-black text-amber-400">0</div>
-                    <div class="text-[10px] text-slate-400 uppercase mt-0.5">Total Slots Booked</div>
+                <!-- Host-Only Meeting Counters (Hidden from public visitors; visible only to authenticated Main Host) -->
+                <div id="bm-host-only-stats" class="hidden space-y-3 pt-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400">
+                      🔒 Main Host Private Metrics
+                    </span>
+                    <span class="text-[10px] font-mono text-slate-400">Host Session Active</span>
                   </div>
-                  <div class="p-2.5 rounded-lg bg-[#071324] border border-emerald-500/40">
-                    <div id="bm-total-available-count" class="text-2xl font-black text-emerald-400">18</div>
-                    <div class="text-[10px] text-slate-400 uppercase mt-0.5">Open Slots (of 18)</div>
+                  <div class="grid grid-cols-2 gap-2.5 text-center font-mono">
+                    <div class="p-2.5 rounded-lg bg-[#071324] border border-amber-500/40">
+                      <div id="bm-total-booked-count" class="text-2xl font-black text-amber-400">0</div>
+                      <div class="text-[10px] text-slate-400 uppercase mt-0.5">Total Meetings Booked</div>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-[#071324] border border-emerald-500/40">
+                      <div id="bm-total-available-count" class="text-2xl font-black text-emerald-400">18</div>
+                      <div class="text-[10px] text-slate-400 uppercase mt-0.5">Open Slots (of 18)</div>
+                    </div>
                   </div>
                 </div>
 
@@ -152,13 +160,13 @@
                   </div>
                 </div>
 
-                <!-- Booked Slots Log under Main Host -->
-                <div class="pt-2 border-t border-slate-800">
+                <!-- Booked Slots Log (Visible to Main Host Only) -->
+                <div id="bm-host-only-log" class="hidden pt-2 border-t border-slate-800">
                   <div class="text-[10px] font-mono font-bold uppercase text-slate-400 mb-1.5">
-                    Booked Slots on Selected Date:
+                    Booked Meetings on Selected Date (Host Only):
                   </div>
                   <div id="bm-booked-slots-list" class="space-y-1 max-h-32 overflow-y-auto text-[11px] font-mono text-slate-300">
-                    <div class="text-slate-500">No slots booked yet for this date.</div>
+                    <div class="text-slate-500">No meetings booked yet for this date.</div>
                   </div>
                 </div>
               </div>
@@ -590,27 +598,45 @@
 
     let selectedIstKey = '10:00';
 
+    function isMainHostAuthenticated() {
+      try {
+        const token = sessionStorage.getItem('rkmidigi_admin_token');
+        const expires = parseInt(sessionStorage.getItem('rkmidigi_admin_expires') || '0', 10);
+        return Boolean(token) && expires > Date.now();
+      } catch (_) {
+        return false;
+      }
+    }
+
     function renderAvailability() {
       const dateStr = dateInput?.value || '';
       const allBookings = loadBookings();
       const dayBookings = allBookings[dateStr] || [];
       const bookedKeys = new Set(dayBookings.map(b => b.slotKey));
+      const isHost = isMainHostAuthenticated();
+
+      const hostOnlyStats = document.getElementById('bm-host-only-stats');
+      const hostOnlyLog = document.getElementById('bm-host-only-log');
+      if (hostOnlyStats) hostOnlyStats.classList.toggle('hidden', !isHost);
+      if (hostOnlyLog) hostOnlyLog.classList.toggle('hidden', !isHost);
 
       if (hostDateBadge) hostDateBadge.textContent = dateStr || 'Selected Date';
-      if (totalBookedEl) totalBookedEl.textContent = String(dayBookings.length);
-      if (totalAvailEl) totalAvailEl.textContent = String(Math.max(0, HOST_SLOTS_IST.length - dayBookings.length));
+      if (isHost) {
+        if (totalBookedEl) totalBookedEl.textContent = String(dayBookings.length);
+        if (totalAvailEl) totalAvailEl.textContent = String(Math.max(0, HOST_SLOTS_IST.length - dayBookings.length));
 
-      // Update booked slots list under Main Host
-      if (bookedListEl) {
-        if (dayBookings.length === 0) {
-          bookedListEl.innerHTML = '<div class="text-slate-500">0 slots booked yet on ' + dateStr + '. All 18 slots (10 AM–7 PM IST) open.</div>';
-        } else {
-          bookedListEl.innerHTML = dayBookings.map(b =>
-            `<div class="px-2 py-1 rounded bg-amber-950/50 border border-amber-700/40 flex items-center justify-between gap-2">
-              <span class="text-amber-300 font-bold">${b.istLabel}</span>
-              <span class="text-slate-300 truncate">${b.name} (${b.company})</span>
-            </div>`
-          ).join('');
+        // Update booked slots list for Main Host only
+        if (bookedListEl) {
+          if (dayBookings.length === 0) {
+            bookedListEl.innerHTML = '<div class="text-slate-500">0 meetings booked yet on ' + dateStr + '.</div>';
+          } else {
+            bookedListEl.innerHTML = dayBookings.map(b =>
+              `<div class="px-2 py-1 rounded bg-amber-950/50 border border-amber-700/40 flex items-center justify-between gap-2">
+                <span class="text-amber-300 font-bold">${b.istLabel}</span>
+                <span class="text-slate-300 truncate">${b.name} (${b.company})</span>
+              </div>`
+            ).join('');
+          }
         }
       }
 
