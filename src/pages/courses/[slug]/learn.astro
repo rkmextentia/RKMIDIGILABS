@@ -19,8 +19,8 @@ const initialLesson = lessons[0];
 ---
 
 <BaseLayout 
-  title={`${course.title} — Video Classroom | RKMIDIGILABS`} 
-  description={`Interactive video learning portal for ${course.title}.`}
+  title={`${course.title.length > 42 ? course.title.slice(0, 39) + '...' : course.title} — Video | RKMIDIGILABS`} 
+  description={`Interactive video classroom for ${course.title}: hands-on Cybersecurity & AI Governance modules, checklists & certification prep.`}
 >
   <!-- Classroom Top Bar -->
   <div class="bg-[#0b182d] text-white border-b border-slate-800 px-4 sm:px-6 py-3 flex items-center justify-between">

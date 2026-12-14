@@ -32,21 +32,28 @@ const officialBaseUrl = 'https://rkmidigilabs.vercel.app';
 const siteBase = (Astro.site ? Astro.site.toString() : officialBaseUrl).replace(/\/$/, '');
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '';
+const isPrivateRoute =
+  currentPath === '/404' ||
+  currentPath.startsWith('/admin') ||
+  currentPath === '/login' ||
+  currentPath === '/register' ||
+  currentPath === '/dashboard';
+const shouldNoIndex = Boolean(noindex || isPrivateRoute);
 const cleanCanonicalUrl = canonicalUrl && canonicalUrl.startsWith('http')
   ? canonicalUrl
   : `${officialBaseUrl}${currentPath ? currentPath : '/'}`;
 
 const siteTitle = title.includes('RKMIDIGILABS')
   ? title
-  : `${title} | RKMIDIGILABS — Official Platform`;
+  : `${title} | RKMIDIGILABS`;
 
 const ytInfo = youtubeUrl ? getYouTubeInfo(youtubeUrl) : null;
 const resolvedImage = ytInfo 
   ? ytInfo.thumbnailMaxRes 
   : (image.startsWith('http') ? image : `${officialBaseUrl}${image.startsWith('/') ? '' : '/'}${image}`);
 
-// High-Intent SEO Keywords for Google SERP (India & International)
-const baseKeywords = "RKMIDIGILABS, RKM DigiLabs, rkmidigilabs.vercel.app, AI Governance Consulting India, Enterprise GRC Advisory, ISO/IEC 42001 Lead Implementer, ISO 42001 AIMS Audit, SOC 2 Type II Readiness Consultant, ISO 27001:2022 Certification, EU AI Act Compliance, Annex III High-Risk AI, Fundamental Rights Impact Assessment FRIA, NIST AI RMF 1.0, IAPP AIGP Training India, Corporate IT Training AI Cybersecurity, Cyber GRC Audit, Kubernetes Cryptojacking Defense, eBPF Cloud Security, AiTM Phishing FIDO2 WebAuthn, AI Red-Teaming, Third-Party Risk Management TPRM, Rajesh Kishinchand Bhagia";
+// High-Intent SEO Keywords for Google SERP (India & International - 30 Target Keywords)
+const baseKeywords = "Cybersecurity Services, Cybersecurity Consulting, Cybersecurity Training, Cybersecurity Courses, Information Security, Network Security, Cloud Security, Ethical Hacking, Penetration Testing, Vulnerability Assessment, Cybersecurity Audit, Cybersecurity Risk Assessment, SOC Services, ISO 27001 Consulting, Security Awareness Training, Incident Response, SIEM Training, Data Protection, Cybersecurity Certification, Corporate Cybersecurity Training, AI Governance Consulting, AI Risk Management, AI Audit Services, AIGP Training, ISO 42001 Consulting, GRC Consulting, ServiceNow GRC Training, SOC 2 Consulting, Enterprise Risk Management, IT Risk and Compliance, RKMIDIGILABS";
 const keywordsString = tags && tags.length > 0 ? `${tags.join(', ')}, ${baseKeywords}` : baseKeywords;
 
 // Dynamic BreadcrumbList Structured Data for Google SERP Navigation Trails
@@ -263,9 +270,9 @@ const jsonLdVideo = ytInfo ? {
 <meta name="apple-mobile-web-app-title" content="RKMIDIGILABS" />
 
 <!-- Search Engine Indexing & Bot Directives -->
-<meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
-<meta name="googlebot" content={noindex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
-<meta name="bingbot" content={noindex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
+<meta name="robots" content={shouldNoIndex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+<meta name="googlebot" content={shouldNoIndex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
+<meta name="bingbot" content={shouldNoIndex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
 {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
 <meta name="geo.region" content="IN" />
 <meta name="geo.placename" content="India" />
