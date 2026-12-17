@@ -29,7 +29,7 @@ const challengeSchema = {
 
 <section
   id="next-target-challenge"
-  class="relative bg-[#060d1b] text-white py-12 lg:py-16 border-b border-blue-900/60 overflow-hidden scroll-mt-16"
+  class="relative bg-[#060d1b] text-white py-9 lg:py-12 border-b border-blue-900/60 overflow-hidden scroll-mt-16"
   aria-label="60-Second Cybersecurity Readiness Challenge"
 >
   <!-- Electric Blue Ambient Glow -->
@@ -39,16 +39,16 @@ const challengeSchema = {
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
     <!-- Viral Campaign Header -->
-    <div class="text-center max-w-3xl mx-auto mb-8">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-950/90 border border-sky-400/40 text-sky-300 text-[11px] font-mono font-bold uppercase tracking-widest mb-3">
+    <div class="text-center max-w-3xl mx-auto mb-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/90 border border-sky-400/40 text-sky-300 text-[11px] font-mono font-bold uppercase tracking-widest mb-2.5">
         <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
-        <span>60-SECOND CYBERSECURITY READINESS CHALLENGE</span>
+        <span>OPTIONAL 60-SECOND CYBERSECURITY CHALLENGE</span>
       </div>
-      <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white uppercase">
+      <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white uppercase">
         YOU ARE THE <span class="text-sky-400">NEXT TARGET.</span> ARE YOU READY?
       </h2>
-      <p class="mt-2.5 text-slate-300 text-xs sm:text-sm leading-relaxed">
-        Test your executive &amp; security instincts across <strong>5 real enterprise attack scenarios</strong> in 60 seconds and get an instant readiness score + prioritized remediation plan.
+      <p class="mt-2 text-slate-300 text-xs sm:text-sm leading-relaxed">
+        Gauge your enterprise readiness across <strong>5 live threat scenarios</strong> in under 60 seconds and get an instant readiness score—or jump straight to your consultation below.
       </p>
     </div>
 
@@ -105,20 +105,27 @@ const challengeSchema = {
           </div>
         </div>
 
-        <div>
+        <div class="flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
             id="ntc-start-btn"
             data-cta="challenge_start"
-            class="px-7 py-3.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-500 text-white shadow-lg transition-all cursor-pointer inline-flex items-center gap-2"
+            class="px-7 py-3 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-500 text-white shadow-lg transition-all cursor-pointer inline-flex items-center gap-2"
           >
-            <span>Start 60-Second Readiness Challenge</span>
+            <span>Start 60-Second Challenge</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
           </button>
-          <p class="text-[11px] text-slate-400 font-mono mt-2.5">
-            Instant Readiness Score (0–100%) • Free • Built for Founders, CTOs, CISOs &amp; GRC Leads
-          </p>
+          <a
+            href="/#book-meeting"
+            data-cta="challenge_skip_to_consult"
+            class="px-5 py-3 rounded-xl font-bold text-xs bg-[#071324] hover:bg-slate-800 text-slate-300 border border-slate-700 transition-colors"
+          >
+            Skip to Consultation ↓
+          </a>
         </div>
+        <p class="text-[11px] text-slate-400 font-mono">
+          Instant Readiness Score (0–100%) • Free &amp; Optional • 5 Real Scenarios
+        </p>
       </div>
 
       <!-- SCREEN 2: Active Scenario Question View -->

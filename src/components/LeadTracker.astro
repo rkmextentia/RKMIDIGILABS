@@ -1,30 +1,37 @@
 ---
-// Zero-Cost First-Party Lead & Organic Conversion Tracker (₹0 Cost)
-// Tracks: Organic Visitors (Google/Bing/Direct/UTM), WhatsApp Clicks, Enquiries, Meeting Bookings & Qualified Leads
+// Zero-Cost First-Party Lead, Scroll Depth, Engagement Rate & Organic Conversion Tracker (₹0 Cost)
+// Tracks: Organic Visitors (Google/Bing/Direct/UTM), Scroll Depth (25/50/75/90%), Engaged Sessions,
+// CTA Clicks, WhatsApp Clicks, Enquiries, Meeting Bookings, Qualified Leads & Organic Conversions -> GA4/dataLayer
 ---
 
 <script is:inline>
   (function() {
     const KEY = 'rkmidigi_lead_analytics_v1';
     const SESSION_KEY = 'rkmidigi_session_counted_v1';
+    const SESSION_SOURCE_KEY = 'rkmidigi_session_source_v1';
 
     function loadStats() {
       try {
         const raw = localStorage.getItem(KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          const pageViews = parsed.pageViews || 0;
+          const engagedSessions = parsed.engagedSessions || 0;
           return {
             organicVisitors: parsed.organicVisitors || 0,
             googleOrganic: parsed.googleOrganic || 0,
             directOrOther: parsed.directOrOther || 0,
-            pageViews: parsed.pageViews || 0,
-            engagedSessions: parsed.engagedSessions || 0,
+            pageViews,
+            engagedSessions,
+            engagementRate: pageViews > 0 ? Math.min(100, Math.round((engagedSessions / pageViews) * 100)) : 0,
             ctaClicks: parsed.ctaClicks || 0,
             serviceVisits: parsed.serviceVisits || 0,
+            scrollDepthMax: parsed.scrollDepthMax || 0,
             whatsappClicks: parsed.whatsappClicks || 0,
             enquiries: parsed.enquiries || 0,
             meetingBookings: parsed.meetingBookings || 0,
             qualifiedLeads: parsed.qualifiedLeads || 0,
+            organicConversions: parsed.organicConversions || 0,
             recentEvents: Array.isArray(parsed.recentEvents) ? parsed.recentEvents : []
           };
         }
@@ -35,18 +42,24 @@
         directOrOther: 0,
         pageViews: 0,
         engagedSessions: 0,
+        engagementRate: 0,
         ctaClicks: 0,
         serviceVisits: 0,
+        scrollDepthMax: 0,
         whatsappClicks: 0,
         enquiries: 0,
         meetingBookings: 0,
         qualifiedLeads: 0,
+        organicConversions: 0,
         recentEvents: []
       };
     }
 
     function saveStats(stats) {
       try {
+        stats.engagementRate = stats.pageViews > 0
+          ? Math.min(100, Math.round((stats.engagedSessions / stats.pageViews) * 100))
+          : 0;
         localStorage.setItem(KEY, JSON.stringify(stats));
         window.dispatchEvent(new CustomEvent('rkmi:analytics-updated', { detail: stats }));
       } catch (_) {}
@@ -65,25 +78,61 @@
       return 'direct';
     }
 
+    function isOrganicSession() {
+      try {
+        const s = sessionStorage.getItem(SESSION_SOURCE_KEY) || '';
+        return s === 'google_organic' || s === 'search_organic';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function emitGtag(eventName, params) {
+      if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push({ event: `rkmi_${eventName}`, ...params });
+      }
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params);
+      }
+    }
+
     function recordEvent(type, meta) {
       const stats = loadStats();
+      let isConversion = false;
+
       if (type === 'whatsapp_click') {
         stats.whatsappClicks += 1;
         stats.qualifiedLeads += 1;
+        isConversion = true;
       } else if (type === 'enquiry_submit' || type === 'email_enquiry_click') {
         stats.enquiries += 1;
         stats.qualifiedLeads += 1;
+        isConversion = true;
       } else if (type === 'meeting_booking') {
         stats.meetingBookings += 1;
         stats.qualifiedLeads += 1;
+        isConversion = true;
       } else if (type === 'qualified_action') {
         stats.qualifiedLeads += 1;
+        isConversion = true;
       } else if (type === 'cta_click') {
         stats.ctaClicks += 1;
       } else if (type === 'engaged_session') {
         stats.engagedSessions += 1;
       } else if (type === 'service_visit') {
         stats.serviceVisits += 1;
+      } else if (type === 'scroll_depth') {
+        const pct = parseInt(String(meta || '0'), 10) || 0;
+        if (pct > stats.scrollDepthMax) stats.scrollDepthMax = pct;
+      }
+
+      if (isConversion && isOrganicSession()) {
+        stats.organicConversions += 1;
+        emitGtag('organic_conversion', {
+          event_category: 'organic_growth',
+          conversion_type: type,
+          event_label: meta || window.location.pathname
+        });
       }
 
       stats.recentEvents.unshift({
@@ -92,19 +141,14 @@
         meta: meta || '',
         ts: new Date().toISOString()
       });
-      stats.recentEvents = stats.recentEvents.slice(0, 25);
+      stats.recentEvents = stats.recentEvents.slice(0, 30);
       saveStats(stats);
 
-      // Push to dataLayer & GA4 gtag if present (zero cost)
-      if (Array.isArray(window.dataLayer)) {
-        window.dataLayer.push({ event: `rkmi_${type}`, page_path: window.location.pathname, detail: meta || '' });
-      }
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', type, {
-          event_category: 'lead_generation',
-          event_label: meta || window.location.pathname
-        });
-      }
+      emitGtag(type, {
+        event_category: 'lead_generation',
+        event_label: meta || window.location.pathname,
+        page_path: window.location.pathname
+      });
     }
 
     // Track pageview & session organic attribution
@@ -113,6 +157,7 @@
     if (!sessionStorage.getItem(SESSION_KEY)) {
       sessionStorage.setItem(SESSION_KEY, '1');
       const src = detectSource();
+      sessionStorage.setItem(SESSION_SOURCE_KEY, src);
       if (src === 'google_organic' || src === 'search_organic') {
         stats.organicVisitors += 1;
         if (src === 'google_organic') stats.googleOrganic += 1;
@@ -124,26 +169,49 @@
 
     // Track service & solution page visits
     const p = window.location.pathname;
-    if (p.startsWith('/services') || p.startsWith('/grc-audit-report') || p.startsWith('/courses') || p.startsWith('/corporate-training') || p.startsWith('/specialised-training') || p.startsWith('/certifications') || p.startsWith('/frameworks')) {
+    if (
+      p.startsWith('/services') ||
+      p.startsWith('/telemetry') ||
+      p.startsWith('/grc-audit-report') ||
+      p.startsWith('/courses') ||
+      p.startsWith('/corporate-training') ||
+      p.startsWith('/specialised-training') ||
+      p.startsWith('/certifications') ||
+      p.startsWith('/frameworks')
+    ) {
       recordEvent('service_visit', p);
     }
 
-    // Track Engaged Session (10+ seconds OR 50%+ scroll depth, once per session)
+    // Track Engaged Session (10+ seconds OR 50%+ scroll depth) & Scroll Depth Milestones (25/50/75/90%)
     const ENGAGED_KEY = 'rkmidigi_engaged_session_v1';
+    const reachedMilestones = new Set();
+
     function markEngaged(reason) {
       if (sessionStorage.getItem(ENGAGED_KEY)) return;
       sessionStorage.setItem(ENGAGED_KEY, '1');
       recordEvent('engaged_session', reason);
     }
+
     setTimeout(() => markEngaged('10s_active'), 10000);
+
     window.addEventListener('scroll', function() {
       const docH = document.documentElement.scrollHeight - window.innerHeight;
-      if (docH > 0 && window.scrollY / docH >= 0.5) {
+      if (docH <= 0) return;
+      const pct = Math.min(100, Math.round((window.scrollY / docH) * 100));
+
+      [25, 50, 75, 90].forEach(threshold => {
+        if (pct >= threshold && !reachedMilestones.has(threshold)) {
+          reachedMilestones.add(threshold);
+          recordEvent('scroll_depth', `${threshold}%`);
+        }
+      });
+
+      if (pct >= 50) {
         markEngaged('50pct_scroll');
       }
     }, { passive: true });
 
-    // Delegated click tracking: CTAs, WhatsApp, Mailto Enquiries, Inquiry Modal triggers
+    // Delegated click tracking: CTAs, WhatsApp, Mailto Enquiries
     document.addEventListener('click', function(e) {
       const ctaEl = e.target.closest('[data-cta]');
       if (ctaEl) {

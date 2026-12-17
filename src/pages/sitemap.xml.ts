@@ -8,6 +8,7 @@ export async function GET(context: APIContext) {
 
   const staticPages = [
     '/',
+    '/telemetry',
     '/grc-audit-report',
     '/threat-research',
     '/courses',

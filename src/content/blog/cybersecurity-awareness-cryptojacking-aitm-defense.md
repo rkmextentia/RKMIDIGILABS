@@ -34,4 +34,4 @@ Synthetic voice cloning requires under 3 seconds of clean public audio to impers
 
 ## Test Attacks Live & Commission an Audit
 
-Experience how these four kill-chains work in our interactive [Virtual Cybersecurity & GRC Defense Lab](/#virtual-cybersecurity-app), explore [Cybersecurity Services](/services#capabilities-matrix), or [Book a Free Consultation](/#book-meeting) with **RKMIDIGILABS**.
+Experience how these four kill-chains work in our interactive [Virtual Cybersecurity & GRC Defense Lab](/telemetry#virtual-cybersecurity-app), explore [Cybersecurity Services](/services#capabilities-matrix), or [Book a Free Consultation](/#book-meeting) with **RKMIDIGILABS**.

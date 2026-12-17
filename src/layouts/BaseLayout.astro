@@ -16,6 +16,7 @@ interface Props {
   tags?: string[];
   youtubeUrl?: string;
   noindex?: boolean;
+  showTopBanner?: boolean;
 }
 
 const {
@@ -26,7 +27,8 @@ const {
   publishedTime,
   tags = [],
   youtubeUrl,
-  noindex = false
+  noindex = false,
+  showTopBanner = false
 } = Astro.props;
 ---
 
@@ -45,7 +47,7 @@ const {
     />
   </head>
   <body class="bg-white text-slate-900 flex flex-col min-h-screen overflow-x-hidden">
-    <TopBanner />
+    {showTopBanner && <TopBanner />}
     <Header />
     <main class="flex-1">
       <slot />
