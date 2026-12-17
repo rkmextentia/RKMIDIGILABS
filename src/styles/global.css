@@ -34,6 +34,16 @@
   h1, h2, h3, h4, h5, h6, button, input, select, textarea, p, span, a, div {
     font-family: Calibri, 'Carlito', 'Candara', 'Segoe UI', Arial, sans-serif;
   }
+
+  /* Defer offscreen layout & paint work for faster mobile & desktop initial load */
+  #virtual-cybersecurity-app,
+  #grc-cyberattacks-threat-matrix,
+  #secural-system-deck,
+  #book-meeting,
+  #search-faq-directory {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 700px;
+  }
 }
 
 /* Crisp high-contrast black typography */
