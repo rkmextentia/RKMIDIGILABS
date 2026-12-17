@@ -1,223 +1,156 @@
 ---
-// RAJESH AI | Powered by RKMIDIGILABS
-// Floating 3D Animated Virtual Assistant inspired by Windows XP Rover & Rajesh Bhagia's Portrait
+// Live Floating 3D Companion inspired by Windows XP Rover
+// Pure transparent 3D character canvas (no text, logos, labels, or overlays on the 3D stage)
+// Separate toggleable AI Conversation & Voice Drawer below/beside the companion
 ---
 
-<div id="rajesh-ai-root" class="fixed bottom-4 right-4 z-[60] font-sans select-none">
+<div id="rajesh-rover-root" class="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-[60] flex flex-col items-end gap-2 pointer-events-none select-none">
 
-  <!-- Minimized Windows XP Rover-Style Floating Launcher + Speech Bubble -->
-  <div id="rajesh-ai-launcher" class="flex flex-col items-end gap-2">
-    <!-- Rover Prompt Bubble -->
-    <div
-      id="rajesh-rover-bubble"
-      class="relative max-w-[260px] rounded-2xl bg-[#0b172a] border border-sky-400/50 text-white px-3.5 py-2.5 shadow-2xl text-xs leading-snug"
-    >
-      <button
-        type="button"
-        id="rajesh-bubble-close"
-        aria-label="Dismiss speech bubble"
-        class="absolute top-1.5 right-2 text-slate-400 hover:text-white text-[11px] font-mono cursor-pointer"
-      >
-        ✕
-      </button>
-      <div class="font-bold text-sky-300 text-[10px] font-mono uppercase tracking-wider mb-0.5">
-        RAJESH AI • RKMIDIGILABS
-      </div>
-      <p class="pr-3 text-slate-200">
-        Hi! Ready for a 60s Cyber GRC check, ISO 42001 guidance, or consultation booking?
-      </p>
-    </div>
-
-    <!-- Floating Orb Button -->
+  <!-- Optional Dismissible Speech Bubble (Rover style, separate from 3D canvas) -->
+  <div
+    id="rajesh-rover-bubble"
+    class="pointer-events-auto relative max-w-[235px] rounded-2xl rounded-br-sm bg-white text-slate-900 border border-slate-200 px-3.5 py-2.5 shadow-xl text-xs leading-snug"
+  >
     <button
       type="button"
-      id="rajesh-open-btn"
-      data-cta="rajesh_ai_open"
-      aria-label="Open RAJESH AI 3D Assistant"
-      class="group flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-gradient-to-r from-[#060d1b] via-[#0e2242] to-blue-700 hover:from-[#0b172a] hover:to-blue-600 text-white border-2 border-sky-400/70 shadow-[0_8px_30px_rgba(37,99,235,0.45)] transition-all cursor-pointer"
+      id="rajesh-bubble-close"
+      aria-label="Dismiss greeting"
+      class="absolute top-1.5 right-2 text-slate-400 hover:text-slate-700 text-[11px] font-mono cursor-pointer"
     >
-      <div class="relative w-11 h-11 rounded-full overflow-hidden border-2 border-sky-300 shrink-0 bg-[#0b172a]">
-        <img
-          src="/images/rajesh-ai-avatar.jpg"
-          alt="RAJESH AI Avatar"
-          width="44"
-          height="44"
-          decoding="async"
-          class="w-full h-full object-cover group-hover:scale-105 transition-transform"
-        />
-        <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#060d1b] animate-pulse"></span>
-      </div>
-      <div class="text-left">
-        <div class="text-xs font-black tracking-wide leading-none flex items-center gap-1.5">
-          <span>RAJESH AI</span>
-          <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-sky-400/20 text-sky-300 border border-sky-400/30">3D</span>
-        </div>
-        <div class="text-[10px] text-sky-200 font-mono mt-0.5">Ask Cyber &amp; AI Guide</div>
-      </div>
+      ✕
     </button>
+    <p class="pr-3 font-medium text-slate-800">
+      Hi! Click me to ask about Cybersecurity, GRC, ISO 42001, AIGP Training, or book a consultation.
+    </p>
   </div>
 
-  <!-- Expanded RAJESH AI Companion Panel -->
-  <section
-    id="rajesh-ai-panel"
-    aria-label="RAJESH AI 3D Virtual Assistant"
-    class="hidden w-[calc(100vw-1.5rem)] sm:w-[400px] max-h-[calc(100vh-2rem)] flex flex-col rounded-2xl bg-[#071120] text-white border-2 border-sky-500/50 shadow-[0_20px_60px_rgba(0,0,0,0.65)] overflow-hidden"
-  >
-    <!-- Branded Top Header -->
-    <div class="bg-[#060d1b] px-3.5 py-2.5 border-b border-blue-900/70 flex items-center justify-between gap-2 shrink-0">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-full overflow-hidden border border-sky-400/60 shrink-0 bg-[#0b172a]">
-          <img
-            src="/images/rajesh-ai-avatar.jpg"
-            alt="RAJESH AI — Powered by RKMIDIGILABS"
-            width="36"
-            height="36"
-            decoding="async"
-            class="w-full h-full object-cover"
-          />
+  <!-- Horizontal Layout on Desktop: AI Chat Drawer beside the pure Transparent 3D Companion -->
+  <div class="flex flex-col sm:flex-row items-end gap-2.5">
+
+    <!-- Expandable AI Conversation & Voice Drawer (Hidden until user clicks character/bubble) -->
+    <section
+      id="rajesh-chat-drawer"
+      aria-label="AI Assistant Conversation"
+      class="hidden pointer-events-auto w-[calc(100vw-1.5rem)] sm:w-[360px] max-h-[72vh] flex flex-col rounded-2xl bg-[#071120]/95 backdrop-blur-md text-white border border-blue-800/70 shadow-[0_20px_60px_rgba(0,0,0,0.6)] overflow-hidden"
+    >
+      <!-- Top Controls Strip -->
+      <div class="px-3.5 py-2.5 bg-[#060d1b] border-b border-blue-900/60 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 overflow-x-auto">
+          <button type="button" data-rover-pose="wave" class="px-2 py-1 rounded bg-[#0b172a] hover:bg-blue-900/60 text-[10px] font-mono text-sky-300 border border-slate-700 cursor-pointer">Wave</button>
+          <button type="button" data-rover-pose="sit" class="px-2 py-1 rounded bg-[#0b172a] hover:bg-blue-900/60 text-[10px] font-mono text-sky-300 border border-slate-700 cursor-pointer">Sit</button>
+          <button type="button" data-rover-pose="stand" class="px-2 py-1 rounded bg-[#0b172a] hover:bg-blue-900/60 text-[10px] font-mono text-sky-300 border border-slate-700 cursor-pointer">Stand</button>
+          <button type="button" data-rover-pose="walk" class="px-2 py-1 rounded bg-[#0b172a] hover:bg-blue-900/60 text-[10px] font-mono text-sky-300 border border-slate-700 cursor-pointer">Walk</button>
+          <button type="button" data-rover-pose="nod" class="px-2 py-1 rounded bg-[#0b172a] hover:bg-blue-900/60 text-[10px] font-mono text-sky-300 border border-slate-700 cursor-pointer">Nod</button>
         </div>
-        <div class="min-w-0">
-          <div class="text-xs font-black text-white tracking-tight truncate">
-            RAJESH AI <span class="text-sky-400 font-semibold">| Powered by RKMIDIGILABS</span>
-          </div>
-          <div class="text-[10px] text-slate-400 truncate">
-            Your Personal AI &amp; Cybersecurity Intelligence Companion.
-          </div>
+
+        <div class="flex items-center gap-1 shrink-0">
+          <button
+            type="button"
+            id="rajesh-voice-toggle"
+            title="Toggle Spoken Voice"
+            aria-label="Toggle Spoken Voice"
+            class="p-1.5 rounded-lg bg-[#0b172a] hover:bg-[#132645] text-sky-400 border border-slate-700 cursor-pointer"
+          >
+            <svg id="rajesh-speaker-on" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+            <svg id="rajesh-speaker-off" class="w-3.5 h-3.5 hidden text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
+          </button>
+
+          <button
+            type="button"
+            id="rajesh-reset-btn"
+            title="Reset Chat"
+            aria-label="Reset Chat"
+            class="p-1.5 rounded-lg bg-[#0b172a] hover:bg-[#132645] text-slate-300 hover:text-white border border-slate-700 cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </button>
+
+          <button
+            type="button"
+            id="rajesh-close-btn"
+            title="Minimize Chat"
+            aria-label="Minimize Chat"
+            class="p-1.5 rounded-lg bg-[#0b172a] hover:bg-red-950/60 text-slate-300 hover:text-white border border-slate-700 cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
         </div>
       </div>
 
-      <div class="flex items-center gap-1 shrink-0">
-        <button
-          type="button"
-          id="rajesh-voice-toggle"
-          title="Toggle Voice Speech Reply"
-          aria-label="Toggle Voice Reply"
-          class="p-1.5 rounded-lg bg-[#0b172a] hover:bg-[#132645] text-sky-400 border border-slate-700 text-xs cursor-pointer transition-colors"
-        >
-          <svg id="rajesh-speaker-on" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-          <svg id="rajesh-speaker-off" class="w-4 h-4 hidden text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
+      <!-- Quick Action Bar -->
+      <div class="px-3 py-2 bg-[#060d1b]/90 border-b border-slate-800 flex items-center gap-1.5 overflow-x-auto shrink-0">
+        <button type="button" data-rajesh-quick="quiz" class="px-2.5 py-1 rounded-lg bg-blue-600/25 hover:bg-blue-600/45 text-sky-300 border border-sky-500/40 text-[11px] font-bold whitespace-nowrap cursor-pointer">
+          GRC Questionnaire
         </button>
-
-        <button
-          type="button"
-          id="rajesh-reset-btn"
-          title="Reset Conversation"
-          aria-label="Reset Conversation"
-          class="p-1.5 rounded-lg bg-[#0b172a] hover:bg-[#132645] text-slate-300 hover:text-white border border-slate-700 text-xs cursor-pointer transition-colors"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        <button type="button" data-rajesh-quick="aigov" class="px-2.5 py-1 rounded-lg bg-[#0b172a] hover:bg-[#132645] text-slate-200 border border-slate-700 text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+          AI Governance
         </button>
-
-        <button
-          type="button"
-          id="rajesh-close-btn"
-          title="Minimize RAJESH AI"
-          aria-label="Minimize RAJESH AI"
-          class="p-1.5 rounded-lg bg-[#0b172a] hover:bg-red-950/60 text-slate-300 hover:text-white border border-slate-700 text-xs cursor-pointer transition-colors"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        <button type="button" data-rajesh-quick="training" class="px-2.5 py-1 rounded-lg bg-[#0b172a] hover:bg-[#132645] text-slate-200 border border-slate-700 text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+          IT &amp; AIGP Training
+        </button>
+        <button type="button" data-rajesh-quick="book" class="px-2.5 py-1 rounded-lg bg-[#16A34A]/25 hover:bg-[#16A34A]/45 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold whitespace-nowrap cursor-pointer">
+          Book Consult
         </button>
       </div>
-    </div>
 
-    <!-- Live 3D Three.js Character Stage -->
-    <div class="relative h-[184px] bg-gradient-to-b from-[#060d1b] via-[#0b1b36] to-[#071120] border-b border-blue-900/60 shrink-0 overflow-hidden">
-      <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(56,189,248,0.16),transparent_65%)] pointer-events-none"></div>
-      <div id="rajesh-3d-stage" class="w-full h-full"></div>
+      <!-- Conversation History -->
+      <div
+        id="rajesh-chat-messages"
+        class="flex-1 min-h-[190px] max-h-[260px] overflow-y-auto p-3.5 space-y-3 text-xs leading-relaxed select-text"
+      ></div>
 
-      <!-- Top-Left Mood Status Pill -->
-      <div class="absolute top-2.5 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#060d1b]/85 border border-sky-400/30 text-[10px] font-mono text-sky-300 backdrop-blur-xs">
-        <span id="rajesh-mood-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="rajesh-mood-text">ONLINE • READY</span>
-      </div>
-
-      <!-- Top-Right Gesture & Character Controls -->
-      <div class="absolute top-2.5 right-3 flex items-center gap-1.5">
+      <!-- Voice & Text Composer -->
+      <form id="rajesh-chat-form" class="p-2.5 bg-[#060d1b] border-t border-blue-900/60 flex items-center gap-2 shrink-0">
         <button
           type="button"
-          id="rajesh-wave-btn"
-          class="px-2 py-0.5 rounded bg-[#060d1b]/80 hover:bg-blue-900/70 text-[10px] font-mono text-slate-200 border border-slate-700 cursor-pointer transition-colors"
-          title="Trigger Wave Gesture"
+          id="rajesh-mic-btn"
+          title="Voice Input"
+          aria-label="Speak Question"
+          class="p-2.5 rounded-xl bg-[#0b172a] hover:bg-[#132645] text-sky-400 border border-slate-700 transition-all cursor-pointer shrink-0"
         >
-          Wave
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
         </button>
+
+        <input
+          type="text"
+          id="rajesh-chat-input"
+          placeholder="Ask about GRC, ISO 42001, SOC 2, AIGP..."
+          autocomplete="off"
+          class="flex-1 min-w-0 bg-[#0b172a] border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none"
+        />
+
         <button
-          type="button"
-          id="rajesh-think-btn"
-          class="px-2 py-0.5 rounded bg-[#060d1b]/80 hover:bg-blue-900/70 text-[10px] font-mono text-slate-200 border border-slate-700 cursor-pointer transition-colors"
-          title="Check Cyber Tablet"
+          type="submit"
+          id="rajesh-send-btn"
+          class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors cursor-pointer shrink-0"
         >
-          Scan
+          Send
         </button>
-      </div>
-    </div>
+      </form>
+    </section>
 
-    <!-- Quick Specialty Mode Bar -->
-    <div class="px-3 py-2 bg-[#060d1b] border-b border-slate-800 flex items-center gap-1.5 overflow-x-auto shrink-0">
-      <button type="button" data-rajesh-quick="quiz" class="px-2.5 py-1 rounded-lg bg-blue-600/25 hover:bg-blue-600/45 text-sky-300 border border-sky-500/40 text-[11px] font-bold whitespace-nowrap cursor-pointer">
-        GRC Quiz
-      </button>
-      <button type="button" data-rajesh-quick="aigov" class="px-2.5 py-1 rounded-lg bg-[#0b172a] hover:bg-[#132645] text-slate-200 border border-slate-700 text-[11px] font-semibold whitespace-nowrap cursor-pointer">
-        ISO 42001 / AI Gov
-      </button>
-      <button type="button" data-rajesh-quick="training" class="px-2.5 py-1 rounded-lg bg-[#0b172a] hover:bg-[#132645] text-slate-200 border border-slate-700 text-[11px] font-semibold whitespace-nowrap cursor-pointer">
-        Training Guide
-      </button>
-      <button type="button" data-rajesh-quick="book" class="px-2.5 py-1 rounded-lg bg-[#16A34A]/25 hover:bg-[#16A34A]/45 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold whitespace-nowrap cursor-pointer">
-        Book Consult
-      </button>
-    </div>
-
-    <!-- Conversation Feed -->
+    <!-- Pure Transparent 3D Floating Companion Stage (NO background box, NO text, NO logos, NO labels) -->
     <div
-      id="rajesh-chat-messages"
-      class="flex-1 min-h-[175px] max-h-[255px] overflow-y-auto p-3.5 space-y-3 text-xs leading-relaxed bg-[#071120] select-text"
+      id="rajesh-3d-stage"
+      role="button"
+      tabindex="0"
+      aria-label="Interactive 3D Virtual Assistant Rajesh Bhagia"
+      class="pointer-events-auto w-[148px] h-[200px] sm:w-[178px] sm:h-[238px] bg-transparent cursor-pointer shrink-0"
     ></div>
 
-    <!-- Voice & Text Input Composer -->
-    <form id="rajesh-chat-form" class="p-2.5 bg-[#060d1b] border-t border-blue-900/70 flex items-center gap-2 shrink-0">
-      <button
-        type="button"
-        id="rajesh-mic-btn"
-        title="Speak to RAJESH AI"
-        aria-label="Push to Talk Microphone"
-        class="p-2.5 rounded-xl bg-[#0b172a] hover:bg-[#132645] text-sky-400 border border-slate-700 transition-all cursor-pointer shrink-0"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
-      </button>
-
-      <input
-        type="text"
-        id="rajesh-chat-input"
-        placeholder="Ask about ISO 42001, SOC 2, AIGP, or say 'assess me'..."
-        autocomplete="off"
-        class="flex-1 min-w-0 bg-[#0b172a] border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none"
-      />
-
-      <button
-        type="submit"
-        id="rajesh-send-btn"
-        aria-label="Send Message"
-        class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition-colors cursor-pointer shrink-0"
-      >
-        Send
-      </button>
-    </form>
-  </section>
+  </div>
 </div>
 
 <script>
-  import type { Rajesh3DCharacter } from '../lib/rajesh3dCharacter';
+  import type { Rajesh3DCharacter, RajeshState } from '../lib/rajesh3dCharacter';
   import { RajeshConversationEngine, type RajeshAction } from '../lib/rajeshAiEngine';
 
-  (function initRajeshAi() {
-    const launcher = document.getElementById('rajesh-ai-launcher');
-    const panel = document.getElementById('rajesh-ai-panel');
-    const openBtn = document.getElementById('rajesh-open-btn');
-    const closeBtn = document.getElementById('rajesh-close-btn');
+  (function initRajeshRover() {
+    const stageEl = document.getElementById('rajesh-3d-stage');
+    const drawer = document.getElementById('rajesh-chat-drawer');
     const bubble = document.getElementById('rajesh-rover-bubble');
     const bubbleClose = document.getElementById('rajesh-bubble-close');
-    const stageEl = document.getElementById('rajesh-3d-stage');
+    const closeBtn = document.getElementById('rajesh-close-btn');
     const chatMessages = document.getElementById('rajesh-chat-messages');
     const chatForm = document.getElementById('rajesh-chat-form') as HTMLFormElement | null;
     const chatInput = document.getElementById('rajesh-chat-input') as HTMLInputElement | null;
@@ -226,12 +159,8 @@
     const speakerOn = document.getElementById('rajesh-speaker-on');
     const speakerOff = document.getElementById('rajesh-speaker-off');
     const resetBtn = document.getElementById('rajesh-reset-btn');
-    const waveBtn = document.getElementById('rajesh-wave-btn');
-    const thinkBtn = document.getElementById('rajesh-think-btn');
-    const moodText = document.getElementById('rajesh-mood-text');
-    const moodDot = document.getElementById('rajesh-mood-dot');
 
-    if (!launcher || !panel || !stageEl || !chatMessages) return;
+    if (!stageEl || !drawer || !chatMessages) return;
 
     let avatar: Rajesh3DCharacter | null = null;
     const engine = new RajeshConversationEngine();
@@ -247,16 +176,23 @@
       }
     } catch (_) {}
 
-    function setMoodIndicator(label: string, colorClass = 'bg-emerald-400') {
-      if (moodText) moodText.textContent = label;
-      if (moodDot) moodDot.className = `w-1.5 h-1.5 rounded-full ${colorClass} animate-pulse`;
+    // Mount pure transparent Three.js Rover asynchronously after initial paint
+    async function mountRoverStage() {
+      if (avatar || !stageEl) return;
+      try {
+        const { Rajesh3DCharacter: CharacterClass } = await import('../lib/rajesh3dCharacter');
+        avatar = new CharacterClass(stageEl);
+      } catch (_) {}
+    }
+
+    if ('requestIdleCallback' in window) {
+      (window as any).requestIdleCallback(() => mountRoverStage(), { timeout: 1200 });
+    } else {
+      setTimeout(mountRoverStage, 450);
     }
 
     function escapeHtml(str: string) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function formatAssistantText(str: string) {
@@ -272,8 +208,7 @@
         if (speakFallbackTimer) clearTimeout(speakFallbackTimer);
         speakFallbackTimer = setTimeout(() => {
           avatar?.setSpeaking(false);
-          setMoodIndicator('ONLINE • READY');
-        }, Math.min(4200, Math.max(1600, text.length * 24)));
+        }, Math.min(4200, Math.max(1500, text.length * 24)));
         return;
       }
 
@@ -290,18 +225,9 @@
           voices.find(v => /^en/i.test(v.lang));
         if (preferred) utter.voice = preferred;
 
-        utter.onstart = () => {
-          avatar?.setSpeaking(true);
-          setMoodIndicator('SPEAKING...', 'bg-sky-400');
-        };
-        utter.onend = () => {
-          avatar?.setSpeaking(false);
-          setMoodIndicator('ONLINE • READY');
-        };
-        utter.onerror = () => {
-          avatar?.setSpeaking(false);
-          setMoodIndicator('ONLINE • READY');
-        };
+        utter.onstart = () => avatar?.setSpeaking(true);
+        utter.onend = () => avatar?.setSpeaking(false);
+        utter.onerror = () => avatar?.setSpeaking(false);
         window.speechSynthesis.speak(utter);
       } catch (_) {
         avatar?.setSpeaking(false);
@@ -314,31 +240,29 @@
       } catch (_) {}
       if (speakFallbackTimer) clearTimeout(speakFallbackTimer);
       avatar?.setSpeaking(false);
-      setMoodIndicator('ONLINE • READY');
     }
 
     function handleAction(action: RajeshAction) {
       if (action.type === 'start_quiz') {
         const resp = engine.startQuestionnaire();
+        avatar?.playReaction('nod');
         appendAssistantBubble(resp.text, resp.actions, resp.speakText);
       } else if (action.type === 'quiz_answer' && action.value) {
         appendUserBubble(action.label);
         const resp = engine.answerQuestionnaire(action.value);
+        avatar?.playReaction(resp.mood === 'happy' ? 'wave' : 'nod');
         appendAssistantBubble(resp.text, resp.actions, resp.speakText);
       } else if (action.type === 'scroll' && action.target) {
         const el = document.querySelector(action.target);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          window.location.href = '/' + action.target;
-        }
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+        else window.location.href = '/' + action.target;
       } else if (action.type === 'modal') {
         const openFn = (window as any).openInquiryModal;
         if (typeof openFn === 'function') {
           openFn(
             action.service || 'Free Cyber Risk Assessment & GRC Audit',
             'RAJESH AI HANDOFF',
-            'Your request has been prioritized with context from RAJESH AI.'
+            'Prioritized with context from your virtual assistant session.'
           );
         }
       } else if (action.type === 'link' && action.target) {
@@ -359,16 +283,13 @@
       chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
-    function appendAssistantBubble(text: string, actions?: RajeshAction[], speakText?: string, providerLabel?: string) {
+    function appendAssistantBubble(text: string, actions?: RajeshAction[], speakText?: string) {
       const wrapper = document.createElement('div');
       wrapper.className = 'flex flex-col items-start gap-1.5';
 
       const card = document.createElement('div');
       card.className = 'max-w-[92%] rounded-2xl rounded-bl-xs bg-[#0d1d38] border border-slate-700/80 text-slate-200 px-3.5 py-2.5 shadow-sm';
-      const badgeHtml = providerLabel
-        ? `<div class="text-[9px] font-mono text-sky-400 uppercase mb-1">${escapeHtml(providerLabel)}</div>`
-        : '';
-      card.innerHTML = `${badgeHtml}<div>${formatAssistantText(text)}</div>`;
+      card.innerHTML = formatAssistantText(text);
       wrapper.appendChild(card);
 
       if (actions && actions.length > 0) {
@@ -400,63 +321,67 @@
       appendUserBubble(trimmed);
       history.push({ role: 'user', content: trimmed });
 
-      avatar?.setMood('thinking');
-      setMoodIndicator('ANALYZING...', 'bg-amber-400');
-
+      avatar?.setState('thinking');
       const resp = await engine.respond(trimmed, history);
       history.push({ role: 'assistant', content: resp.text });
 
-      avatar?.setMood(resp.mood === 'happy' ? 'happy' : 'speaking', resp.mood === 'happy' ? 2.2 : 0);
-      appendAssistantBubble(resp.text, resp.actions, resp.speakText, resp.providerLabel);
+      avatar?.playReaction(resp.mood === 'happy' ? 'wave' : 'nod');
+      appendAssistantBubble(resp.text, resp.actions, resp.speakText);
 
       if (typeof (window as any).rkmiTrack === 'function') {
-        (window as any).rkmiTrack('cta_click', 'rajesh_ai_message');
+        (window as any).rkmiTrack('cta_click', 'rajesh_rover_message');
       }
     }
 
-    async function openWidget() {
-      launcher.classList.add('hidden');
-      panel.classList.remove('hidden');
-      if (!avatar && stageEl) {
-        setMoodIndicator('LOADING 3D...', 'bg-sky-400');
-        try {
-          const { Rajesh3DCharacter: CharacterClass } = await import('../lib/rajesh3dCharacter');
-          avatar = new CharacterClass(stageEl);
-          setMoodIndicator('ONLINE • READY');
-        } catch (_) {
-          setMoodIndicator('TEXT & VOICE READY');
-        }
-      } else {
-        avatar?.resize();
-        avatar?.setMood('greeting', 2.0);
-      }
+    async function openDrawer() {
+      await mountRoverStage();
+      bubble?.classList.add('hidden');
+      drawer.classList.remove('hidden');
+      avatar?.playReaction('wave');
 
       if (chatMessages.children.length === 0) {
         appendAssistantBubble(
-          `Hello! I'm **RAJESH AI** (*Powered by RKMIDIGILABS*). Ask me about **Cybersecurity**, **ISO 42001 / ISO 27001 / SOC 2**, **AIGP Training**, take our 5-question **GRC Readiness Check**, or schedule directly with **Rajesh Kishinchand Bhagia**.`,
+          `Hello! How can I help your business with **Cybersecurity**, **GRC (ISO 27001 / SOC 2)**, **AI Governance (ISO 42001 / AIGP)**, or **IT Training** today?`,
           [
             { label: 'Start GRC Questionnaire', type: 'start_quiz' },
             { label: 'Book a Consultation →', type: 'scroll', target: '#book-meeting' },
             { label: 'Explore Courses', type: 'link', target: '/courses' },
           ],
-          `Hello! I am Rajesh AI, your personal AI and Cybersecurity Intelligence Companion. How can I help you today?`
+          `Hello! How can I help you with Cybersecurity, GRC, AI Governance, or Training today?`
         );
       }
     }
 
-    function closeWidget() {
+    function closeDrawer() {
       stopSpeech();
-      panel.classList.add('hidden');
-      launcher.classList.remove('hidden');
+      drawer.classList.add('hidden');
+      avatar?.playReaction('sit');
     }
 
-    openBtn?.addEventListener('click', openWidget);
-    closeBtn?.addEventListener('click', closeWidget);
+    // Clicking the transparent 3D character OR the speech bubble interacts with him & opens chat
+    stageEl.addEventListener('click', () => {
+      if (drawer.classList.contains('hidden')) {
+        openDrawer();
+      } else {
+        avatar?.playReaction('wave');
+      }
+    });
+    stageEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openDrawer();
+      }
+    });
+    bubble?.addEventListener('click', (e) => {
+      if (e.target === bubbleClose) return;
+      openDrawer();
+    });
     bubbleClose?.addEventListener('click', (e) => {
       e.stopPropagation();
       bubble?.classList.add('hidden');
       try { sessionStorage.setItem('rkmi_rover_bubble_dismissed', '1'); } catch (_) {}
     });
+    closeBtn?.addEventListener('click', closeDrawer);
 
     voiceToggle?.addEventListener('click', () => {
       voiceEnabled = !voiceEnabled;
@@ -465,21 +390,18 @@
       if (!voiceEnabled) stopSpeech();
     });
 
-    waveBtn?.addEventListener('click', () => {
-      avatar?.setMood('greeting', 2.2);
-      setMoodIndicator('GREETING', 'bg-emerald-400');
-    });
-
-    thinkBtn?.addEventListener('click', () => {
-      avatar?.setMood('thinking', 2.0);
-      setMoodIndicator('SCANNING RISK...', 'bg-sky-400');
-    });
-
     resetBtn?.addEventListener('click', () => {
       stopSpeech();
       chatMessages.innerHTML = '';
       history.length = 0;
-      openWidget();
+      openDrawer();
+    });
+
+    document.querySelectorAll('[data-rover-pose]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pose = btn.getAttribute('data-rover-pose') as RajeshState | null;
+        if (pose) avatar?.playReaction(pose);
+      });
     });
 
     document.querySelectorAll('[data-rajesh-quick]').forEach((btn) => {
@@ -487,6 +409,7 @@
         const mode = btn.getAttribute('data-rajesh-quick');
         if (mode === 'quiz') {
           const resp = engine.startQuestionnaire();
+          avatar?.playReaction('nod');
           appendAssistantBubble(resp.text, resp.actions, resp.speakText);
         } else if (mode === 'aigov') {
           sendUserMessage('Explain ISO 42001 and EU AI Act governance services');
@@ -506,14 +429,13 @@
       sendUserMessage(val);
     });
 
-    // Push-to-Talk Web Speech API Integration
     const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (micBtn) {
       if (!SpeechRec) {
         micBtn.setAttribute('title', 'Voice input supported in Chrome / Edge / Safari');
         micBtn.classList.add('opacity-50');
         micBtn.addEventListener('click', () => {
-          appendAssistantBubble('Microphone speech recognition requires Chrome, Edge, or Safari—please type your question below!', undefined, '');
+          appendAssistantBubble('Voice microphone input is supported in Chrome, Edge, or Safari—please type your question below!', undefined, '');
         });
       } else {
         recognition = new SpeechRec();
@@ -524,38 +446,29 @@
         recognition.onstart = () => {
           isListening = true;
           stopSpeech();
-          avatar?.setMood('listening');
-          setMoodIndicator('LISTENING...', 'bg-red-500');
+          avatar?.setState('listening');
           micBtn.classList.add('bg-red-600/30', 'border-red-500', 'text-red-300');
         };
 
         recognition.onresult = (event: any) => {
           const transcript = event?.results?.[0]?.[0]?.transcript || '';
-          if (transcript) {
-            sendUserMessage(transcript);
-          }
+          if (transcript) sendUserMessage(transcript);
         };
 
         recognition.onerror = () => {
           isListening = false;
-          avatar?.setMood('idle');
-          setMoodIndicator('ONLINE • READY');
+          avatar?.setState('idle');
           micBtn.classList.remove('bg-red-600/30', 'border-red-500', 'text-red-300');
         };
 
         recognition.onend = () => {
           isListening = false;
           micBtn.classList.remove('bg-red-600/30', 'border-red-500', 'text-red-300');
-          if (moodText?.textContent === 'LISTENING...') {
-            avatar?.setMood('idle');
-            setMoodIndicator('ONLINE • READY');
-          }
         };
 
         micBtn.addEventListener('click', () => {
-          if (isListening) {
-            recognition.stop();
-          } else {
+          if (isListening) recognition.stop();
+          else {
             try { recognition.start(); } catch (_) {}
           }
         });
@@ -563,8 +476,8 @@
     }
 
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !panel.classList.contains('hidden')) {
-        closeWidget();
+      if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
+        closeDrawer();
       }
     });
   })();
