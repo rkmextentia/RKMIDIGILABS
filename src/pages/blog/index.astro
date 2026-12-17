@@ -25,8 +25,8 @@ const filterTabs = [
 ---
 
 <BaseLayout 
-  title="Blog & Video Analysis"
-  description="Official RKMIDIGILABS Blog — Daily articles, regulatory updates, and YouTube video breakdowns on AI Governance, EU AI Act, NIST AI RMF, and Enterprise GRC."
+  title="Cybersecurity & AI Governance Blog | RKMIDIGILABS"
+  description="Practical guides, YouTube video briefings, and regulatory updates on ISO 42001, EU AI Act, NIST AI RMF, SOC 2, and Cybersecurity Risk."
 >
   <!-- Instant Pre-paint Script: Suppresses deleted or drafted post cards before browser paint -->
   <script is:inline>
@@ -114,6 +114,7 @@ const filterTabs = [
 
     <!-- Active Filter Status Indicator -->
     <div id="filter-status-bar" class="mb-6 flex items-center justify-between text-xs text-slate-500 font-mono">
+      <h2 class="sr-only">Published Articles &amp; Video Briefings</h2>
       <span>Showing <strong id="visible-post-count" class="text-black font-bold">{totalCount}</strong> of <span id="total-published-count" class="font-bold text-slate-800">{totalCount}</span> published dispatches</span>
       <button type="button" id="reset-filter-btn" class="hidden text-[#16A34A] font-bold hover:underline">Reset Filters</button>
     </div>

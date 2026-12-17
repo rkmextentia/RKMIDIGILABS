@@ -474,7 +474,7 @@ async function verifyMediaProvenance(fileBuffer: Buffer) {
           
           <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="text-xs font-mono font-bold text-red-600 uppercase mb-1">Fatal Assumption #1</div>
-            <h4 class="text-base font-bold text-black mb-1">"We have a clean SOC 2 Type II audit, so our data is safe."</h4>
+            <h3 class="text-base font-bold text-black mb-1">"We have a clean SOC 2 Type II audit, so our data is safe."</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               <strong>The Reality:</strong> SOC 2 verifies that you documented policies and adhered to them during a testing sample. It does not test whether your session tokens can be harvested via AiTM reverse proxies or whether your Kubernetes cluster is vulnerable to Kubelet privilege escalation.
             </p>
@@ -482,7 +482,7 @@ async function verifyMediaProvenance(fileBuffer: Buffer) {
 
           <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="text-xs font-mono font-bold text-red-600 uppercase mb-1">Fatal Assumption #2</div>
-            <h4 class="text-base font-bold text-black mb-1">"Multi-Factor Authentication (MFA) stops 99% of identity attacks."</h4>
+            <h3 class="text-base font-bold text-black mb-1">"Multi-Factor Authentication (MFA) stops 99% of identity attacks."</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               <strong>The Reality:</strong> Phishing-vulnerable MFA (SMS, email links, authenticator app codes) is bypassed in seconds by Evilginx3 reverse proxies. Only FIDO2/WebAuthn hardware keys with cryptographic origin binding provide true resistance.
             </p>
@@ -490,7 +490,7 @@ async function verifyMediaProvenance(fileBuffer: Buffer) {
 
           <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="text-xs font-mono font-bold text-red-600 uppercase mb-1">Fatal Assumption #3</div>
-            <h4 class="text-base font-bold text-black mb-1">"Our developers never commit secret API keys into public repositories."</h4>
+            <h3 class="text-base font-bold text-black mb-1">"Our developers never commit secret API keys into public repositories."</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               <strong>The Reality:</strong> Developers routinely commit secrets to personal branches, git stashes, and fork histories. Even after git-rebasing or deleting the file, the plaintext key persists forever in the git packfiles unless purged via BFG Repo-Cleaner.
             </p>
@@ -498,7 +498,7 @@ async function verifyMediaProvenance(fileBuffer: Buffer) {
 
           <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="text-xs font-mono font-bold text-red-600 uppercase mb-1">Fatal Assumption #4</div>
-            <h4 class="text-base font-bold text-black mb-1">"Cloud billing alerts will immediately notify us of unauthorized compute usage."</h4>
+            <h3 class="text-base font-bold text-black mb-1">"Cloud billing alerts will immediately notify us of unauthorized compute usage."</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               <strong>The Reality:</strong> Advanced cryptominers operate at 60-68% CPU and sleep during weekend billing spikes, blending seamlessly into normal dev/test workload fluctuations for months before being spotted.
             </p>
@@ -506,7 +506,7 @@ async function verifyMediaProvenance(fileBuffer: Buffer) {
 
           <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="text-xs font-mono font-bold text-red-600 uppercase mb-1">Fatal Assumption #5</div>
-            <h4 class="text-base font-bold text-black mb-1">"Open-source AI models and HuggingFace weights are fundamentally harmless."</h4>
+            <h3 class="text-base font-bold text-black mb-1">"Open-source AI models and HuggingFace weights are fundamentally harmless."</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               <strong>The Reality:</strong> Serialized Python pickle files (.bin, .pkl) execute arbitrary shellcode upon model deserialization. Malicious safetensors typosquatting can execute rootkits the instant an AI engineer imports a checkpoint.
             </p>
@@ -514,7 +514,7 @@ async function verifyMediaProvenance(fileBuffer: Buffer) {
 
           <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="text-xs font-mono font-bold text-red-600 uppercase mb-1">Fatal Assumption #6</div>
-            <h4 class="text-base font-bold text-black mb-1">"Proprietary AI models cannot be stolen without downloading the multi-gigabyte weights."</h4>
+            <h3 class="text-base font-bold text-black mb-1">"Proprietary AI models cannot be stolen without downloading the multi-gigabyte weights."</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               <strong>The Reality:</strong> Model extraction and embedding inversion allow adversaries to query an API 100,000 times, reconstruct the underlying latent representations, and distill a functionally identical clone without ever touching the hosting filesystem.
             </p>
@@ -522,7 +522,7 @@ async function verifyMediaProvenance(fileBuffer: Buffer) {
 
           <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="text-xs font-mono font-bold text-red-600 uppercase mb-1">Fatal Assumption #7</div>
-            <h4 class="text-base font-bold text-black mb-1">"Our personnel can easily distinguish AI deepfakes from authentic executive voices."</h4>
+            <h3 class="text-base font-bold text-black mb-1">"Our personnel can easily distinguish AI deepfakes from authentic executive voices."</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               <strong>The Reality:</strong> Modern zero-shot voice synthesis achieves 98.4% human perceptual indistinguishability using only three seconds of clean audio reference, easily overcoming casual human skepticism.
             </p>
@@ -530,7 +530,7 @@ async function verifyMediaProvenance(fileBuffer: Buffer) {
 
           <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="text-xs font-mono font-bold text-red-600 uppercase mb-1">Fatal Assumption #8</div>
-            <h4 class="text-base font-bold text-black mb-1">"Data espionage is only a risk for defense contractors and government agencies."</h4>
+            <h3 class="text-base font-bold text-black mb-1">"Data espionage is only a risk for defense contractors and government agencies."</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               <strong>The Reality:</strong> High-growth SaaS companies, FinTech platforms, and proprietary algorithmic trading desks are now the premier targets of industrial espionage groups seeking instant market leverage.
             </p>
@@ -538,7 +538,7 @@ async function verifyMediaProvenance(fileBuffer: Buffer) {
 
           <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="text-xs font-mono font-bold text-red-600 uppercase mb-1">Fatal Assumption #9</div>
-            <h4 class="text-base font-bold text-black mb-1">"Employee social media activity is a private matter outside corporate GRC scope."</h4>
+            <h3 class="text-base font-bold text-black mb-1">"Employee social media activity is a private matter outside corporate GRC scope."</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               <strong>The Reality:</strong> Adversaries weaponize employee LinkedIn connections and public family tags to stage precision spear-phishing campaigns that bypass perimeter defenses with terrifying efficiency.
             </p>
@@ -546,7 +546,7 @@ async function verifyMediaProvenance(fileBuffer: Buffer) {
 
           <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
             <div class="text-xs font-mono font-bold text-red-600 uppercase mb-1">Fatal Assumption #10</div>
-            <h4 class="text-base font-bold text-black mb-1">"Cybersecurity is the CISO's job; GRC is the legal department's job."</h4>
+            <h3 class="text-base font-bold text-black mb-1">"Cybersecurity is the CISO's job; GRC is the legal department's job."</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               <strong>The Reality:</strong> Organizations that bifurcate technical security from governance create the exact operational gaps that threat syndicates exploit. Governance must be engineering-driven, and engineering must be legally defensible.
             </p>

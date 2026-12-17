@@ -353,7 +353,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <span class="font-bold text-slate-800">FINDING REF: AUD-FIND-01</span>
               <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase">REMEDIATED & VERIFIED</span>
             </div>
-            <h4 class="text-sm font-black text-black">Exposed Internal Inference Staging Port (vLLM Port 8000)</h4>
+            <h3 class="text-sm font-black text-black">Exposed Internal Inference Staging Port (vLLM Port 8000)</h3>
             <p class="text-xs text-slate-600 mt-1 leading-relaxed">
               <strong>Initial Risk:</strong> A staging subnet left an unauthenticated model inference endpoint accessible to internal subnets, creating a risk of latent model extraction.<br />
               <strong>Remediation Applied:</strong> Enforced mutual TLS (mTLS), bound endpoints behind private VPC endpoints, and implemented token-bucket rate-limiting.
@@ -366,7 +366,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <span class="font-bold text-slate-800">FINDING REF: AUD-FIND-02</span>
               <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase">REMEDIATED & VERIFIED</span>
             </div>
-            <h4 class="text-sm font-black text-black">Phishing-Vulnerable Push Notifications on Identity Tenant</h4>
+            <h3 class="text-sm font-black text-black">Phishing-Vulnerable Push Notifications on Identity Tenant</h3>
             <p class="text-xs text-slate-600 mt-1 leading-relaxed">
               <strong>Initial Risk:</strong> Push notification MFA without number matching was permitted on secondary accounts, allowing AiTM session harvesting.<br />
               <strong>Remediation Applied:</strong> Deployed strict FIDO2/WebAuthn hardware key enforcement for all staff with cloud console or repository access.
@@ -379,7 +379,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <span class="font-bold text-slate-800">FINDING REF: AUD-FIND-03</span>
               <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase">REMEDIATED & VERIFIED</span>
             </div>
-            <h4 class="text-sm font-black text-black">Outbound Stratum Mining Ports Not Explicitly Denied</h4>
+            <h3 class="text-sm font-black text-black">Outbound Stratum Mining Ports Not Explicitly Denied</h3>
             <p class="text-xs text-slate-600 mt-1 leading-relaxed">
               <strong>Initial Risk:</strong> Standard TCP mining ports (3333, 4444, 9000) were open on outbound egress security groups in one European VPC.<br />
               <strong>Remediation Applied:</strong> Configured AWS Network Firewall egress rules blocking all non-whitelisted outbound TCP ports and Stratum protocol headers.
@@ -392,7 +392,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <span class="font-bold text-slate-800">FINDING REF: AUD-FIND-04</span>
               <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase">REMEDIATED & VERIFIED</span>
             </div>
-            <h4 class="text-sm font-black text-black">Historical Git Commit Packfiles Contained Revoked Staging Credentials</h4>
+            <h3 class="text-sm font-black text-black">Historical Git Commit Packfiles Contained Revoked Staging Credentials</h3>
             <p class="text-xs text-slate-600 mt-1 leading-relaxed">
               <strong>Initial Risk:</strong> Orphaned git branches contained revoked staging tokens in commit packfiles from 2024, presenting an OSINT reconnaissance risk.<br />
               <strong>Remediation Applied:</strong> Executed BFG Repo-Cleaner across git history, forced git garbage collection, and instituted mandatory TruffleHog pre-commit scanning.

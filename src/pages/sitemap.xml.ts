@@ -4,30 +4,30 @@ import type { APIContext } from 'astro';
 export async function GET(context: APIContext) {
   const posts = (await getCollection('blog')).filter(p => p.data.published !== false);
   const baseUrl = 'https://rkmidigilabs.vercel.app';
-  const currentDate = '2026-11-29';
+  const currentDate = '2026-12-17';
 
   const staticPages = [
-    '',
-    '/grc-audit-report/',
-    '/threat-research/',
-    '/courses/',
-    '/courses/iso-42001-lead-implementer-masterclass/',
-    '/courses/eu-ai-act-technical-compliance-risk-assessment/',
-    '/courses/nist-ai-rmf-generative-ai-governance/',
-    '/specialised-training/',
-    '/corporate-training/',
-    '/case-studies/',
-    '/certifications/',
-    '/resources/',
-    '/company-profile/',
-    '/services/',
-    '/frameworks/',
-    '/about/',
-    '/contact/',
-    '/blog/',
+    '/',
+    '/grc-audit-report',
+    '/threat-research',
+    '/courses',
+    '/courses/iso-42001-lead-implementer-masterclass',
+    '/courses/eu-ai-act-technical-compliance-risk-assessment',
+    '/courses/nist-ai-rmf-generative-ai-governance',
+    '/specialised-training',
+    '/corporate-training',
+    '/case-studies',
+    '/certifications',
+    '/resources',
+    '/company-profile',
+    '/services',
+    '/frameworks',
+    '/about',
+    '/contact',
+    '/blog',
   ];
 
-  const postUrls = posts.map(p => `/blog/${p.slug}/`);
+  const postUrls = posts.map(p => `/blog/${p.slug}`);
   const allUrls = [...staticPages, ...postUrls];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -35,8 +35,8 @@ export async function GET(context: APIContext) {
 ${allUrls.map(url => `  <url>
     <loc>${baseUrl}${url}</loc>
     <lastmod>${currentDate}</lastmod>
-    <changefreq>${url === '' || url.startsWith('/grc-audit-report') || url.startsWith('/threat-research') || url.startsWith('/courses') ? 'daily' : 'weekly'}</changefreq>
-    <priority>${url === '' ? '1.0' : url.startsWith('/grc-audit-report') || url.startsWith('/threat-research') || url.startsWith('/courses') || url.startsWith('/certifications') ? '0.95' : url.startsWith('/specialised') || url.startsWith('/corporate') || url.startsWith('/case-studies') ? '0.9' : url.startsWith('/blog/') ? '0.85' : '0.8'}</priority>
+    <changefreq>${url === '/' || url.startsWith('/grc-audit-report') || url.startsWith('/threat-research') || url.startsWith('/courses') ? 'daily' : 'weekly'}</changefreq>
+    <priority>${url === '/' ? '1.0' : url.startsWith('/grc-audit-report') || url.startsWith('/threat-research') || url.startsWith('/courses') || url.startsWith('/services') ? '0.95' : url.startsWith('/specialised') || url.startsWith('/corporate') || url.startsWith('/case-studies') || url.startsWith('/certifications') ? '0.9' : url.startsWith('/blog/') ? '0.85' : '0.8'}</priority>
   </url>`).join('\n')}
 </urlset>`;
 

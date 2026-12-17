@@ -70,9 +70,15 @@
       stats.recentEvents = stats.recentEvents.slice(0, 25);
       saveStats(stats);
 
-      // Push to dataLayer if present (zero cost)
+      // Push to dataLayer & GA4 gtag if present (zero cost)
       if (Array.isArray(window.dataLayer)) {
         window.dataLayer.push({ event: `rkmi_${type}`, page_path: window.location.pathname, detail: meta || '' });
+      }
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', type, {
+          event_category: 'lead_generation',
+          event_label: meta || window.location.pathname
+        });
       }
     }
 

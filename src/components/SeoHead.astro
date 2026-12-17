@@ -26,6 +26,7 @@ const {
 } = Astro.props;
 
 const gscVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || "";
+const ga4MeasurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || "";
 
 // Official Canonical Base URL (Strict Production URL)
 const officialBaseUrl = 'https://rkmidigilabs.vercel.app';
@@ -61,7 +62,7 @@ const pathSegments = currentPath.split('/').filter(Boolean);
 const breadcrumbs = [
   { name: 'Home', url: `${officialBaseUrl}/` },
   ...pathSegments.map((segment, index) => {
-    const url = `${officialBaseUrl}/${pathSegments.slice(0, index + 1).join('/')}/`;
+    const url = `${officialBaseUrl}/${pathSegments.slice(0, index + 1).join('/')}`;
     const name = segment
       .split('-')
       .map(w => w.charAt(0).toUpperCase() + w.slice(1))
@@ -316,3 +317,16 @@ const jsonLdVideo = ytInfo ? {
 <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLdBreadcrumbs)} />
 {jsonLdArticle && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLdArticle)} />}
 {jsonLdVideo && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLdVideo)} />}
+
+{/* Optional Free Google Analytics 4 Integration (activates when PUBLIC_GA4_MEASUREMENT_ID is set) */}
+{ga4MeasurementId && (
+  <>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4MeasurementId}`}></script>
+    <script is:inline define:vars={{ ga4MeasurementId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', ga4MeasurementId, { anonymize_ip: true });
+    </script>
+  </>
+)}

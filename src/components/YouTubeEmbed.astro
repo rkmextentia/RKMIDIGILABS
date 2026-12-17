@@ -32,6 +32,8 @@ const info = effectiveId ? getYouTubeInfo(effectiveId) : null;
     <img 
       src={info.thumbnailMaxRes} 
       alt={title}
+      width="1280"
+      height="720"
       loading="eager"
       decoding="async"
       class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"

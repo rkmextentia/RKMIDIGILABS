@@ -20,7 +20,7 @@ const initialLesson = lessons[0];
 
 <BaseLayout 
   title={`${course.title.length > 42 ? course.title.slice(0, 39) + '...' : course.title} — Video | RKMIDIGILABS`} 
-  description={`Interactive video classroom for ${course.title}: hands-on Cybersecurity & AI Governance modules, checklists & certification prep.`}
+  description={`Video classroom: ${(course.subtitle || course.summary).slice(0, 130)}`}
 >
   <!-- Classroom Top Bar -->
   <div class="bg-[#0b182d] text-white border-b border-slate-800 px-4 sm:px-6 py-3 flex items-center justify-between">
@@ -77,9 +77,9 @@ const initialLesson = lessons[0];
               <div class="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center mb-4">
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
               </div>
-              <h3 class="text-xl sm:text-2xl font-black text-white mb-2">
+              <h2 class="text-xl sm:text-2xl font-black text-white mb-2">
                 This Lesson is Locked
-              </h3>
+              </h2>
               <p class="text-xs sm:text-sm text-slate-400 max-w-md mb-6 leading-relaxed">
                 Enroll in <strong class="text-white">{course.title}</strong> to unlock all {course.totalLessons} video modules, complete policy templates, and earn your certificate.
               </p>
