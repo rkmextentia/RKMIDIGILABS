@@ -14,7 +14,7 @@ author: "RKMIDIGILABS"
 
 
 
-### Why ISO 27001 Alone Is Not Enough for AI
+## Why ISO 27001 Alone Is Not Enough for AI
 
 Most mature organizations have ISO 27001 certifications. However, ISO 27001 was designed for information security (Confidentiality, Integrity, Availability). It does not address:
 - Fairness and algorithmic discrimination
@@ -25,7 +25,7 @@ This is where **ISO/IEC 42001:2023** comes in as the world's first certifiable s
 
 ---
 
-### The Plan-Do-Check-Act (PDCA) Cycle in ISO 42001
+## The Plan-Do-Check-Act (PDCA) Cycle in ISO 42001
 
 1. **Plan:** Establish organizational objectives for AI systems and identify ethical and regulatory risks.
 2. **Do:** Implement AI impact assessments, data provenance tracking, and role-based training.

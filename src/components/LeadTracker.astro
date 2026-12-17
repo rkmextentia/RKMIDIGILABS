@@ -11,13 +11,32 @@
     function loadStats() {
       try {
         const raw = localStorage.getItem(KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            organicVisitors: parsed.organicVisitors || 0,
+            googleOrganic: parsed.googleOrganic || 0,
+            directOrOther: parsed.directOrOther || 0,
+            pageViews: parsed.pageViews || 0,
+            engagedSessions: parsed.engagedSessions || 0,
+            ctaClicks: parsed.ctaClicks || 0,
+            serviceVisits: parsed.serviceVisits || 0,
+            whatsappClicks: parsed.whatsappClicks || 0,
+            enquiries: parsed.enquiries || 0,
+            meetingBookings: parsed.meetingBookings || 0,
+            qualifiedLeads: parsed.qualifiedLeads || 0,
+            recentEvents: Array.isArray(parsed.recentEvents) ? parsed.recentEvents : []
+          };
+        }
       } catch (_) {}
       return {
         organicVisitors: 0,
         googleOrganic: 0,
         directOrOther: 0,
         pageViews: 0,
+        engagedSessions: 0,
+        ctaClicks: 0,
+        serviceVisits: 0,
         whatsappClicks: 0,
         enquiries: 0,
         meetingBookings: 0,
@@ -59,6 +78,12 @@
         stats.qualifiedLeads += 1;
       } else if (type === 'qualified_action') {
         stats.qualifiedLeads += 1;
+      } else if (type === 'cta_click') {
+        stats.ctaClicks += 1;
+      } else if (type === 'engaged_session') {
+        stats.engagedSessions += 1;
+      } else if (type === 'service_visit') {
+        stats.serviceVisits += 1;
       }
 
       stats.recentEvents.unshift({
@@ -97,8 +122,33 @@
     }
     saveStats(stats);
 
-    // Delegated click tracking: WhatsApp, Mailto Enquiries, Inquiry Modal triggers
+    // Track service & solution page visits
+    const p = window.location.pathname;
+    if (p.startsWith('/services') || p.startsWith('/grc-audit-report') || p.startsWith('/courses') || p.startsWith('/corporate-training') || p.startsWith('/specialised-training') || p.startsWith('/certifications') || p.startsWith('/frameworks')) {
+      recordEvent('service_visit', p);
+    }
+
+    // Track Engaged Session (10+ seconds OR 50%+ scroll depth, once per session)
+    const ENGAGED_KEY = 'rkmidigi_engaged_session_v1';
+    function markEngaged(reason) {
+      if (sessionStorage.getItem(ENGAGED_KEY)) return;
+      sessionStorage.setItem(ENGAGED_KEY, '1');
+      recordEvent('engaged_session', reason);
+    }
+    setTimeout(() => markEngaged('10s_active'), 10000);
+    window.addEventListener('scroll', function() {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      if (docH > 0 && window.scrollY / docH >= 0.5) {
+        markEngaged('50pct_scroll');
+      }
+    }, { passive: true });
+
+    // Delegated click tracking: CTAs, WhatsApp, Mailto Enquiries, Inquiry Modal triggers
     document.addEventListener('click', function(e) {
+      const ctaEl = e.target.closest('[data-cta]');
+      if (ctaEl) {
+        recordEvent('cta_click', ctaEl.getAttribute('data-cta'));
+      }
       const link = e.target.closest('a');
       if (link) {
         const href = (link.getAttribute('href') || '').toLowerCase();
