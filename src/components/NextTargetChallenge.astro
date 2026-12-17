@@ -1,0 +1,492 @@
+---
+// Viral Interactive Campaign: "YOU ARE THE NEXT TARGET. ARE YOU READY?"
+// 60-Second Cybersecurity & AI Readiness Challenge with 5 Threat Scenarios & Instant Score
+// Integrated with Smart Lead Categorization & Free Cyber Risk Assessment CTAs
+
+const challengeSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://rkmidigilabs.vercel.app/#next-target-challenge",
+  "name": "YOU ARE THE NEXT TARGET. ARE YOU READY? — 60-Second Cybersecurity Readiness Challenge",
+  "url": "https://rkmidigilabs.vercel.app/#next-target-challenge",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Web Browser",
+  "description": "Interactive 60-second cybersecurity readiness assessment covering 5 enterprise threat scenarios (AiTM MFA bypass, Cloud Cryptojacking, Shadow AI exfiltration, Deepfake vishing, and Leaked Git secrets) with instant readiness scoring.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "RKMIDIGILABS",
+    "url": "https://rkmidigilabs.vercel.app"
+  }
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(challengeSchema)} />
+
+<section
+  id="next-target-challenge"
+  class="relative bg-[#060d1b] text-white py-12 lg:py-16 border-b border-blue-900/60 overflow-hidden scroll-mt-16"
+  aria-label="60-Second Cybersecurity Readiness Challenge"
+>
+  <!-- Electric Blue Ambient Glow -->
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(37,99,235,0.14),transparent_55%)] pointer-events-none"></div>
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(56,189,248,0.08),transparent_55%)] pointer-events-none"></div>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+    <!-- Viral Campaign Header -->
+    <div class="text-center max-w-3xl mx-auto mb-8">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-950/90 border border-sky-400/40 text-sky-300 text-[11px] font-mono font-bold uppercase tracking-widest mb-3">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+        <span>60-SECOND CYBERSECURITY READINESS CHALLENGE</span>
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white uppercase">
+        YOU ARE THE <span class="text-sky-400">NEXT TARGET.</span> ARE YOU READY?
+      </h2>
+      <p class="mt-2.5 text-slate-300 text-xs sm:text-sm leading-relaxed">
+        Test your executive &amp; security instincts across <strong>5 real enterprise attack scenarios</strong> in 60 seconds and get an instant readiness score + prioritized remediation plan.
+      </p>
+    </div>
+
+    <!-- Challenge App Container -->
+    <div class="rounded-2xl bg-[#0b172a] border-2 border-blue-800/70 shadow-2xl overflow-hidden">
+
+      <!-- Top Telemetry Bar (Timer, Progress, Instant Score Preview) -->
+      <div class="bg-[#071020] px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+        <div class="flex items-center gap-3">
+          <span class="text-slate-400">SCENARIO:</span>
+          <strong id="ntc-progress-label" class="text-sky-400">READY (0 / 5)</strong>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#0b172a] border border-blue-700/60">
+            <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span class="text-slate-400">TIMER:</span>
+            <strong id="ntc-timer" class="text-white">60s</strong>
+          </div>
+          <div class="hidden sm:flex items-center gap-1.5 text-slate-400">
+            <span>SCORE:</span>
+            <strong id="ntc-live-score" class="text-emerald-400">--</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 bg-slate-900">
+        <div id="ntc-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-sky-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- SCREEN 1: Intro Start View -->
+      <div id="ntc-start-screen" class="p-6 sm:p-10 text-center space-y-6">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-left font-mono text-[11px]">
+          <div class="p-3 rounded-xl bg-[#071324] border border-slate-800">
+            <span class="text-sky-400 font-bold block">01 // AiTM</span>
+            <span class="text-slate-300">MFA Proxy Hijack</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#071324] border border-slate-800">
+            <span class="text-sky-400 font-bold block">02 // CLOUD</span>
+            <span class="text-slate-300">64% Cryptojacking</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#071324] border border-slate-800">
+            <span class="text-sky-400 font-bold block">03 // GEN-AI</span>
+            <span class="text-slate-300">Model Weight Leak</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#071324] border border-slate-800">
+            <span class="text-sky-400 font-bold block">04 // VISHING</span>
+            <span class="text-slate-300">3s Voice Deepfake</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#071324] border border-slate-800 col-span-2 sm:col-span-1">
+            <span class="text-sky-400 font-bold block">05 // OSINT</span>
+            <span class="text-slate-300">Git Packfile Keys</span>
+          </div>
+        </div>
+
+        <div>
+          <button
+            type="button"
+            id="ntc-start-btn"
+            data-cta="challenge_start"
+            class="px-7 py-3.5 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-500 text-white shadow-lg transition-all cursor-pointer inline-flex items-center gap-2"
+          >
+            <span>Start 60-Second Readiness Challenge</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </button>
+          <p class="text-[11px] text-slate-400 font-mono mt-2.5">
+            Instant Readiness Score (0–100%) • Free • Built for Founders, CTOs, CISOs &amp; GRC Leads
+          </p>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: Active Scenario Question View -->
+      <div id="ntc-question-screen" class="hidden p-6 sm:p-10 space-y-6">
+        <div>
+          <span id="ntc-q-badge" class="inline-block px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-blue-950 text-sky-300 border border-blue-700/60 mb-2">
+            SCENARIO 01
+          </span>
+          <h3 id="ntc-q-title" class="text-lg sm:text-2xl font-black text-white leading-snug">
+            Scenario Question
+          </h3>
+          <p id="ntc-q-context" class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Scenario Context
+          </p>
+        </div>
+
+        <!-- Options -->
+        <div id="ntc-options" class="space-y-3"></div>
+
+        <!-- Instant Feedback Box -->
+        <div id="ntc-feedback-box" class="hidden p-4 rounded-xl border text-xs leading-relaxed"></div>
+
+        <div class="flex items-center justify-between pt-2">
+          <span class="text-[11px] font-mono text-slate-400">Select the strongest defense control</span>
+          <button
+            type="button"
+            id="ntc-next-btn"
+            class="hidden px-5 py-2.5 rounded-xl text-xs font-bold font-mono bg-blue-600 hover:bg-blue-500 text-white transition-all cursor-pointer"
+          >
+            Next Scenario →
+          </button>
+        </div>
+      </div>
+
+      <!-- SCREEN 3: Instant Readiness Score & Lead Conversion View -->
+      <div id="ntc-result-screen" class="hidden p-6 sm:p-10 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <!-- Score Card -->
+          <div class="md:col-span-5 p-6 rounded-2xl bg-[#071324] border border-blue-700/60 text-center space-y-2">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
+              Your Instant Readiness Score
+            </span>
+            <div id="ntc-final-score" class="text-4xl sm:text-5xl font-black font-mono text-sky-400">
+              0%
+            </div>
+            <div id="ntc-risk-badge" class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold uppercase">
+              --
+            </div>
+            <p id="ntc-time-summary" class="text-[11px] font-mono text-slate-400 pt-1">
+              Completed in --s
+            </p>
+          </div>
+
+          <!-- Actionable Verdict & Next Steps -->
+          <div class="md:col-span-7 space-y-4">
+            <h3 id="ntc-verdict-title" class="text-xl sm:text-2xl font-black text-white">
+              Diagnostic Summary
+            </h3>
+            <p id="ntc-verdict-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Summary
+            </p>
+
+            <!-- Gap Breakdown -->
+            <div id="ntc-gaps-list" class="space-y-1.5 text-xs font-mono"></div>
+
+            <!-- Conversion CTAs with Pre-Filled Score -->
+            <div class="pt-2 flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                id="ntc-claim-assessment-btn"
+                data-cta="challenge_free_assessment"
+                class="open-inquiry-modal-btn px-5 py-3 rounded-xl text-xs font-bold font-mono bg-[#16A34A] hover:bg-[#15803D] text-white shadow-md transition-all cursor-pointer"
+                data-service="Free Cyber Risk Assessment & GRC Audit"
+              >
+                Get Free Cyber Risk Assessment →
+              </button>
+              <a
+                href="/#book-meeting"
+                data-cta="challenge_book_consultation"
+                class="px-5 py-3 rounded-xl text-xs font-bold font-mono bg-blue-600 hover:bg-blue-500 text-white transition-all shadow-sm"
+              >
+                Book Free Consultation
+              </a>
+              <a
+                id="ntc-whatsapp-share-btn"
+                href="https://wa.me/919371650121"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta="challenge_whatsapp"
+                class="px-4 py-3 rounded-xl text-xs font-bold font-mono bg-[#112649] hover:bg-[#1d3d75] text-sky-300 border border-sky-500/40 transition-all"
+              >
+                WhatsApp Score
+              </a>
+              <button
+                type="button"
+                id="ntc-retry-btn"
+                class="px-3.5 py-3 rounded-xl text-xs font-mono text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 transition-all cursor-pointer"
+              >
+                Retry
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function() {
+    const QUESTIONS = [
+      {
+        badge: "SCENARIO 01 // IDENTITY TAKEOVER (AiTM)",
+        title: "Your CFO approves an urgent Microsoft 365 push MFA prompt—while on an Evilginx3 lookalike SSO domain.",
+        context: "Attackers proxy logins in real time and steal active ESTSAUTH session cookies despite SMS/push MFA approval. What control defeats AiTM session hijacking?",
+        options: [
+          { label: "Require 16-character passwords + SMS OTP fallback", pts: 0 },
+          { label: "Enforce FIDO2/WebAuthn hardware keys with strict TLS domain binding", pts: 20 },
+          { label: "Force password resets every 60 days", pts: 0 }
+        ],
+        bestIdx: 1,
+        explain: "FIDO2 WebAuthn cryptographically binds authentication to the authentic TLS origin, making fake reverse proxies mathematically fail."
+      },
+      {
+        badge: "SCENARIO 02 // CLOUD CRYPTOJACKING (+398%)",
+        title: "A compromised Kubernetes pod throttles XMRig mining at 64% CPU—safely below your 80% CloudWatch CPU alarm.",
+        context: "Attackers blend compute theft into daytime traffic for months while mining over TCP port 4444. What catches and blocks this immediately?",
+        options: [
+          { label: "Reviewing cloud billing CSVs once a month", pts: 0 },
+          { label: "Linux kernel eBPF runtime telemetry (Falco) + outbound Stratum port block", pts: 20 },
+          { label: "Raising CPU utilization alert thresholds to 90%", pts: 0 }
+        ],
+        bestIdx: 1,
+        explain: "Kernel-level eBPF inspects process execution and drops outbound Stratum mining sockets in milliseconds regardless of CPU throttling."
+      },
+      {
+        badge: "SCENARIO 03 // AI GOVERNANCE & MODEL THEFT",
+        title: "Developers test prompts with customer PII while an internal AI inference endpoint receives 50,000 automated logit queries.",
+        context: "Adversaries reconstruct proprietary AI model weights via API distillation without triggering file-transfer DLP. Which framework/control stops this?",
+        options: [
+          { label: "One-time employee NDA during HR onboarding", pts: 5 },
+          { label: "ISO/IEC 42001 AIMS + API rate-limiting, differential privacy & TEE enclaves", pts: 20 },
+          { label: "Blocking only ChatGPT homepage DNS on office Wi-Fi", pts: 5 }
+        ],
+        bestIdx: 1,
+        explain: "ISO 42001 combined with Trusted Execution Environments (TEEs) and query-budget rate limiting protects AI IP and shadow data flows."
+      },
+      {
+        badge: "SCENARIO 04 // SOCIAL MEDIA & VOICE DEEPFAKES",
+        title: "Finance receives an urgent WhatsApp voice call cloned from 3 seconds of your CEO's conference video requesting an urgent wire.",
+        context: "Zero-shot voice cloning fools human ears and operates outside corporate firewalls. Which dual control prevents fraudulent payouts?",
+        options: [
+          { label: "Trusting caller ID and urgent executive tone", pts: 0 },
+          { label: "Out-of-band oral challenge passphrase + C2PA provenance verification", pts: 20 },
+          { label: "Replying back inside the same WhatsApp chat", pts: 0 }
+        ],
+        bestIdx: 1,
+        explain: "Mandatory out-of-band verification passphrases and EU AI Act Art. 50 C2PA provenance neutralize deepfake impersonation."
+      },
+      {
+        badge: "SCENARIO 05 // INDIRECT SOURCING & GIT SECRETS",
+        title: "An AWS production key deleted in 2024 still exists inside a developer's Git commit packfile, discovered via automated OSINT.",
+        context: "Deleting a secret in a newer Git commit leaves plaintext credentials exposed forever in repository history. What completely fixes it?",
+        options: [
+          { label: "Deleting the file in a new PR and merging to main", pts: 0 },
+          { label: "Rotating IAM keys + BFG Repo-Cleaner purge + pre-commit secret scanning", pts: 20 },
+          { label: "Archiving the branch without revoking the key", pts: 0 }
+        ],
+        bestIdx: 1,
+        explain: "Immediate credential revocation, Git history scrubbing, and automated secret-scanner CI gates eliminate indirect OSINT harvesting."
+      }
+    ];
+
+    const startScreen = document.getElementById('ntc-start-screen');
+    const qScreen = document.getElementById('ntc-question-screen');
+    const resScreen = document.getElementById('ntc-result-screen');
+
+    const startBtn = document.getElementById('ntc-start-btn');
+    const nextBtn = document.getElementById('ntc-next-btn');
+    const retryBtn = document.getElementById('ntc-retry-btn');
+
+    const progressLbl = document.getElementById('ntc-progress-label');
+    const progressBar = document.getElementById('ntc-progress-bar');
+    const timerEl = document.getElementById('ntc-timer');
+    const liveScoreEl = document.getElementById('ntc-live-score');
+
+    const qBadge = document.getElementById('ntc-q-badge');
+    const qTitle = document.getElementById('ntc-q-title');
+    const qContext = document.getElementById('ntc-q-context');
+    const optionsEl = document.getElementById('ntc-options');
+    const feedbackEl = document.getElementById('ntc-feedback-box');
+
+    let idx = 0;
+    let score = 0;
+    let timeLeft = 60;
+    let timerId = null;
+    let answered = false;
+    let missedTopics = [];
+
+    function stopTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[idx];
+      answered = false;
+      if (progressLbl) progressLbl.textContent = `SCENARIO ${idx + 1} OF ${QUESTIONS.length}`;
+      if (progressBar) progressBar.style.width = `${(idx / QUESTIONS.length) * 100}%`;
+      if (qBadge) qBadge.textContent = q.badge;
+      if (qTitle) qTitle.textContent = q.title;
+      if (qContext) qContext.textContent = q.context;
+      if (feedbackEl) feedbackEl.classList.add('hidden');
+      if (nextBtn) nextBtn.classList.add('hidden');
+
+      if (optionsEl) {
+        optionsEl.innerHTML = q.options.map((opt, i) => `
+          <button type="button" data-opt-idx="${i}" class="ntc-opt w-full text-left p-4 rounded-xl bg-[#071324] hover:bg-[#112649] border border-slate-700 hover:border-sky-400 text-xs sm:text-sm text-slate-200 font-medium transition-all cursor-pointer flex items-center justify-between gap-3">
+            <span><strong class="font-mono text-sky-400 mr-2">${String.fromCharCode(65 + i)}.</strong>${opt.label}</span>
+          </button>
+        `).join('');
+
+        optionsEl.querySelectorAll('.ntc-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (answered) return;
+            answered = true;
+            const chosen = parseInt(btn.getAttribute('data-opt-idx') || '0', 10);
+            const optObj = q.options[chosen];
+            score += optObj.pts;
+            const isCorrect = chosen === q.bestIdx;
+            if (!isCorrect) missedTopics.push(q.badge);
+
+            if (liveScoreEl) liveScoreEl.textContent = `${score}%`;
+
+            optionsEl.querySelectorAll('.ntc-opt').forEach((b, j) => {
+              b.disabled = true;
+              b.classList.remove('hover:bg-[#112649]', 'hover:border-sky-400');
+              if (j === q.bestIdx) {
+                b.className = 'ntc-opt w-full text-left p-4 rounded-xl bg-emerald-950/60 border border-emerald-500 text-xs sm:text-sm text-emerald-200 font-bold flex items-center justify-between gap-3';
+              } else if (j === chosen) {
+                b.className = 'ntc-opt w-full text-left p-4 rounded-xl bg-red-950/50 border border-red-500 text-xs sm:text-sm text-red-200 flex items-center justify-between gap-3';
+              } else {
+                b.className = 'ntc-opt w-full text-left p-4 rounded-xl bg-[#071324] border border-slate-800 text-xs sm:text-sm text-slate-500 opacity-60 flex items-center justify-between gap-3';
+              }
+            });
+
+            if (feedbackEl) {
+              feedbackEl.classList.remove('hidden');
+              feedbackEl.className = isCorrect
+                ? 'p-4 rounded-xl border border-emerald-500/40 bg-emerald-950/30 text-emerald-200 text-xs leading-relaxed'
+                : 'p-4 rounded-xl border border-amber-500/40 bg-amber-950/30 text-amber-200 text-xs leading-relaxed';
+              feedbackEl.innerHTML = `<strong class="font-mono uppercase block mb-1">${isCorrect ? '✓ Verified Control Selected (+20 pts)' : '⚠ Exposure Detected'}</strong>${q.explain}`;
+            }
+
+            if (nextBtn) {
+              nextBtn.textContent = idx === QUESTIONS.length - 1 ? 'Reveal Readiness Score →' : 'Next Scenario →';
+              nextBtn.classList.remove('hidden');
+            }
+          });
+        });
+      }
+    }
+
+    function finishChallenge() {
+      stopTimer();
+      if (qScreen) qScreen.classList.add('hidden');
+      if (startScreen) startScreen.classList.add('hidden');
+      if (resScreen) resScreen.classList.remove('hidden');
+      if (progressBar) progressBar.style.width = '100%';
+      if (progressLbl) progressLbl.textContent = 'ASSESSMENT COMPLETE';
+
+      const finalScoreEl = document.getElementById('ntc-final-score');
+      const riskBadge = document.getElementById('ntc-risk-badge');
+      const timeSummary = document.getElementById('ntc-time-summary');
+      const verdictTitle = document.getElementById('ntc-verdict-title');
+      const verdictDesc = document.getElementById('ntc-verdict-desc');
+      const gapsList = document.getElementById('ntc-gaps-list');
+      const claimBtn = document.getElementById('ntc-claim-assessment-btn');
+      const waBtn = document.getElementById('ntc-whatsapp-share-btn');
+
+      let tier = 'CRITICAL EXPOSURE';
+      let badgeCls = 'inline-block px-3 py-1 rounded-full text-xs font-mono font-bold uppercase bg-red-950 text-red-400 border border-red-600/60';
+      let titleText = 'High Risk: Legacy Defenses Bypassed';
+      let descText = 'Your responses indicate critical blind spots across modern cloud cryptojacking, AiTM MFA bypasses, or AI governance controls. Request a free cyber risk assessment to close gaps fast.';
+
+      if (score >= 80) {
+        tier = 'CYBER RESILIENT';
+        badgeCls = 'inline-block px-3 py-1 rounded-full text-xs font-mono font-bold uppercase bg-emerald-950 text-emerald-300 border border-emerald-500/60';
+        titleText = 'Strong Posture — Ready for ISO 27001 & ISO 42001';
+        descText = 'Strong technical instincts! Validate your infrastructure controls with a formal ISO 27001, SOC 2, or ISO 42001 readiness review.';
+      } else if (score >= 50) {
+        tier = 'MODERATE RISK';
+        badgeCls = 'inline-block px-3 py-1 rounded-full text-xs font-mono font-bold uppercase bg-amber-950 text-amber-300 border border-amber-500/60';
+        titleText = 'Moderate Exposure — Targeted GRC Hardening Needed';
+        descText = 'You have foundational controls, but modern adversaries exploit throttled cryptojacking and AiTM session relays. Review your highlighted gaps below.';
+      }
+
+      if (finalScoreEl) finalScoreEl.textContent = `${score}%`;
+      if (riskBadge) {
+        riskBadge.textContent = tier;
+        riskBadge.className = badgeCls;
+      }
+      if (timeSummary) timeSummary.textContent = `Completed in ${60 - timeLeft}s • Score stored for lead priority`;
+      if (verdictTitle) verdictTitle.textContent = titleText;
+      if (verdictDesc) verdictDesc.textContent = descText;
+
+      if (gapsList) {
+        if (missedTopics.length === 0) {
+          gapsList.innerHTML = '<div class="text-emerald-400">✓ All 5 adversary scenarios neutralized cleanly.</div>';
+        } else {
+          gapsList.innerHTML = `<div class="text-amber-300">Priority Gaps: ${missedTopics.join(' • ')}</div>`;
+        }
+      }
+
+      // Persist Readiness Score for automatic smart lead categorization in InquiryModal / BookMeetingSection
+      try {
+        sessionStorage.setItem('rkmidigi_challenge_score', JSON.stringify({ score, tier, missed: missedTopics }));
+      } catch (_) {}
+
+      if (claimBtn) {
+        claimBtn.setAttribute('data-challenge-score', `${score}% (${tier})`);
+      }
+      if (waBtn) {
+        const msg = `Hi Rajesh Kishinchand Bhagia / RKMIDIGILABS,\n\nI completed the 60s "YOU ARE THE NEXT TARGET" Challenge.\nReadiness Score: ${score}% (${tier})\nPriority Gaps: ${missedTopics.join(', ') || 'None'}\n\nPlease share details for a Free Cyber Risk Assessment.`;
+        waBtn.setAttribute('href', `https://wa.me/919371650121?text=${encodeURIComponent(msg)}`);
+      }
+
+      if (typeof window.rkmiTrack === 'function') {
+        window.rkmiTrack('qualified_action', `Challenge Completed: ${score}% (${tier})`);
+      }
+    }
+
+    function startChallenge() {
+      idx = 0;
+      score = 0;
+      timeLeft = 60;
+      missedTopics = [];
+      if (liveScoreEl) liveScoreEl.textContent = '0%';
+      if (timerEl) timerEl.textContent = '60s';
+      if (startScreen) startScreen.classList.add('hidden');
+      if (resScreen) resScreen.classList.add('hidden');
+      if (qScreen) qScreen.classList.remove('hidden');
+
+      renderQuestion();
+      stopTimer();
+      timerId = setInterval(() => {
+        timeLeft -= 1;
+        if (timerEl) timerEl.textContent = `${timeLeft}s`;
+        if (timeLeft <= 0) {
+          finishChallenge();
+        }
+      }, 1000);
+    }
+
+    if (startBtn) startBtn.addEventListener('click', startChallenge);
+    if (retryBtn) retryBtn.addEventListener('click', startChallenge);
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (idx < QUESTIONS.length - 1) {
+          idx += 1;
+          renderQuestion();
+        } else {
+          finishChallenge();
+        }
+      });
+    }
+  })();
+</script>

@@ -20,7 +20,7 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
 ---
 
 <BaseLayout 
-  title={title.length > 52 ? `${title.slice(0, 49)}... | RKMIDIGILABS` : `${title} | RKMIDIGILABS`}
+  title={title.length > 46 ? `${title.slice(0, 43)}... | RKMIDIGILABS` : `${title} | RKMIDIGILABS`}
   description={summary.length > 158 ? `${summary.slice(0, 155)}...` : summary}
   type="article"
   publishedTime={date.toISOString()}

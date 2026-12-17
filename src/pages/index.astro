@@ -6,6 +6,7 @@ import PostCard from '../components/PostCard.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import SecuralSystemToolbar from '../components/SecuralSystemToolbar.astro';
 import VirtualCyberApp from '../components/VirtualCyberApp.astro';
+import NextTargetChallenge from '../components/NextTargetChallenge.astro';
 import CyberThreatsSection from '../components/CyberThreatsSection.astro';
 import GrcAuditReportSection from '../components/GrcAuditReportSection.astro';
 import BookMeetingSection from '../components/BookMeetingSection.astro';
@@ -49,8 +50,11 @@ const recentPosts = sortedPosts.filter(p => p.id !== featuredPost?.id).slice(0, 
     })();
   </script>
 
-  <!-- Hero Section: Executive Value Prop, Core Services, CTAs & Trust Strip -->
+  <!-- Hero Section: Dark Navy / Electric Blue Enterprise Theme -->
   <Hero />
+
+  <!-- Viral 60-Second Cybersecurity Readiness Challenge -->
+  <NextTargetChallenge />
 
   <!-- Core Services & Corporate Training Preview (Immediate Commercial Intent Below Hero) -->
   <section class="bg-slate-50 border-b border-slate-200 py-12 lg:py-16">
