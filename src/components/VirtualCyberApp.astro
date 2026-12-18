@@ -266,13 +266,55 @@ const appSchema = {
 
           <!-- Live SOC Terminal Output -->
           <div class="rounded-xl bg-[#040912] border border-slate-800 p-4 font-mono text-xs">
-            <div class="flex items-center justify-between text-[10px] text-slate-500 pb-2 mb-2 border-b border-slate-800/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] text-slate-500 pb-2 mb-2 border-b border-slate-800/80">
               <span>LIVE TELEMETRY STREAM // KERNEL &amp; IDENTITY LOGS</span>
-              <button type="button" id="vca-reset-btn" class="text-slate-400 hover:text-white cursor-pointer">Clear / Reset</button>
+              <div class="flex items-center gap-3">
+                <button type="button" id="vca-run-all-btn" class="text-sky-400 hover:text-sky-300 font-bold cursor-pointer">▶ Harden All 4 Vectors</button>
+                <button type="button" id="vca-reset-btn" class="text-slate-400 hover:text-white cursor-pointer">Clear / Reset</button>
+              </div>
             </div>
             <div id="vca-terminal-log" class="space-y-1.5 min-h-[168px] max-h-[210px] overflow-y-auto text-[11px] leading-relaxed text-slate-300">
               <div class="text-slate-500">[19:48:01] Virtual SOC Lab initialized. Select a scenario and click "Launch Attack" to observe adversary mechanics.</div>
               <div class="text-emerald-400/80">[19:48:02] Tip: After launching an attack, click "Engage GRC Defense" to see how institutional controls block it.</div>
+            </div>
+          </div>
+
+          <!-- Dynamic Live Cyberattack & GRC Defense Outcome Panel -->
+          <div id="vca-outcome-panel" class="rounded-xl bg-[#061020] border border-slate-700/80 p-4 space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <span id="vca-outcome-kicker" class="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-400">
+                SIMULATION OUTCOME // BENCHMARK SUMMARY
+              </span>
+              <span id="vca-outcome-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">
+                STANDBY
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono text-[11px]">
+              <div class="p-2.5 rounded-lg bg-[#040912] border border-slate-800">
+                <span class="text-[9px] text-slate-400 uppercase block">Business / Asset Impact</span>
+                <strong id="vca-out-impact" class="text-slate-200 mt-0.5 block">Select Launch Attack or Engage GRC Defense</strong>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[#040912] border border-slate-800">
+                <span class="text-[9px] text-slate-400 uppercase block">Containment / Dwell Metric</span>
+                <strong id="vca-out-latency" class="text-amber-300 mt-0.5 block">Baseline Unmitigated</strong>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[#040912] border border-slate-800">
+                <span class="text-[9px] text-slate-400 uppercase block">Standard &amp; Audit Evidence</span>
+                <strong id="vca-out-standard" class="text-emerald-300 mt-0.5 block">ISO 42001 / CIS K8s</strong>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span id="vca-out-summary" class="text-[11px] text-slate-300">
+                Run both phases to compare unmitigated attack blast radius against verified GRC defense outcomes.
+              </span>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="vca-quick-defend-btn" class="hidden px-3 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white font-mono text-[11px] font-bold cursor-pointer">
+                  Neutralize Now →
+                </button>
+                <button type="button" id="vca-export-outcome-btn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-mono text-[11px] font-bold cursor-pointer">
+                  Download Result (.txt)
+                </button>
+              </div>
             </div>
           </div>
 
@@ -400,6 +442,20 @@ const appSchema = {
         grcControl: "Deploy Linux kernel eBPF runtime sensors (Falco/Cilium) paired with egress firewall rules dropping outbound Stratum ports (3333, 4444, 9000) under ISO/IEC 42001 & CIS Kubernetes Benchmarks.",
         codeLabel: "Enforced Detection Policy (Falco eBPF)",
         code: falcoRule,
+        attackOutcome: {
+          badge: "UNMITIGATED BREACH",
+          impact: "~$14,800/mo Rogue GPU Drain",
+          latency: "45+ Days Undetected (64% Cap)",
+          standard: "ISO 42001 & CIS K8s Failed",
+          summary: "Stealth XMRig siphoned GPU cycles over port 4444 while legacy 80% CloudWatch CPU thresholds stayed green."
+        },
+        defenseOutcome: {
+          badge: "THREAT CONTAINED",
+          impact: "$0 Loss • Pod Terminated",
+          latency: "14 ms Kernel XDP Socket Drop",
+          standard: "ISO 42001 AIMS Verified",
+          summary: "Falco eBPF + Cilium egress policy intercepted Stratum TCP:4444 at kernel layer and quarantined the workload."
+        },
         attackLogs: [
           { t: "WARN", msg: "Pulling unverified image ghcr.io/dev-utils/worker-node:latest into k8s-prod-gpu-04..." },
           { t: "ERR",  msg: "Hidden binary /tmp/.sysd-xmrig spawned; capping CPU threads at 64.2% to evade 80% CloudWatch alarm." },
@@ -426,6 +482,20 @@ const appSchema = {
         grcControl: "Enforce phishing-resistant FIDO2/WebAuthn hardware keys bound cryptographically to the exact TLS domain, paired with SOC 2 CC6.1 automated session token revocation.",
         codeLabel: "Enforced WebAuthn Origin Policy (SOC 2 CC6.1)",
         code: webauthnPolicy,
+        attackOutcome: {
+          badge: "SESSION HIJACKED",
+          impact: "Full SSO Admin & Cloud Root",
+          latency: "Instant Evilginx3 Cookie Replay",
+          standard: "SOC 2 CC6.1 MFA Bypassed",
+          summary: "Adversary harvested ESTSAUTH token in-flight after user approved SMS/Push MFA notification."
+        },
+        defenseOutcome: {
+          badge: "ORIGIN REJECTED",
+          impact: "0% Session Takeover Exposure",
+          latency: "0 ms CTAP2 Domain Mismatch",
+          standard: "SOC 2 CC6.1 Hardened",
+          summary: "Hardware-bound FIDO2 WebAuthn rejected the phishing proxy origin immediately and revoked token."
+        },
         attackLogs: [
           { t: "WARN", msg: "Executive clicked spear-phish link -> https://sso-rkmidigilabs-auth.xyz (Evilginx3 reverse proxy)." },
           { t: "ERR",  msg: "Credentials + SMS/Push MFA relayed to legitimate IdP. User tapped 'Approve' on phone." },
@@ -452,6 +522,20 @@ const appSchema = {
         grcControl: "Isolate inference inside Hardware Trusted Execution Environments (TEEs), enforce differential privacy epsilon budgets, and apply ISO/IEC 27001 Control A.8.24 key rotation.",
         codeLabel: "Enforced Enclave & Privacy Policy (ISO 27001 A.8.24)",
         code: teePolicy,
+        attackOutcome: {
+          badge: "IP EXFILTRATED",
+          impact: "94.1% Model Parity Cloned",
+          latency: "50k Logit Queries (0 MB DLP)",
+          standard: "ISO 27001 A.8.24 Violated",
+          summary: "Automated boundary probing reconstructed proprietary weights with zero traditional file DLP alerts."
+        },
+        defenseOutcome: {
+          badge: "ENCLAVE LOCKED",
+          impact: "0% Weight Inversion Parity",
+          latency: "<80 ms DP Noise & Key Cut",
+          standard: "ISO 27001 A.8.24 Attested",
+          summary: "Hardware TEE isolation truncated raw logits, injected differential privacy noise (ε=0.8), and revoked key."
+        },
         attackLogs: [
           { t: "WARN", msg: "Attacker discovered unauthenticated internal inference endpoint /v1/embeddings/raw." },
           { t: "ERR",  msg: "Executing automated distillation loop: 50,000 structured boundary queries probing logit confidence scores." },
@@ -478,6 +562,20 @@ const appSchema = {
         grcControl: "Mandate EU AI Act Article 50 C2PA cryptographic provenance verification and require out-of-band dual oral challenge passphrases before any treasury or credential action.",
         codeLabel: "Enforced Provenance Gate (EU AI Act Art. 50)",
         code: c2paPolicy,
+        attackOutcome: {
+          badge: "WIRE FRAUD TRIGGERED",
+          impact: "$240,000 Treasury Transfer",
+          latency: "<3s Voice Clone Bypass",
+          standard: "EU AI Act Art. 50 Unchecked",
+          summary: "Deepfake executive WhatsApp audio deceived finance approval because perimeter firewalls cannot check voice trust."
+        },
+        defenseOutcome: {
+          badge: "FRAUD ABORTED",
+          impact: "$240,000 Capital Preserved",
+          latency: "Dual Oral Gate Stopped Call",
+          standard: "EU AI Act Art. 50 Verified",
+          summary: "Absent C2PA signature + mandatory hardware-signed oral passphrase challenge stopped fraudulent wire transfer."
+        },
         attackLogs: [
           { t: "WARN", msg: "OSINT scraper extracted 4.2s clean vocal sample from public YouTube conference panel." },
           { t: "ERR",  msg: "Zero-shot neural vocoder synthesized CEO voice clone (98.2% perceptual similarity)." },
@@ -503,6 +601,50 @@ const appSchema = {
     const resetBtn = document.getElementById("vca-reset-btn");
     const termLog = document.getElementById("vca-terminal-log");
     const envStatus = document.getElementById("vca-env-status");
+    const outcomePanel = document.getElementById("vca-outcome-panel");
+    const outcomeKicker = document.getElementById("vca-outcome-kicker");
+    const outcomeBadge = document.getElementById("vca-outcome-badge");
+    const outImpact = document.getElementById("vca-out-impact");
+    const outLatency = document.getElementById("vca-out-latency");
+    const outStandard = document.getElementById("vca-out-standard");
+    const outSummary = document.getElementById("vca-out-summary");
+    const quickDefBtn = document.getElementById("vca-quick-defend-btn");
+    const exportOutcomeBtn = document.getElementById("vca-export-outcome-btn");
+    const runAllBtn = document.getElementById("vca-run-all-btn");
+
+    function setOutcomeCard(mode, s) {
+      if (!outcomePanel || !s) return;
+      if (mode === "attack") {
+        const o = s.attackOutcome;
+        outcomePanel.className = "rounded-xl bg-red-950/25 border border-red-500/60 p-4 space-y-3 text-xs transition-all";
+        if (outcomeKicker) { outcomeKicker.textContent = "LIVE CYBERATTACK OUTCOME // UNMITIGATED IMPACT"; outcomeKicker.className = "text-[10px] font-mono font-bold uppercase tracking-wider text-red-400"; }
+        if (outcomeBadge) { outcomeBadge.textContent = o.badge; outcomeBadge.className = "px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-red-950 text-red-300 border border-red-600/60"; }
+        if (outImpact) { outImpact.textContent = o.impact; outImpact.className = "text-red-300 mt-0.5 block"; }
+        if (outLatency) { outLatency.textContent = o.latency; outLatency.className = "text-amber-300 mt-0.5 block"; }
+        if (outStandard) { outStandard.textContent = o.standard; outStandard.className = "text-red-300 mt-0.5 block"; }
+        if (outSummary) outSummary.textContent = o.summary;
+        if (quickDefBtn) quickDefBtn.classList.remove("hidden");
+      } else if (mode === "defense") {
+        const o = s.defenseOutcome;
+        outcomePanel.className = "rounded-xl bg-emerald-950/25 border border-emerald-500/60 p-4 space-y-3 text-xs transition-all";
+        if (outcomeKicker) { outcomeKicker.textContent = "VERIFIED GRC DEFENSE RESULT // CONTROL OUTCOME"; outcomeKicker.className = "text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400"; }
+        if (outcomeBadge) { outcomeBadge.textContent = o.badge; outcomeBadge.className = "px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-950 text-emerald-300 border border-emerald-500/60"; }
+        if (outImpact) { outImpact.textContent = o.impact; outImpact.className = "text-emerald-300 mt-0.5 block"; }
+        if (outLatency) { outLatency.textContent = o.latency; outLatency.className = "text-sky-300 mt-0.5 block"; }
+        if (outStandard) { outStandard.textContent = o.standard; outStandard.className = "text-emerald-300 mt-0.5 block"; }
+        if (outSummary) outSummary.textContent = o.summary;
+        if (quickDefBtn) quickDefBtn.classList.add("hidden");
+      } else {
+        outcomePanel.className = "rounded-xl bg-[#061020] border border-slate-700/80 p-4 space-y-3 text-xs transition-all";
+        if (outcomeKicker) { outcomeKicker.textContent = "SIMULATION OUTCOME // BENCHMARK SUMMARY"; outcomeKicker.className = "text-[10px] font-mono font-bold uppercase tracking-wider text-sky-400"; }
+        if (outcomeBadge) { outcomeBadge.textContent = "STANDBY"; outcomeBadge.className = "px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700"; }
+        if (outImpact) { outImpact.textContent = s.attackOutcome.impact; outImpact.className = "text-slate-200 mt-0.5 block"; }
+        if (outLatency) { outLatency.textContent = s.defenseOutcome.latency; outLatency.className = "text-sky-300 mt-0.5 block"; }
+        if (outStandard) { outStandard.textContent = s.defenseOutcome.standard; outStandard.className = "text-emerald-300 mt-0.5 block"; }
+        if (outSummary) outSummary.textContent = "Click 'Launch Attack' to measure exposure or 'Engage GRC Defense' to verify containment results.";
+        if (quickDefBtn) quickDefBtn.classList.add("hidden");
+      }
+    }
 
     function clearTimers() {
       timers.forEach(id => clearTimeout(id));
@@ -614,6 +756,7 @@ const appSchema = {
         if (m) m.textContent = metrics[i];
       }
       setStepsState(isHardened ? "defense" : "idle");
+      setOutcomeCard(isHardened ? "defense" : "idle", s);
 
       if (termLog) {
         termLog.innerHTML = "";
@@ -636,6 +779,7 @@ const appSchema = {
         if (!s || !termLog) return;
         termLog.innerHTML = "";
         setStepsState("attack");
+        setOutcomeCard("attack", s);
         if (envStatus) {
           envStatus.textContent = "● ACTIVE INTRUSION";
           envStatus.className = "text-red-400 font-bold animate-pulse";
@@ -645,7 +789,7 @@ const appSchema = {
           if (m) m.textContent = val;
         });
         s.attackLogs.forEach((entry, idx) => {
-          const tid = setTimeout(() => appendLog(entry.t, entry.msg), idx * 450);
+          const tid = setTimeout(() => appendLog(entry.t, entry.msg), idx * 350);
           timers.push(tid);
         });
       });
@@ -657,6 +801,7 @@ const appSchema = {
         const s = scenarios[activeKey];
         if (!s || !termLog) return;
         setStepsState("defense");
+        setOutcomeCard("defense", s);
         hardened.add(activeKey);
         updatePostureUI();
 
@@ -674,11 +819,64 @@ const appSchema = {
           if (m) m.textContent = val;
         });
         s.defenseLogs.forEach((entry, idx) => {
-          const tid = setTimeout(() => appendLog(entry.t, entry.msg), idx * 400);
+          const tid = setTimeout(() => appendLog(entry.t, entry.msg), idx * 320);
           timers.push(tid);
         });
       });
     }
+
+    if (quickDefBtn) {
+      quickDefBtn.addEventListener("click", () => defBtn?.click());
+    }
+
+    if (runAllBtn) {
+      runAllBtn.addEventListener("click", () => {
+        Object.keys(scenarios).forEach((k) => {
+          hardened.add(k);
+          const tabStatus = document.querySelector(`[data-status-for="${k}"]`);
+          if (tabStatus) {
+            tabStatus.textContent = "HARDENED";
+            tabStatus.className = "vca-tab-status text-emerald-400";
+          }
+        });
+        updatePostureUI();
+        defBtn?.click();
+      });
+    }
+
+    if (exportOutcomeBtn) {
+      exportOutcomeBtn.addEventListener("click", () => {
+        const s = scenarios[activeKey];
+        if (!s) return;
+        const pct = Math.min(100, 24 + hardened.size * 19);
+        const report = [
+          `RKMIDIGILABS Virtual Cyber Lab — Simulation Outcome Report`,
+          `Scenario: ${s.title} (${s.tag})`,
+          `Overall Hardened Posture: ${pct}% (${hardened.size}/4 Vectors Hardened)`,
+          ``,
+          `UNMITIGATED ATTACK OUTCOME:`,
+          `- Impact: ${s.attackOutcome.impact}`,
+          `- Dwell / Evasion: ${s.attackOutcome.latency}`,
+          `- Framework Status: ${s.attackOutcome.standard}`,
+          `- Summary: ${s.attackOutcome.summary}`,
+          ``,
+          `VERIFIED GRC DEFENSE RESULT:`,
+          `- Outcome: ${s.defenseOutcome.impact}`,
+          `- Containment Speed: ${s.defenseOutcome.latency}`,
+          `- Compliance Verified: ${s.defenseOutcome.standard}`,
+          `- Enforced Rule Summary: ${s.defenseOutcome.summary}`,
+          ``,
+          `Commission Audit: https://rkmidigilabs.vercel.app/#book-meeting | rkmvedant@gmail.com | rajeshbhagia500@gmail.com`
+        ].join('\n');
+        const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `RKMIDIGILABS-CyberLab-${activeKey}-Result.txt`;
+        a.click();
+      });
+    }
+
+    setOutcomeCard("idle", scenarios[activeKey]);
 
     if (resetBtn) {
       resetBtn.addEventListener("click", () => loadScenario(activeKey));

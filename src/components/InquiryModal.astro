@@ -182,43 +182,67 @@
 
       <div>
         <h4 class="text-xl font-black text-black tracking-tight">
-          Inquiry Successfully Sent!
+          Inquiry &amp; Action Receipt Generated!
         </h4>
         <p class="text-xs text-slate-600 max-w-sm mx-auto mt-1 leading-relaxed">
-          Your service inquiry has been formatted and delivered directly to <strong class="text-black font-bold">rkmvedant@gmail.com</strong>.
+          Your submission has been bound to your Mail ID and formatted for <strong class="text-black font-bold">rkmvedant@gmail.com</strong>, <strong class="text-black font-bold">rajeshbhagia500@gmail.com</strong>, and your inbox.
         </p>
       </div>
 
       <!-- Reference Details Card -->
-      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-left space-y-1 max-w-md mx-auto">
-        <div class="flex justify-between"><span class="text-slate-500">Ref ID:</span> <strong id="success-ref-id" class="text-black">--</strong></div>
-        <div class="flex justify-between"><span class="text-slate-500">Lead Category:</span> <strong id="success-lead-category" class="text-blue-700">--</strong></div>
-        <div class="flex justify-between"><span class="text-slate-500">Offering:</span> <strong id="success-service-name" class="text-emerald-700">--</strong></div>
-        <div class="flex justify-between"><span class="text-slate-500">Recipient:</span> <strong class="text-black">rkmvedant@gmail.com</strong></div>
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-left space-y-1.5 max-w-md mx-auto">
+        <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Submission ID:</span> <strong id="success-ref-id" class="text-black break-all text-right">--</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Your Mail ID:</span> <strong id="success-client-email" class="text-blue-700 break-all text-right">--</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Lead Category:</span> <strong id="success-lead-category" class="text-blue-700 text-right">--</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Offering:</span> <strong id="success-service-name" class="text-emerald-700 text-right">--</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Recipients:</span> <strong class="text-black text-right">rkmvedant@gmail.com, rajeshbhagia500@gmail.com</strong></div>
       </div>
 
-      <!-- Dual-Send Backup Options -->
+      <!-- Multi-Channel Completion Options -->
       <div class="space-y-2 pt-2 max-w-md mx-auto">
-        <span class="text-[11px] font-bold text-slate-500 block uppercase tracking-wider">Direct Client Launch Options:</span>
-        <div class="flex flex-col sm:flex-row items-center gap-2">
+        <span class="text-[11px] font-bold text-slate-500 block uppercase tracking-wider">Complete Your Action (Email, Gmail Web, Copy &amp; WhatsApp):</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <a
+            id="direct-gmail-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-2.5 px-3 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center gap-1.5 transition-colors shadow-xs"
+          >
+            <span>Open in Gmail Web ↗</span>
+          </a>
           <a 
             id="direct-mailto-btn" 
             href="#" 
             class="w-full py-2.5 px-3 rounded-lg text-xs font-bold bg-[#112649] hover:bg-[#1d3d75] text-white flex items-center justify-center gap-1.5 transition-colors shadow-xs"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            <span>Open in Email App</span>
+            <span>Open Email App</span>
           </a>
-          <a 
-            id="direct-whatsapp-btn" 
-            href="#" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            class="w-full py-2.5 px-3 rounded-lg text-xs font-bold bg-[#25D366] hover:bg-[#1ebc59] text-white flex items-center justify-center gap-1.5 transition-colors shadow-xs"
+          <a
+            id="direct-self-mail-btn"
+            href="#"
+            class="w-full py-2.5 px-3 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center gap-1.5 transition-colors shadow-xs truncate"
           >
-            <span>Send on WhatsApp</span>
+            <span>Send Copy to My Mail</span>
           </a>
+          <button
+            type="button"
+            id="direct-download-btn"
+            class="w-full py-2.5 px-3 rounded-lg text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <span>Download Receipt (.txt)</span>
+          </button>
         </div>
+        <a 
+          id="direct-whatsapp-btn" 
+          href="#" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="w-full py-2.5 px-3 rounded-lg text-xs font-bold bg-[#25D366] hover:bg-[#1ebc59] text-white flex items-center justify-center gap-1.5 transition-colors shadow-xs"
+        >
+          <span>Send Confirmation on WhatsApp (+91 9371650121) ↗</span>
+        </a>
       </div>
 
       <div class="pt-4 border-t border-slate-200">
@@ -359,8 +383,11 @@
         }
 
         let dispatched = false;
-        const generatedInqId = 'RKM-INQ-' + Date.now().toString(36).toUpperCase();
-        let mailtoUrl = `mailto:rkmvedant@gmail.com?cc=rajeshbhagia500@gmail.com&subject=${encodeURIComponent(`[${leadCategory}] ${payload.service} - ${payload.name}`)}&body=${encodeURIComponent(`Dear Rajesh Kishinchand Bhagia / RKMIDIGILABS,\n\nRef: ${generatedInqId}\nLead Category: ${leadCategory}\nRole: ${payload.role}\n60s Challenge Score: ${payload.challengeScore}\nService Requested: ${payload.service}\n\nClient Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone}\n\nProject Scope & Questions:\n${payload.description}\n\n--\nSubmitted via RKMIDIGILABS Portal`)}`;
+        const cleanEmail = (payload.email || 'guest').toLowerCase();
+        const generatedInqId = `RKM-INQ-${cleanEmail}-${Date.now().toString(36).toUpperCase()}`;
+        const receiptBody = `Dear Rajesh Kishinchand Bhagia / RKMIDIGILABS,\n\nSubmission ID (with Mail ID): ${generatedInqId}\nClient Mail ID: ${cleanEmail}\nLead Category: ${leadCategory}\nRole: ${payload.role}\n60s Challenge Score: ${payload.challengeScore}\nService Requested: ${payload.service}\n\nClient Name: ${payload.name}\nEmail: ${cleanEmail}\nPhone: ${payload.phone}\n\nProject Scope & Questions:\n${payload.description}\n\n--\nDispatched via RKMIDIGILABS Portal (rkmvedant@gmail.com, rajeshbhagia500@gmail.com, ${cleanEmail})`;
+        const subjectLine = `[${generatedInqId}] ${payload.service} - ${payload.name}`;
+        let mailtoUrl = `mailto:rkmvedant@gmail.com,rajeshbhagia500@gmail.com?cc=${encodeURIComponent(cleanEmail)}&subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(receiptBody)}`;
 
         // 1. If local environment, attempt local dual-stack API server
         const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
@@ -383,7 +410,7 @@
           }
         }
 
-        // 2. If live deployment (or local API offline), use free cloud email dispatcher
+        // 2. If live deployment (or local API offline), use free cloud email dispatcher to BOTH hosts + client replyto
         if (!dispatched) {
           try {
             const res = await fetch('https://formsubmit.co/ajax/rkmvedant@gmail.com', {
@@ -393,14 +420,16 @@
                 'Accept': 'application/json'
               },
               body: JSON.stringify({
-                _subject: `[${leadCategory}] ${payload.service} - ${payload.name}`,
+                _subject: subjectLine,
+                _cc: 'rajeshbhagia500@gmail.com',
+                _replyto: cleanEmail,
                 _template: 'table',
-                "Inquiry ID": generatedInqId,
+                "Submission ID": generatedInqId,
+                "Client Mail ID": cleanEmail,
                 "Lead Category": leadCategory,
                 "Role": payload.role,
                 "Readiness Score": payload.challengeScore,
                 "Client Name": payload.name,
-                "Client Email": payload.email,
                 "Phone Number": payload.phone,
                 "Requested Service": payload.service,
                 "Project Scope / Requirements": payload.description
@@ -423,23 +452,41 @@
           submitBtn.innerHTML = '<span>Submit Inquiry</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>';
         }
 
-        if (dispatched) {
-          const successCat = document.getElementById('success-lead-category');
-          if (successRefId) successRefId.textContent = generatedInqId;
-          if (successCat) successCat.textContent = leadCategory;
-          if (successServiceName) successServiceName.textContent = payload.service;
-          if (directMailtoBtn) directMailtoBtn.href = mailtoUrl;
+        const successCat = document.getElementById('success-lead-category');
+        const successEmailEl = document.getElementById('success-client-email');
+        const directGmailBtn = document.getElementById('direct-gmail-btn');
+        const directSelfBtn = document.getElementById('direct-self-mail-btn');
+        const directDownloadBtn = document.getElementById('direct-download-btn');
 
-          if (directWhatsappBtn) {
-            const waMsg = `*RKMIDIGILABS Lead Inquiry*\n\nRef: ${generatedInqId}\nCategory: ${leadCategory}\nRole: ${payload.role}\nReadiness Score: ${payload.challengeScore}\nName: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone}\nService: ${payload.service}\n\nRequirements:\n${payload.description}`;
-            directWhatsappBtn.href = `https://wa.me/919371650121?text=${encodeURIComponent(waMsg)}`;
-          }
-
-          form.classList.add('hidden');
-          if (successView) successView.classList.remove('hidden');
-        } else {
-          window.location.href = mailtoUrl;
+        if (successRefId) successRefId.textContent = generatedInqId;
+        if (successEmailEl) successEmailEl.textContent = cleanEmail;
+        if (successCat) successCat.textContent = leadCategory;
+        if (successServiceName) successServiceName.textContent = payload.service;
+        if (directMailtoBtn) directMailtoBtn.href = mailtoUrl;
+        if (directGmailBtn) {
+          directGmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(`rkmvedant@gmail.com,rajeshbhagia500@gmail.com,${cleanEmail}`)}&su=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(receiptBody)}`;
         }
+        if (directSelfBtn) {
+          directSelfBtn.textContent = `Copy to ${cleanEmail}`;
+          directSelfBtn.href = `mailto:${encodeURIComponent(cleanEmail)}?cc=rkmvedant@gmail.com,rajeshbhagia500@gmail.com&subject=${encodeURIComponent(`Your RKMIDIGILABS Inquiry Receipt (${generatedInqId})`)}&body=${encodeURIComponent(receiptBody)}`;
+        }
+        if (directDownloadBtn) {
+          directDownloadBtn.onclick = () => {
+            const blob = new Blob([receiptBody], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `${generatedInqId.replace(/[^a-zA-Z0-9._@-]/g, '_')}.txt`;
+            a.click();
+          };
+        }
+
+        if (directWhatsappBtn) {
+          const waMsg = `*RKMIDIGILABS Lead Inquiry*\n\nSubmission ID: ${generatedInqId}\nClient Mail: ${cleanEmail}\nCategory: ${leadCategory}\nRole: ${payload.role}\nReadiness Score: ${payload.challengeScore}\nName: ${payload.name}\nPhone: ${payload.phone}\nService: ${payload.service}\n\nRequirements:\n${payload.description}`;
+          directWhatsappBtn.href = `https://wa.me/919371650121?text=${encodeURIComponent(waMsg)}`;
+        }
+
+        form.classList.add('hidden');
+        if (successView) successView.classList.remove('hidden');
       });
     }
 
