@@ -132,7 +132,7 @@ const firstPreviewLesson = course.lessons.find(l => l.isFreePreview) || course.l
               href={`/courses/${course.slug}/learn`}
               class="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-[#16A34A] hover:bg-[#15803D] text-white text-center transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>Enroll in Masterclass</span>
+              <span>Unlock Full Course & Vault Clips (₹{course.priceInr.toLocaleString('en-IN')})</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </a>
 
@@ -140,7 +140,14 @@ const firstPreviewLesson = course.lessons.find(l => l.isFreePreview) || course.l
               href={`/courses/${course.slug}/learn`}
               class="w-full py-2.5 px-4 rounded-xl font-bold text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 text-center transition-colors block"
             >
-              Watch Free Preview Lesson ({firstPreviewLesson.duration})
+              Watch Available Course Video ({firstPreviewLesson.duration})
+            </a>
+
+            <a
+              href="/videos#cyberthreat-videos"
+              class="w-full py-2 px-4 rounded-xl font-bold text-[11px] bg-slate-900 hover:bg-slate-800 text-amber-300 text-center transition-colors block"
+            >
+              Explore Informative Cyberthreat Briefings →
             </a>
           </div>
 

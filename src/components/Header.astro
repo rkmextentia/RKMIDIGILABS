@@ -84,6 +84,12 @@ const telemetryLinks = [
 
 const trainingLinks = [
   {
+    name: "Videos & Threat Briefings",
+    href: "/videos",
+    desc: "Available Cyber Videos, Low-Cost Clips & Threat Intel",
+    icon: `<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`
+  },
+  {
     name: "All Courses & Academy",
     href: "/courses",
     desc: "AIGP, ISO 42001 & Cyber Risk Bootcamps",
@@ -112,7 +118,7 @@ const trainingLinks = [
 const isCyberActive = currentPath.startsWith('/services') || currentPath.startsWith('/grc-audit-report') || currentPath.startsWith('/case-studies');
 const isAiGovActive = currentPath.startsWith('/frameworks') || currentPath.startsWith('/certifications') || currentPath.startsWith('/threat-research') || currentPath.startsWith('/resources');
 const isTelemetryActive = currentPath.startsWith('/telemetry');
-const isTrainingActive = currentPath.startsWith('/courses') || currentPath.startsWith('/corporate-training') || currentPath.startsWith('/specialised-training') || currentPath.startsWith('/dashboard');
+const isTrainingActive = currentPath.startsWith('/videos') || currentPath.startsWith('/courses') || currentPath.startsWith('/corporate-training') || currentPath.startsWith('/specialised-training') || currentPath.startsWith('/dashboard');
 ---
 
 <header class="sticky top-0 z-50 bg-[#060d1b]/95 backdrop-blur-md text-white border-b border-blue-900/60 shadow-md">

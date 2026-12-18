@@ -3,7 +3,7 @@ title: "ISO/IEC 42001: The New Benchmark for AI Management Systems (AIMS)"
 date: 2026-09-03
 category: "Enterprise GRC"
 tags: ["ISO 42001","ISO 27001","AIMS","Audit Readiness","GRC Strategy"]
-youtubeUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+youtubeUrl: "https://www.youtube.com/watch?v=Q9BNxhOoznU"
 summary: "How ISO/IEC 42001 bridges the gap between ISO 27001 information security and modern artificial intelligence governance."
 featured: false
 published: true

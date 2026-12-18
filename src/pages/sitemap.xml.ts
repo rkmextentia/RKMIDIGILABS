@@ -4,14 +4,16 @@ import type { APIContext } from 'astro';
 export async function GET(context: APIContext) {
   const posts = (await getCollection('blog')).filter(p => p.data.published !== false);
   const baseUrl = 'https://rkmidigilabs.vercel.app';
-  const currentDate = '2026-12-17';
+  const currentDate = '2026-12-19';
 
   const staticPages = [
     '/',
     '/telemetry',
     '/grc-audit-report',
     '/threat-research',
+    '/videos',
     '/courses',
+    '/courses/cybersecurity-ethical-hacking-iso-27001-masterclass',
     '/courses/iso-42001-lead-implementer-masterclass',
     '/courses/eu-ai-act-technical-compliance-risk-assessment',
     '/courses/nist-ai-rmf-generative-ai-governance',

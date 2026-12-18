@@ -3,7 +3,7 @@ title: "EU AI Act Article 50 Transparency and Watermarking"
 date: 2026-09-05
 category: "AI Governance"
 tags: ["EU AI Act","Watermarking","Transparency"]
-youtubeUrl: "https://www.youtube.com/watch?v=k238XpMMn38"
+youtubeUrl: "https://www.youtube.com/watch?v=aircAruvnKk"
 summary: "A detailed breakdown of Article 50 transparency requirements for AI-generated synthetic content, deepfakes, and text."
 featured: false
 published: true

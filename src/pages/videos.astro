@@ -1,0 +1,520 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  COURSES,
+  CYBERSECURITY_AVAILABLE_VIDEOS,
+  TRAINING_CLIPS_LOW_COST,
+  CYBERTHREAT_VIDEOS,
+} from '../lib/courses-data';
+
+const firstAvailable = CYBERSECURITY_AVAILABLE_VIDEOS[0];
+
+const videosPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Cybersecurity Course Videos, Low-Cost Training Clips & Cyberthreat Briefings",
+  "url": "https://rkmidigilabs.vercel.app/videos",
+  "description": "Watch available cybersecurity course videos, unlock low-cost private training clips, and study informative cyberthreat briefings at RKMIDIGILABS.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "RKMIDIGILABS",
+    "url": "https://rkmidigilabs.vercel.app"
+  }
+};
+---
+
+<BaseLayout
+  title="Cybersecurity Videos, Training Clips & Threat Intel | RKMIDIGILABS"
+  description="Watch available cybersecurity course videos, unlock low-cost training clips (₹799–₹1,499), and explore informative cyberthreat briefings at RKMIDIGILABS."
+  tags={["Cybersecurity Videos", "Ethical Hacking Course", "ISO 27001 Training Clips", "Cyberthreat Briefings", "RKMIDIGILABS"]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(videosPageSchema)} />
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-b from-[#060d1b] via-[#0c1d38] to-[#112649] text-white py-10 sm:py-12 border-b border-blue-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono font-semibold mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          RKMIDIGILABS VIDEO HUB • COURSES, VAULT CLIPS & THREAT INTEL
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight mb-3">
+          Cybersecurity Course Videos, <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400">Low-Cost Training Clips</span> & Threat Briefings
+        </h1>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+          Start immediately with verified, playable cybersecurity & ethical hacking course streams, unlock non-public purple-team and audit training clips at fair accessible pricing (₹799–₹1,499), and inspect real-world cyberthreat intelligence briefings.
+        </p>
+
+        <!-- Section Jump Navigation -->
+        <div class="flex flex-wrap gap-2.5 text-xs font-bold">
+          <a href="#available-cybersecurity-videos" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-colors">
+            1. Available Course Videos ({CYBERSECURITY_AVAILABLE_VIDEOS.length})
+          </a>
+          <a href="#low-cost-training-clips" class="px-3.5 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-amber-300 border border-amber-500/40 transition-colors">
+            2. Vault Training Clips (₹799–₹1,199)
+          </a>
+          <a href="#paid-courses" class="px-3.5 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-sky-300 border border-sky-500/40 transition-colors">
+            3. Paid Video Courses ({COURSES.length})
+          </a>
+          <a href="#cyberthreat-videos" class="px-3.5 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-rose-300 border border-rose-500/40 transition-colors">
+            4. Cyberthreat Videos ({CYBERTHREAT_VIDEOS.length})
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. AVAILABLE CYBERSECURITY COURSE VIDEOS FIRST -->
+  <section id="available-cybersecurity-videos" class="py-12 sm:py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded mb-2">
+            Section 01 • Ready to Watch Immediately
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+            Available Cybersecurity Course Videos
+          </h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+            Every video below is verified live and ready to stream immediately so learners can start with core cybersecurity, ethical hacking, API defense, and ISO 27001 concepts before unlocking paid vault clips.
+          </p>
+        </div>
+        <a href="/courses" class="text-xs font-bold text-[#112649] hover:text-emerald-700 underline underline-offset-4 shrink-0">
+          Browse Full Course Syllabus →
+        </a>
+      </div>
+
+      <!-- Interactive Featured Stage Player -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 bg-slate-950 rounded-2xl p-4 sm:p-6 border border-slate-800 shadow-xl text-white">
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-slate-800">
+            <iframe
+              id="videos-stage-player"
+              class="w-full h-full"
+              src={`https://www.youtube.com/embed/${firstAvailable.youtubeId}?rel=0`}
+              title={firstAvailable.title}
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 text-[11px] font-mono text-emerald-400">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/30">AVAILABLE NOW</span>
+                <span id="stage-provider">{firstAvailable.provider}</span>
+                <span>•</span>
+                <span id="stage-duration">{firstAvailable.duration}</span>
+              </div>
+              <h3 id="stage-title" class="text-lg sm:text-xl font-black text-white mt-1.5">
+                {firstAvailable.title}
+              </h3>
+              <p id="stage-summary" class="text-xs text-slate-300 mt-1 leading-relaxed">
+                {firstAvailable.summary}
+              </p>
+            </div>
+            <a
+              id="stage-course-link"
+              href={`/courses/${firstAvailable.courseSlug}/learn`}
+              class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold text-center transition-colors"
+            >
+              Open Full Classroom →
+            </a>
+          </div>
+        </div>
+
+        <!-- Playlist Selector -->
+        <div class="lg:col-span-5 flex flex-col justify-between bg-slate-900/90 rounded-xl border border-slate-800 p-4">
+          <div>
+            <div class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-3">
+              Select Available Course Stream ({CYBERSECURITY_AVAILABLE_VIDEOS.length})
+            </div>
+            <div class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+              {CYBERSECURITY_AVAILABLE_VIDEOS.map((vid, idx) => (
+                <button
+                  type="button"
+                  data-stage-btn
+                  data-yt={vid.youtubeId}
+                  data-title={vid.title}
+                  data-provider={vid.provider}
+                  data-duration={vid.duration}
+                  data-summary={vid.summary}
+                  data-href={`/courses/${vid.courseSlug}/learn`}
+                  class={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer flex items-start gap-3 ${idx === 0 ? 'bg-emerald-500/15 border-emerald-500/60' : 'bg-slate-950/70 border-slate-800 hover:border-slate-600'}`}
+                >
+                  <img
+                    src={`https://i.ytimg.com/vi/${vid.youtubeId}/mqdefault.jpg`}
+                    alt={vid.title}
+                    width="120"
+                    height="68"
+                    loading="lazy"
+                    decoding="async"
+                    class="w-24 h-14 object-cover rounded-lg shrink-0 border border-slate-700"
+                  />
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2 text-[10px] font-mono text-emerald-400">
+                      <span>{vid.category}</span>
+                      <span class="text-slate-400">{vid.duration}</span>
+                    </div>
+                    <div class="text-xs font-bold text-white line-clamp-2 mt-0.5 leading-snug">
+                      {vid.title}
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] font-mono text-slate-400 flex items-center justify-between">
+            <span>All 5 streams verified playable</span>
+            <a href="#low-cost-training-clips" class="text-amber-300 hover:underline font-bold">Need private lab clips? ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Available Course Cards Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {CYBERSECURITY_AVAILABLE_VIDEOS.slice(0, 3).map(vid => (
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-[11px] font-mono mb-2">
+                <span class="text-emerald-700 font-bold">{vid.category}</span>
+                <span class="text-slate-500">{vid.duration}</span>
+              </div>
+              <h3 class="text-base font-black text-slate-900 mb-2 leading-snug">{vid.title}</h3>
+              <ul class="space-y-1.5 text-xs text-slate-600 mb-4">
+                {vid.highlights.map(pt => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-emerald-600 font-bold">✓</span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+              <button
+                type="button"
+                data-stage-jump
+                data-yt={vid.youtubeId}
+                data-title={vid.title}
+                data-provider={vid.provider}
+                data-duration={vid.duration}
+                data-summary={vid.summary}
+                data-href={`/courses/${vid.courseSlug}/learn`}
+                class="flex-1 py-2 px-3 rounded-lg bg-[#112649] hover:bg-slate-800 text-white text-xs font-bold transition-colors cursor-pointer"
+              >
+                Play on Stage ↑
+              </button>
+              <a
+                href={`/courses/${vid.courseSlug}`}
+                class="py-2 px-3 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors"
+              >
+                Course Details
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. UNAVAILABLE TRAINING CLIPS AT BALANCED LOW COST (NOT LESS NOR HIGH) -->
+  <section id="low-cost-training-clips" class="py-12 sm:py-16 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded mb-2">
+          Section 02 • Not Publicly Available • Fair Balanced Pricing
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          Private Vault Training Clips — Accessible Low-Cost Unlock
+        </h2>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+          Focused lab recordings and practitioner audit walkthroughs that are <strong>not available on public channels</strong>. Priced deliberately in a balanced, affordable range (₹799–₹1,199 INR — neither watered down nor steep enterprise fees) so individual engineers and SOC analysts can access them immediately.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {TRAINING_CLIPS_LOW_COST.map(clip => (
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 flex flex-col justify-between hover:border-amber-400/70 hover:shadow-md transition-all">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full bg-slate-900 text-amber-300 text-[10px] font-mono font-bold">
+                  {clip.moduleTag}
+                </span>
+                <span class="text-xs font-mono text-slate-500">{clip.duration}</span>
+              </div>
+
+              <h3 class="text-lg font-black text-slate-900 leading-snug mb-2">
+                {clip.title}
+              </h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                {clip.summary}
+              </p>
+
+              <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 mb-5">
+                <div class="text-[10px] font-mono font-bold uppercase text-slate-500 mb-2">
+                  Included in Private Clip Pack:
+                </div>
+                <ul class="space-y-1.5 text-xs text-slate-700">
+                  {clip.includedTopics.map(topic => (
+                    <li class="flex items-start gap-2">
+                      <span class="text-amber-600 font-bold">▸</span>
+                      <span>{topic}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-2xl font-black text-slate-900">₹{clip.priceInr.toLocaleString('en-IN')}</span>
+                  <span class="text-xs font-mono text-slate-400 line-through">₹{clip.originalPriceInr.toLocaleString('en-IN')}</span>
+                </div>
+                <div class="text-[10px] font-mono text-emerald-700 font-semibold">
+                  {clip.availabilityLabel}
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <a
+                  href={`/courses/${clip.unlockCourseSlug}/learn`}
+                  class="py-2.5 px-4 rounded-xl bg-[#112649] hover:bg-slate-800 text-white text-xs font-bold transition-colors text-center"
+                >
+                  Unlock Clip Access →
+                </a>
+                <button
+                  type="button"
+                  onclick={`window.openInquiryModal && window.openInquiryModal('Unlock Training Clip: ${clip.title} (₹${clip.priceInr})')`}
+                  class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition-colors cursor-pointer"
+                >
+                  Team Request
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PAID FULL VIDEO COURSES (CYBERSECURITY FIRST, MODERATE PRICING) -->
+  <section id="paid-courses" class="py-12 sm:py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider text-sky-800 bg-sky-100 px-2.5 py-1 rounded mb-2">
+            Section 03 • Complete Video Tracks (₹1,199–₹1,499)
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+            Paid Cybersecurity & AI Governance Video Courses
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Structured full-length tracks combining immediate free preview streams with locked vault modules and templates.
+          </p>
+        </div>
+        <a href="/courses" class="px-4 py-2 rounded-lg bg-white border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-100 transition-colors shrink-0">
+          View All {COURSES.length} Tracks →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {COURSES.map(course => (
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between shadow-xs hover:shadow-lg transition-all">
+            <div>
+              <div class="flex items-center justify-between text-[10px] font-mono mb-2">
+                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">
+                  {course.category}
+                </span>
+                <span class="text-slate-500">{course.durationHours}</span>
+              </div>
+              <h3 class="text-base font-black text-slate-900 leading-snug mb-1.5">
+                <a href={`/courses/${course.slug}`} class="hover:text-emerald-700 transition-colors">
+                  {course.title}
+                </a>
+              </h3>
+              <p class="text-xs text-slate-600 line-clamp-3 mb-4 leading-relaxed">
+                {course.summary}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100">
+              <div class="flex items-baseline justify-between mb-3">
+                <div>
+                  <span class="text-xl font-black text-slate-900">₹{course.priceInr.toLocaleString('en-IN')}</span>
+                  <span class="text-[11px] font-mono text-slate-400 line-through ml-1.5">₹{course.originalPriceInr.toLocaleString('en-IN')}</span>
+                </div>
+                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+                  {course.totalLessons} Lessons
+                </span>
+              </div>
+              <a
+                href={`/courses/${course.slug}/learn`}
+                class="block w-full py-2.5 px-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold text-center transition-colors"
+              >
+                Watch Previews & Unlock
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CYBERTHREAT VIDEOS (VERY INFORMATIVE, LESS SOLUTIVE) -->
+  <section id="cyberthreat-videos" class="py-12 sm:py-16 bg-[#071122] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300 bg-rose-500/15 border border-rose-500/30 px-2.5 py-1 rounded mb-3">
+          Section 04 • Informative Threat Intelligence • Non-Solutive Briefings
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+          Cyberthreat Briefings: Attack Mechanics Without Turnkey Fixes
+        </h2>
+        <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+          High-signal educational threat briefings analyzing ransomware extortion, AI-automated reconnaissance, storage entropy anomalies, Zero Trust lateral movement, and cloud cryptojacking. These briefings stay <strong>deliberately informative rather than turnkey solutive</strong> — full hardening baselines, SIEM rules, and remediation runbooks are reserved for RKMIDIGILABS audits and enrolled tracks.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {CYBERTHREAT_VIDEOS.map(tv => (
+          <article class="rounded-2xl bg-slate-900/90 border border-slate-800 overflow-hidden flex flex-col justify-between shadow-lg">
+            <div>
+              <!-- Lightweight Click-to-Play Facade (keeps Core Web Vitals fast) -->
+              <div class="relative aspect-video bg-black border-b border-slate-800 group" data-video-box={tv.youtubeId}>
+                <img
+                  src={`https://i.ytimg.com/vi/${tv.youtubeId}/hqdefault.jpg`}
+                  alt={tv.title}
+                  width="480"
+                  height="360"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex flex-col justify-between p-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded bg-rose-600/90 text-white text-[10px] font-mono font-bold uppercase">
+                      {tv.severity} Threat Intel • Non-Solutive
+                    </span>
+                    <span class="px-2 py-0.5 rounded bg-slate-950/80 text-slate-200 text-[10px] font-mono border border-slate-700">
+                      {tv.duration}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-inline-play={tv.youtubeId}
+                    data-inline-title={tv.title}
+                    class="self-center px-5 py-3 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs font-black shadow-xl flex items-center gap-2 transition-transform hover:scale-105 cursor-pointer"
+                  >
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Play Threat Briefing</span>
+                  </button>
+
+                  <div class="text-[11px] font-mono text-sky-300">
+                    {tv.threatVector}
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-6">
+                <div class="text-[11px] font-mono text-slate-400 mb-1">{tv.sourceLabel}</div>
+                <h3 class="text-lg font-black text-white leading-snug mb-2">
+                  {tv.title}
+                </h3>
+                <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                  {tv.summary}
+                </p>
+
+                <!-- Deep Informative Facts -->
+                <div class="bg-slate-950/80 rounded-xl p-4 border border-slate-800 mb-4">
+                  <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-400 mb-2">
+                    Observed Threat Intelligence & Mechanics:
+                  </div>
+                  <ul class="space-y-2 text-xs text-slate-300">
+                    {tv.intelligenceFacts.map(fact => (
+                      <li class="flex items-start gap-2">
+                        <span class="text-rose-400 font-bold">•</span>
+                        <span>{fact}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <!-- Deliberately Less Solutive Scope Disclosure -->
+                <div class="rounded-xl p-3.5 bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 leading-relaxed">
+                  <strong class="text-amber-300 font-mono uppercase">Solution Scope Withheld:</strong> {tv.withheldScopeNote}
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex flex-wrap items-center justify-between gap-3">
+              <span class="text-[11px] font-mono text-slate-400">
+                Educational Exposure Briefing • Remediation Excluded
+              </span>
+              <a
+                href={tv.ctaHref}
+                class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors"
+              >
+                {tv.ctaLabel} →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Stage switcher for Available Cybersecurity Course Videos
+    const stagePlayer = document.getElementById('videos-stage-player') as HTMLIFrameElement | null;
+    const stageTitle = document.getElementById('stage-title');
+    const stageProvider = document.getElementById('stage-provider');
+    const stageDuration = document.getElementById('stage-duration');
+    const stageSummary = document.getElementById('stage-summary');
+    const stageLink = document.getElementById('stage-course-link') as HTMLAnchorElement | null;
+    const stageButtons = document.querySelectorAll<HTMLButtonElement>('[data-stage-btn]');
+
+    function loadStageVideo(el: HTMLElement) {
+      const yt = el.dataset.yt;
+      if (!yt || !stagePlayer) return;
+      stagePlayer.src = `https://www.youtube.com/embed/${yt}?rel=0&autoplay=1`;
+      if (stageTitle && el.dataset.title) stageTitle.textContent = el.dataset.title;
+      if (stageProvider && el.dataset.provider) stageProvider.textContent = el.dataset.provider;
+      if (stageDuration && el.dataset.duration) stageDuration.textContent = el.dataset.duration;
+      if (stageSummary && el.dataset.summary) stageSummary.textContent = el.dataset.summary;
+      if (stageLink && el.dataset.href) stageLink.href = el.dataset.href;
+
+      stageButtons.forEach((btn) => {
+        const active = btn.dataset.yt === yt;
+        btn.className = `w-full text-left p-3 rounded-xl border transition-all cursor-pointer flex items-start gap-3 ${
+          active
+            ? 'bg-emerald-500/15 border-emerald-500/60'
+            : 'bg-slate-950/70 border-slate-800 hover:border-slate-600'
+        }`;
+      });
+    }
+
+    stageButtons.forEach((btn) => {
+      btn.addEventListener('click', () => loadStageVideo(btn));
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-stage-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        loadStageVideo(btn);
+        document.getElementById('available-cybersecurity-videos')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Click-to-play facade for Cyberthreat Videos
+    document.querySelectorAll<HTMLButtonElement>('[data-inline-play]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const yt = btn.dataset.inlinePlay;
+        const title = btn.dataset.inlineTitle || 'Cyberthreat Briefing Video';
+        const box = btn.closest('[data-video-box]');
+        if (!yt || !box) return;
+        box.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${yt}?rel=0&autoplay=1" title="${title.replace(/"/g, '&quot;')}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      });
+    });
+  </script>
+</BaseLayout>

@@ -78,24 +78,24 @@ const initialLesson = lessons[0];
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
               </div>
               <h2 class="text-xl sm:text-2xl font-black text-white mb-2">
-                This Lesson is Locked
+                Private Vault Clip Locked — Moderate Access Tier
               </h2>
               <p class="text-xs sm:text-sm text-slate-400 max-w-md mb-6 leading-relaxed">
-                Enroll in <strong class="text-white">{course.title}</strong> to unlock all {course.totalLessons} video modules, complete policy templates, and earn your certificate.
+                This closed-cohort training clip is not publicly listed. Unlock <strong class="text-white">{course.title}</strong> at balanced fair pricing to access all {course.totalLessons} modules and lab walkthroughs.
               </p>
               <div class="flex flex-col sm:flex-row items-center gap-3">
                 <button 
                   id="enroll-now-btn"
                   class="py-3 px-6 rounded-xl font-bold text-sm bg-[#16A34A] hover:bg-[#15803D] text-white transition-all shadow-lg cursor-pointer flex items-center gap-2"
                 >
-                  <span>Unlock Course for ₹{course.priceInr.toLocaleString('en-IN')}</span>
+                  <span>Unlock All Clips for ₹{course.priceInr.toLocaleString('en-IN')}</span>
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </button>
                 <button 
                   id="switch-to-preview-btn"
                   class="py-3 px-4 rounded-xl font-bold text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
                 >
-                  Watch Free Preview Lesson
+                  Watch Available Course Video
                 </button>
               </div>
             </div>

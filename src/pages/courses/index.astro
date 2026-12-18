@@ -23,23 +23,32 @@ import { COURSES } from '../../lib/courses-data';
         </p>
 
         <!-- Quick Stats -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-700/60 text-xs font-mono">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-700/60 text-xs font-mono mb-6">
           <div>
-            <div class="text-xl font-bold text-white">3 Flagship</div>
-            <div class="text-slate-400 mt-0.5">Masterclasses</div>
+            <div class="text-xl font-bold text-white">{COURSES.length} Flagship</div>
+            <div class="text-slate-400 mt-0.5">Paid Video Tracks</div>
           </div>
           <div>
-            <div class="text-xl font-bold text-emerald-400">19+ Hours</div>
+            <div class="text-xl font-bold text-emerald-400">28.5+ Hours</div>
             <div class="text-slate-400 mt-0.5">HD Video Content</div>
           </div>
           <div>
-            <div class="text-xl font-bold text-white">24 Modules</div>
+            <div class="text-xl font-bold text-white">30 Modules</div>
             <div class="text-slate-400 mt-0.5">Step-by-Step Lessons</div>
           </div>
           <div>
-            <div class="text-xl font-bold text-emerald-400">Lifetime</div>
-            <div class="text-slate-400 mt-0.5">On-Demand Access</div>
+            <div class="text-xl font-bold text-emerald-400">₹799–₹1,499</div>
+            <div class="text-slate-400 mt-0.5">Balanced Access Pricing</div>
           </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="/videos" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors shadow-md">
+            Watch Available Cybersecurity Videos & Threat Briefings →
+          </a>
+          <a href="/videos#low-cost-training-clips" class="px-4 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-amber-300 border border-amber-500/30 text-xs font-bold transition-colors">
+            Low-Cost Vault Clips (₹799–₹1,199)
+          </a>
         </div>
       </div>
     </div>
@@ -56,7 +65,13 @@ import { COURSES } from '../../lib/courses-data';
           <p class="text-xs text-slate-500 font-mono mt-0.5">Select a course to preview lessons, view syllabus, and enroll.</p>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <a 
+            href="/videos" 
+            class="px-4 py-2 rounded-lg text-xs font-bold bg-[#112649] hover:bg-slate-800 text-white transition-colors shadow-xs flex items-center gap-1.5"
+          >
+            <span>Video Hub & Threat Clips</span>
+          </a>
           <a 
             href="/dashboard" 
             class="px-4 py-2 rounded-lg text-xs font-bold bg-white hover:bg-slate-100 text-[#112649] border border-slate-300 transition-colors shadow-xs flex items-center gap-1.5"
