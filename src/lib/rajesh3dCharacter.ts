@@ -11,7 +11,9 @@ export type RajeshState =
   | 'listening'
   | 'thinking'
   | 'speaking'
-  | 'glasses';
+  | 'glasses'
+  | 'walk_off'
+  | 'walk_in';
 
 function createSkinTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
@@ -144,6 +146,8 @@ export class Rajesh3DCharacter {
   private isBlinking = false;
   private speakIntensity = 0;
   private smileAmount = 0.25;
+  private walkOffPhase = 0;
+  private walkOffDoneCallback: (() => void) | null = null;
 
   private boundPointerMove: (e: PointerEvent) => void;
   private boundResize: () => void;
@@ -637,6 +641,25 @@ export class Rajesh3DCharacter {
     this.setState(action, duration);
   }
 
+  public walkOff(onDone?: () => void) {
+    this.isSpeaking = false;
+    this.isSitting = false;
+    this.walkOffPhase = 0;
+    this.walkOffDoneCallback = onDone || null;
+    this.state = 'walk_off';
+    this.stateTimer = 0;
+  }
+
+  public walkIn() {
+    this.isSpeaking = false;
+    this.isSitting = false;
+    this.walkOffDoneCallback = null;
+    this.currentX = 2.05;
+    this.rootGroup.position.x = 2.05;
+    this.state = 'walk_in';
+    this.stateTimer = 0;
+  }
+
   public resize() {
     if (this.disposed) return;
     const width = Math.max(this.container.clientWidth || 220, 140);
@@ -647,7 +670,15 @@ export class Rajesh3DCharacter {
   }
 
   private runRoverIdleBehavior(dt: number) {
-    if (this.isSpeaking || this.state === 'listening' || this.state === 'thinking') return;
+    if (
+      this.isSpeaking ||
+      this.state === 'listening' ||
+      this.state === 'thinking' ||
+      this.state === 'walk_off' ||
+      this.state === 'walk_in'
+    ) {
+      return;
+    }
 
     if (this.stateTimer > 0) {
       this.stateTimer -= dt;
@@ -731,8 +762,59 @@ export class Rajesh3DCharacter {
     let lForeX = -0.22;
     let lForeZ = 0;
 
-    // 2. Pose & Gesture State Machine (Walk / Sit / Stand / Wave / Nod / Listen / Think / Speak / Glasses)
-    if (this.state === 'walk') {
+    // 2. Pose & Gesture State Machine (Walk / WalkOff / WalkIn / Sit / Stand / Wave / Nod / Listen / Think / Speak / Glasses)
+    if (this.state === 'walk_off') {
+      this.walkOffPhase += dt;
+      if (this.walkOffPhase < 0.55) {
+        // Brief farewell wave & nod before turning to walk off screen
+        rArmX = -1.85;
+        rArmZ = -0.5 + Math.sin(t * 9.0) * 0.25;
+        rForeX = -0.45;
+        targetSmile = 0.72;
+      } else {
+        this.patrolPhase += dt * 7.8;
+        const stride = Math.sin(this.patrolPhase);
+        this.currentX += dt * 1.25;
+        pelvisY = 0.78 + Math.abs(Math.cos(this.patrolPhase)) * 0.036;
+        torsoYawY = 1.38; // Turn right to walk off stage
+        headY = 0;
+        rLegX = stride * 0.58;
+        lLegX = -stride * 0.58;
+        rKneeX = Math.max(0, -stride) * 0.6;
+        lKneeX = Math.max(0, stride) * 0.6;
+        rArmX = -stride * 0.45;
+        lArmX = stride * 0.45;
+        rForeX = -0.25;
+        lForeX = -0.25;
+
+        if (this.currentX >= 2.15) {
+          const cb = this.walkOffDoneCallback;
+          this.walkOffDoneCallback = null;
+          this.state = 'idle';
+          if (cb) cb();
+        }
+      }
+    } else if (this.state === 'walk_in') {
+      this.patrolPhase += dt * 7.4;
+      const stride = Math.sin(this.patrolPhase);
+      this.currentX = Math.max(0, this.currentX - dt * 1.2);
+      pelvisY = 0.78 + Math.abs(Math.cos(this.patrolPhase)) * 0.034;
+      torsoYawY = -1.25;
+      headY = 0.25;
+      rLegX = stride * 0.55;
+      lLegX = -stride * 0.55;
+      rKneeX = Math.max(0, -stride) * 0.58;
+      lKneeX = Math.max(0, stride) * 0.58;
+      rArmX = -stride * 0.42;
+      lArmX = stride * 0.42;
+      rForeX = -0.25;
+      lForeX = -0.25;
+      targetSmile = 0.65;
+      if (this.currentX <= 0.02) {
+        this.currentX = 0;
+        this.setState('wave', 2.4);
+      }
+    } else if (this.state === 'walk') {
       this.patrolPhase += dt * 6.4;
       const stride = Math.sin(this.patrolPhase);
       this.currentX = THREE.MathUtils.clamp(this.currentX + this.walkDirection * dt * 0.22, -0.35, 0.35);

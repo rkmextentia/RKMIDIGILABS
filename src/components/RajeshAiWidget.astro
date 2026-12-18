@@ -22,6 +22,13 @@
     <p class="pr-3 font-medium text-slate-800">
       Hi! Click me to ask about Cybersecurity, GRC, ISO 42001, AIGP Training, or book a consultation.
     </p>
+    <button
+      type="button"
+      id="rajesh-bubble-disable"
+      class="mt-1.5 text-[10px] font-mono text-slate-400 hover:text-red-600 underline underline-offset-2 cursor-pointer"
+    >
+      Turn off virtual character
+    </button>
   </div>
 
   <!-- Horizontal Layout on Desktop: AI Chat Drawer beside the pure Transparent 3D Companion -->
@@ -63,6 +70,16 @@
             class="p-1.5 rounded-lg bg-[#0b172a] hover:bg-[#132645] text-slate-300 hover:text-white border border-slate-700 cursor-pointer"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </button>
+
+          <button
+            type="button"
+            id="rajesh-disable-btn"
+            title="Turn Off Virtual Character (Walks Off Screen)"
+            aria-label="Turn Off Virtual Character"
+            class="px-2 py-1 rounded-lg bg-[#0b172a] hover:bg-red-950/80 text-slate-300 hover:text-red-300 border border-slate-700 text-[10px] font-mono cursor-pointer"
+          >
+            Turn Off
           </button>
 
           <button
@@ -135,9 +152,32 @@
       role="button"
       tabindex="0"
       aria-label="Interactive 3D Virtual Assistant Rajesh Bhagia"
-      class="pointer-events-auto w-[148px] h-[200px] sm:w-[178px] sm:h-[238px] bg-transparent cursor-pointer shrink-0"
+      title="Click to chat • Right-click for Rover options"
+      class="pointer-events-auto w-[148px] h-[200px] sm:w-[178px] sm:h-[238px] bg-transparent cursor-pointer shrink-0 overflow-visible"
     ></div>
 
+  </div>
+
+  <!-- Minimal Restore Pill (Shown only when Virtual Character is disabled) -->
+  <button
+    type="button"
+    id="rajesh-restore-btn"
+    class="hidden pointer-events-auto px-3 py-1.5 rounded-full bg-[#0b172a]/90 hover:bg-[#132645] text-sky-300 border border-sky-500/40 text-[11px] font-mono shadow-lg cursor-pointer transition-colors"
+  >
+    Restore Virtual Assistant
+  </button>
+
+  <!-- Classic Windows XP Rover Right-Click Context Menu (Hidden by default) -->
+  <div
+    id="rajesh-context-menu"
+    role="menu"
+    class="hidden pointer-events-auto w-48 rounded-xl bg-[#071120] border border-slate-700 shadow-2xl py-1.5 text-xs text-slate-200 font-sans z-[70]"
+  >
+    <button type="button" data-ctx-action="open" class="w-full text-left px-3.5 py-2 hover:bg-blue-600/30 hover:text-white cursor-pointer">Open AI Assistant</button>
+    <button type="button" data-ctx-action="wave" class="w-full text-left px-3.5 py-2 hover:bg-blue-600/30 hover:text-white cursor-pointer">Wave Hello</button>
+    <button type="button" data-ctx-action="sit" class="w-full text-left px-3.5 py-2 hover:bg-blue-600/30 hover:text-white cursor-pointer">Sit Comfortably</button>
+    <div class="my-1 border-t border-slate-800"></div>
+    <button type="button" data-ctx-action="disable" class="w-full text-left px-3.5 py-2 text-red-300 hover:bg-red-950/60 hover:text-red-200 font-semibold cursor-pointer">Turn Off Virtual Character</button>
   </div>
 </div>
 
@@ -150,6 +190,10 @@
     const drawer = document.getElementById('rajesh-chat-drawer');
     const bubble = document.getElementById('rajesh-rover-bubble');
     const bubbleClose = document.getElementById('rajesh-bubble-close');
+    const bubbleDisable = document.getElementById('rajesh-bubble-disable');
+    const disableBtn = document.getElementById('rajesh-disable-btn');
+    const restoreBtn = document.getElementById('rajesh-restore-btn');
+    const contextMenu = document.getElementById('rajesh-context-menu');
     const closeBtn = document.getElementById('rajesh-close-btn');
     const chatMessages = document.getElementById('rajesh-chat-messages');
     const chatForm = document.getElementById('rajesh-chat-form') as HTMLFormElement | null;
@@ -170,25 +214,76 @@
     let recognition: any = null;
     let speakFallbackTimer: ReturnType<typeof setTimeout> | null = null;
 
+    const DISABLED_KEY = 'rkmi_rover_disabled_v1';
+    let isDisabling = false;
+
     try {
       if (sessionStorage.getItem('rkmi_rover_bubble_dismissed') === '1' && bubble) {
         bubble.classList.add('hidden');
       }
     } catch (_) {}
 
+    function isDisabledStored() {
+      try {
+        return localStorage.getItem(DISABLED_KEY) === '1';
+      } catch (_) {
+        return false;
+      }
+    }
+
     // Mount pure transparent Three.js Rover asynchronously after initial paint
-    async function mountRoverStage() {
+    async function mountRoverStage(walkInEntrance = false) {
       if (avatar || !stageEl) return;
       try {
         const { Rajesh3DCharacter: CharacterClass } = await import('../lib/rajesh3dCharacter');
         avatar = new CharacterClass(stageEl);
+        if (walkInEntrance) avatar.walkIn();
       } catch (_) {}
     }
 
-    if ('requestIdleCallback' in window) {
-      (window as any).requestIdleCallback(() => mountRoverStage(), { timeout: 1200 });
+    if (isDisabledStored()) {
+      bubble?.classList.add('hidden');
+      stageEl.classList.add('hidden');
+      restoreBtn?.classList.remove('hidden');
+    } else if ('requestIdleCallback' in window) {
+      (window as any).requestIdleCallback(() => mountRoverStage(false), { timeout: 1200 });
     } else {
-      setTimeout(mountRoverStage, 450);
+      setTimeout(() => mountRoverStage(false), 450);
+    }
+
+    function disableVirtualCharacter() {
+      if (isDisabling) return;
+      isDisabling = true;
+      stopSpeech();
+      drawer.classList.add('hidden');
+      bubble?.classList.add('hidden');
+      contextMenu?.classList.add('hidden');
+      try { localStorage.setItem(DISABLED_KEY, '1'); } catch (_) {}
+
+      const finishDisable = () => {
+        avatar?.dispose();
+        avatar = null;
+        stageEl.classList.add('hidden');
+        restoreBtn?.classList.remove('hidden');
+        isDisabling = false;
+      };
+
+      if (avatar) {
+        avatar.walkOff(finishDisable);
+        // Safety fallback timeout in case frame throttling prevents completion
+        setTimeout(() => {
+          if (isDisabling) finishDisable();
+        }, 3200);
+      } else {
+        finishDisable();
+      }
+    }
+
+    async function restoreVirtualCharacter() {
+      try { localStorage.removeItem(DISABLED_KEY); } catch (_) {}
+      restoreBtn?.classList.add('hidden');
+      stageEl.classList.remove('hidden');
+      await mountRoverStage(true);
     }
 
     function escapeHtml(str: string) {
@@ -360,11 +455,32 @@
 
     // Clicking the transparent 3D character OR the speech bubble interacts with him & opens chat
     stageEl.addEventListener('click', () => {
+      contextMenu?.classList.add('hidden');
+      if (isDisabling) return;
       if (drawer.classList.contains('hidden')) {
         openDrawer();
       } else {
         avatar?.playReaction('wave');
       }
+    });
+    stageEl.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      if (contextMenu) contextMenu.classList.toggle('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      if (contextMenu && !contextMenu.classList.contains('hidden') && !contextMenu.contains(e.target as Node) && e.target !== stageEl) {
+        contextMenu.classList.add('hidden');
+      }
+    });
+    document.querySelectorAll('[data-ctx-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const act = btn.getAttribute('data-ctx-action');
+        contextMenu?.classList.add('hidden');
+        if (act === 'open') openDrawer();
+        else if (act === 'wave') avatar?.playReaction('wave');
+        else if (act === 'sit') avatar?.playReaction('sit');
+        else if (act === 'disable') disableVirtualCharacter();
+      });
     });
     stageEl.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
@@ -373,7 +489,7 @@
       }
     });
     bubble?.addEventListener('click', (e) => {
-      if (e.target === bubbleClose) return;
+      if (e.target === bubbleClose || e.target === bubbleDisable) return;
       openDrawer();
     });
     bubbleClose?.addEventListener('click', (e) => {
@@ -381,6 +497,12 @@
       bubble?.classList.add('hidden');
       try { sessionStorage.setItem('rkmi_rover_bubble_dismissed', '1'); } catch (_) {}
     });
+    bubbleDisable?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      disableVirtualCharacter();
+    });
+    disableBtn?.addEventListener('click', disableVirtualCharacter);
+    restoreBtn?.addEventListener('click', restoreVirtualCharacter);
     closeBtn?.addEventListener('click', closeDrawer);
 
     voiceToggle?.addEventListener('click', () => {
@@ -480,5 +602,12 @@
         closeDrawer();
       }
     });
+
+    try {
+      const rmq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      rmq.addEventListener('change', (e) => {
+        if (e.matches) disableVirtualCharacter();
+      });
+    } catch (_) {}
   })();
 </script>
