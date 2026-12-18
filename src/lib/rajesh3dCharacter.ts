@@ -112,8 +112,10 @@ export class Rajesh3DCharacter {
 
   private rightLegGroup = new THREE.Group();
   private rightKneeGroup = new THREE.Group();
+  private rightFootGroup = new THREE.Group();
   private leftLegGroup = new THREE.Group();
   private leftKneeGroup = new THREE.Group();
+  private leftFootGroup = new THREE.Group();
 
   private shadowDisc!: THREE.Mesh;
 
@@ -137,6 +139,8 @@ export class Rajesh3DCharacter {
   private patrolPhase = 0;
   private walkDirection = 1;
   private currentX = 0;
+  private currentRootYawY = 0;
+  private stageOpacity = 1;
 
   // Cursor gaze & blinking
   private pointerX = 0;
@@ -146,6 +150,7 @@ export class Rajesh3DCharacter {
   private isBlinking = false;
   private speakIntensity = 0;
   private smileAmount = 0.25;
+  private walkInPhase = 0;
   private walkOffPhase = 0;
   private walkOffDoneCallback: (() => void) | null = null;
 
@@ -159,9 +164,9 @@ export class Rajesh3DCharacter {
 
     this.scene = new THREE.Scene();
 
-    // Frame full miniature character neatly from head to shoes
+    // Frame full miniature character neatly from head to shoes with generous catwalk headroom
     this.camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100);
-    this.camera.position.set(0, 1.08, 4.75);
+    this.camera.position.set(0, 1.05, 4.95);
     this.camera.lookAt(0, 0.96, 0);
 
     this.renderer = new THREE.WebGLRenderer({
@@ -311,8 +316,8 @@ export class Rajesh3DCharacter {
     pelvisMesh.scale.set(1.12, 1, 0.76);
     this.pelvisGroup.add(pelvisMesh);
 
-    // 2. Articulated Legs & Dress Shoes (Right & Left)
-    const buildLeg = (hipX: number, legGroup: THREE.Group, kneeGroup: THREE.Group) => {
+    // 2. Articulated Legs, Knees & Ankle/Dress Shoes (Right & Left)
+    const buildLeg = (hipX: number, legGroup: THREE.Group, kneeGroup: THREE.Group, shoeGroup: THREE.Group) => {
       legGroup.position.set(hipX, -0.04, 0);
 
       // Hip joint + Thigh
@@ -320,7 +325,7 @@ export class Rajesh3DCharacter {
       thigh.position.set(0, -0.18, 0);
       legGroup.add(thigh);
 
-      // Knee joint + Shin + Shoe
+      // Knee joint + Shin + Articulated Shoe
       kneeGroup.position.set(0, -0.36, 0);
       const kneeCap = new THREE.Mesh(new THREE.SphereGeometry(0.086, 14, 14), trouserMat);
       kneeGroup.add(kneeCap);
@@ -329,8 +334,7 @@ export class Rajesh3DCharacter {
       shin.position.set(0, -0.17, 0);
       kneeGroup.add(shin);
 
-      // Polished Dress Shoe
-      const shoeGroup = new THREE.Group();
+      // Polished Dress Shoe (ankle pivot for heel-strike & toe-off roll)
       shoeGroup.position.set(0, -0.36, 0.04);
       const heel = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.065, 0.12), shoeMat);
       heel.position.set(0, 0, -0.03);
@@ -344,8 +348,8 @@ export class Rajesh3DCharacter {
       this.pelvisGroup.add(legGroup);
     };
 
-    buildLeg(-0.125, this.rightLegGroup, this.rightKneeGroup);
-    buildLeg(0.125, this.leftLegGroup, this.leftKneeGroup);
+    buildLeg(-0.125, this.rightLegGroup, this.rightKneeGroup, this.rightFootGroup);
+    buildLeg(0.125, this.leftLegGroup, this.leftKneeGroup, this.leftFootGroup);
 
     // 3. Upper Torso & Tailored Navy Suit Blazer
     this.torsoGroup.position.set(0, 0.08, 0);
@@ -645,6 +649,7 @@ export class Rajesh3DCharacter {
     this.isSpeaking = false;
     this.isSitting = false;
     this.walkOffPhase = 0;
+    this.patrolPhase = 0;
     this.walkOffDoneCallback = onDone || null;
     this.state = 'walk_off';
     this.stateTimer = 0;
@@ -654,10 +659,41 @@ export class Rajesh3DCharacter {
     this.isSpeaking = false;
     this.isSitting = false;
     this.walkOffDoneCallback = null;
-    this.currentX = 2.05;
-    this.rootGroup.position.x = 2.05;
+    this.walkInPhase = 0;
+    this.patrolPhase = 0;
+    this.currentX = 1.48;
+    this.currentRootYawY = -Math.PI * 0.44;
+    this.rootGroup.position.x = 1.48;
+    this.rootGroup.rotation.y = this.currentRootYawY;
+    this.stageOpacity = 0;
+    this.renderer.domElement.style.opacity = '0';
     this.state = 'walk_in';
     this.stateTimer = 0;
+  }
+
+  /**
+   * Computes coordinated human gait angles (hips, knees, ankle roll, spine counter-twist & arm swing).
+   */
+  private computeHumanGait(phase: number, legAmp: number, armAmp: number) {
+    const s = Math.sin(phase);
+    const c = Math.cos(phase);
+    return {
+      pelvisY: 0.78 + Math.abs(Math.cos(phase)) * 0.036,
+      pelvisYawY: s * 0.065,
+      pelvisRollZ: c * 0.028,
+      torsoYawY: -s * 0.1,
+      torsoTiltX: 0.05 + Math.abs(c) * 0.015,
+      rLegX: -s * legAmp,
+      lLegX: s * legAmp,
+      rKneeX: 0.08 + Math.max(0, c) * 0.62,
+      lKneeX: 0.08 + Math.max(0, -c) * 0.62,
+      rFootX: c < 0 ? -0.18 * Math.abs(s) : 0.16 * s,
+      lFootX: c > 0 ? -0.18 * Math.abs(s) : -0.16 * s,
+      rArmX: s * armAmp,
+      lArmX: -s * armAmp,
+      rForeX: -0.34 - Math.max(0, s) * 0.18,
+      lForeX: -0.34 - Math.max(0, -s) * 0.18,
+    };
   }
 
   public resize() {
@@ -738,7 +774,10 @@ export class Rajesh3DCharacter {
     this.rightEyelid.rotation.x = lidPitch;
 
     // Default target pose (friendly standing executive posture)
+    let rootYawY = 0;
     let pelvisY = 0.78 + Math.sin(t * 2.0) * 0.01;
+    let pelvisYawY = 0;
+    let pelvisRollZ = 0;
     let torsoTiltX = 0.02;
     let torsoYawY = 0;
     let headY = this.pointerX * 0.28;
@@ -750,8 +789,10 @@ export class Rajesh3DCharacter {
 
     let rLegX = 0;
     let rKneeX = 0;
+    let rFootX = 0;
     let lLegX = 0;
     let lKneeX = 0;
+    let lFootX = 0;
 
     let rArmX = -0.14;
     let rArmZ = -0.08;
@@ -761,77 +802,146 @@ export class Rajesh3DCharacter {
     let lArmZ = 0.08;
     let lForeX = -0.22;
     let lForeZ = 0;
+    let targetOpacity = 1;
 
-    // 2. Pose & Gesture State Machine (Walk / WalkOff / WalkIn / Sit / Stand / Wave / Nod / Listen / Think / Speak / Glasses)
+    // 2. Pose & Gesture State Machine (Man-versed WalkIn / WalkOff / Walk / Sit / Stand / Wave / Nod / Listen / Think / Speak / Glasses)
     if (this.state === 'walk_off') {
       this.walkOffPhase += dt;
-      if (this.walkOffPhase < 0.55) {
-        // Brief farewell wave & nod before turning to walk off screen
-        rArmX = -1.85;
-        rArmZ = -0.5 + Math.sin(t * 9.0) * 0.25;
+      if (this.walkOffPhase < 1.05) {
+        // Phase 1: Gentlemanly farewell bow/nod + warm wave before turning
+        const p = this.walkOffPhase / 1.05;
+        const bowEase = Math.sin(p * Math.PI);
+        rootYawY = 0;
+        torsoTiltX = 0.14 * bowEase;
+        headX = 0.15 * bowEase;
+        headY = 0.08;
+        rArmX = -1.88;
+        rArmZ = -0.52 + Math.sin(t * 9.2) * 0.24;
         rForeX = -0.45;
-        targetSmile = 0.72;
+        lArmX = -0.34;
+        lForeX = -0.92; // Left hand politely near waistcoat/jacket front
+        lArmZ = -0.08;
+        browLift = 0.014;
+        targetSmile = 0.82;
+      } else if (this.walkOffPhase < 1.48) {
+        // Phase 2: Smoothly pivot full body toward stage-right exit while glancing warmly back
+        const turnT = (this.walkOffPhase - 1.05) / 0.43;
+        const smoothTurn = turnT * turnT * (3 - 2 * turnT);
+        rootYawY = THREE.MathUtils.lerp(0, Math.PI * 0.46, smoothTurn);
+        headY = THREE.MathUtils.lerp(0.08, -0.42, smoothTurn);
+        torsoTiltX = 0.04;
+        rArmX = -0.18;
+        lArmX = -0.18;
+        rForeX = -0.3;
+        lForeX = -0.3;
+        rLegX = -0.12 * smoothTurn;
+        rKneeX = 0.14 * smoothTurn;
+        targetSmile = 0.62;
       } else {
-        this.patrolPhase += dt * 7.8;
-        const stride = Math.sin(this.patrolPhase);
-        this.currentX += dt * 1.25;
-        pelvisY = 0.78 + Math.abs(Math.cos(this.patrolPhase)) * 0.036;
-        torsoYawY = 1.38; // Turn right to walk off stage
-        headY = 0;
-        rLegX = stride * 0.58;
-        lLegX = -stride * 0.58;
-        rKneeX = Math.max(0, -stride) * 0.6;
-        lKneeX = Math.max(0, stride) * 0.6;
-        rArmX = -stride * 0.45;
-        lArmX = stride * 0.45;
-        rForeX = -0.25;
-        lForeX = -0.25;
+        // Phase 3: Unhurried, balanced executive stride off stage
+        this.patrolPhase += dt * 6.8;
+        const speed = 0.96;
+        this.currentX += dt * speed;
+        const gait = this.computeHumanGait(this.patrolPhase, 0.56, 0.44);
+        rootYawY = Math.PI * 0.46;
+        pelvisY = gait.pelvisY;
+        pelvisYawY = gait.pelvisYawY;
+        pelvisRollZ = gait.pelvisRollZ;
+        torsoYawY = gait.torsoYawY;
+        torsoTiltX = gait.torsoTiltX;
+        rLegX = gait.rLegX;
+        lLegX = gait.lLegX;
+        rKneeX = gait.rKneeX;
+        lKneeX = gait.lKneeX;
+        rFootX = gait.rFootX;
+        lFootX = gait.lFootX;
+        rArmX = gait.rArmX;
+        lArmX = gait.lArmX;
+        rForeX = gait.rForeX;
+        lForeX = gait.lForeX;
+        headY = -0.18 * Math.max(0, 1 - (this.walkOffPhase - 1.45));
+        targetSmile = 0.45;
+        targetOpacity = this.currentX > 1.18 ? Math.max(0, 1 - (this.currentX - 1.18) / 0.38) : 1;
 
-        if (this.currentX >= 2.15) {
+        if (this.currentX >= 1.56) {
           const cb = this.walkOffDoneCallback;
           this.walkOffDoneCallback = null;
           this.state = 'idle';
+          this.renderer.domElement.style.opacity = '0';
           if (cb) cb();
         }
       }
     } else if (this.state === 'walk_in') {
-      this.patrolPhase += dt * 7.4;
-      const stride = Math.sin(this.patrolPhase);
-      this.currentX = Math.max(0, this.currentX - dt * 1.2);
-      pelvisY = 0.78 + Math.abs(Math.cos(this.patrolPhase)) * 0.034;
-      torsoYawY = -1.25;
-      headY = 0.25;
-      rLegX = stride * 0.55;
-      lLegX = -stride * 0.55;
-      rKneeX = Math.max(0, -stride) * 0.58;
-      lKneeX = Math.max(0, stride) * 0.58;
-      rArmX = -stride * 0.42;
-      lArmX = stride * 0.42;
-      rForeX = -0.25;
-      lForeX = -0.25;
-      targetSmile = 0.65;
-      if (this.currentX <= 0.02) {
+      this.walkInPhase += dt;
+      if (this.currentX > 0.04) {
+        // Phase 1: Confident gentleman stride in from stage-right with warm gaze toward user
+        this.patrolPhase += dt * 6.6;
+        const distFactor = THREE.MathUtils.clamp(this.currentX / 0.38, 0.28, 1);
+        this.currentX = Math.max(0, this.currentX - dt * 0.96 * distFactor);
+        const gait = this.computeHumanGait(this.patrolPhase, 0.56 * distFactor, 0.42 * distFactor);
+        const settleTurn = 1 - THREE.MathUtils.clamp(this.currentX / 0.36, 0, 1);
+        rootYawY = THREE.MathUtils.lerp(-Math.PI * 0.44, 0, settleTurn * settleTurn * (3 - 2 * settleTurn));
+        pelvisY = gait.pelvisY;
+        pelvisYawY = gait.pelvisYawY * distFactor;
+        pelvisRollZ = gait.pelvisRollZ * distFactor;
+        torsoYawY = gait.torsoYawY * distFactor;
+        torsoTiltX = gait.torsoTiltX;
+        rLegX = gait.rLegX;
+        lLegX = gait.lLegX;
+        rKneeX = gait.rKneeX;
+        lKneeX = gait.lKneeX;
+        rFootX = gait.rFootX;
+        lFootX = gait.lFootX;
+        rArmX = gait.rArmX;
+        lArmX = gait.lArmX;
+        rForeX = gait.rForeX;
+        lForeX = gait.lForeX;
+        headY = THREE.MathUtils.lerp(0.38, this.pointerX * 0.25, settleTurn);
+        browLift = 0.01;
+        targetSmile = 0.65;
+        targetOpacity = THREE.MathUtils.clamp((1.48 - this.currentX) / 0.28, 0.08, 1);
+      } else {
+        // Phase 2: Poised gentleman stop, slight respectful nod & lapel ease -> welcome wave
+        const settleElapsed = this.walkInPhase - 1.5;
         this.currentX = 0;
-        this.setState('wave', 2.4);
+        rootYawY = 0;
+        const p = THREE.MathUtils.clamp(settleElapsed / 0.55, 0, 1);
+        const nodArc = Math.sin(p * Math.PI);
+        torsoTiltX = 0.02 + 0.08 * nodArc;
+        headX = 0.12 * nodArc;
+        lArmX = -0.32 * nodArc - 0.14 * (1 - nodArc);
+        lForeX = -0.82 * nodArc - 0.22 * (1 - nodArc);
+        rArmX = THREE.MathUtils.lerp(-0.2, -1.35, p);
+        rArmZ = THREE.MathUtils.lerp(-0.08, -0.45, p);
+        rForeX = THREE.MathUtils.lerp(-0.25, -0.45, p);
+        browLift = 0.014;
+        targetSmile = 0.8;
+        if (p >= 1) {
+          this.setState('wave', 2.2);
+        }
       }
     } else if (this.state === 'walk') {
-      this.patrolPhase += dt * 6.4;
-      const stride = Math.sin(this.patrolPhase);
-      this.currentX = THREE.MathUtils.clamp(this.currentX + this.walkDirection * dt * 0.22, -0.35, 0.35);
-      pelvisY = 0.78 + Math.abs(Math.cos(this.patrolPhase)) * 0.032;
-      torsoYawY = this.walkDirection * 0.18;
-      headY = this.walkDirection * 0.12 + this.pointerX * 0.15;
-
-      rLegX = stride * 0.52;
-      lLegX = -stride * 0.52;
-      rKneeX = Math.max(0, -stride) * 0.55;
-      lKneeX = Math.max(0, stride) * 0.55;
-
-      rArmX = -stride * 0.42;
-      lArmX = stride * 0.42;
-      rForeX = -0.28;
-      lForeX = -0.28;
-      targetSmile = 0.42;
+      this.patrolPhase += dt * 6.2;
+      this.currentX = THREE.MathUtils.clamp(this.currentX + this.walkDirection * dt * 0.28, -0.42, 0.42);
+      const gait = this.computeHumanGait(this.patrolPhase, 0.52, 0.4);
+      rootYawY = this.walkDirection * 0.52;
+      pelvisY = gait.pelvisY;
+      pelvisYawY = gait.pelvisYawY;
+      pelvisRollZ = gait.pelvisRollZ;
+      torsoYawY = gait.torsoYawY;
+      torsoTiltX = gait.torsoTiltX;
+      rLegX = gait.rLegX;
+      lLegX = gait.lLegX;
+      rKneeX = gait.rKneeX;
+      lKneeX = gait.lKneeX;
+      rFootX = gait.rFootX;
+      lFootX = gait.lFootX;
+      rArmX = gait.rArmX;
+      lArmX = gait.lArmX;
+      rForeX = gait.rForeX;
+      lForeX = gait.lForeX;
+      headY = -this.walkDirection * 0.18 + this.pointerX * 0.18;
+      targetSmile = 0.48;
     } else if (this.state === 'sit' || this.isSitting) {
       pelvisY = 0.46 + Math.sin(t * 1.6) * 0.006;
       torsoTiltX = 0.06;
@@ -903,20 +1013,29 @@ export class Rajesh3DCharacter {
       targetSmile = 0.52;
     }
 
-    // Smoothly interpolate Root X & Pelvis Y/Rotations
-    this.rootGroup.position.x = THREE.MathUtils.lerp(this.rootGroup.position.x, this.currentX, dt * 6);
+    // Smoothly interpolate Root X/Yaw, Pelvis Y/Yaw/Roll & Canvas Edge Fade
+    this.rootGroup.position.x = THREE.MathUtils.lerp(this.rootGroup.position.x, this.currentX, dt * 8);
+    this.currentRootYawY = THREE.MathUtils.lerp(this.currentRootYawY, rootYawY, dt * 7.5);
+    this.rootGroup.rotation.y = this.currentRootYawY;
+    this.stageOpacity = THREE.MathUtils.lerp(this.stageOpacity, targetOpacity, dt * 9);
+    this.renderer.domElement.style.opacity = this.stageOpacity.toFixed(3);
+
     this.shadowDisc.position.x = 0;
     this.shadowDisc.scale.setScalar(this.isSitting ? 1.15 : 0.95);
 
-    this.pelvisGroup.position.y = THREE.MathUtils.lerp(this.pelvisGroup.position.y, pelvisY, dt * 6);
-    this.torsoGroup.rotation.x = THREE.MathUtils.lerp(this.torsoGroup.rotation.x, torsoTiltX, dt * 6);
-    this.torsoGroup.rotation.y = THREE.MathUtils.lerp(this.torsoGroup.rotation.y, torsoYawY, dt * 6);
+    this.pelvisGroup.position.y = THREE.MathUtils.lerp(this.pelvisGroup.position.y, pelvisY, dt * 7);
+    this.pelvisGroup.rotation.y = THREE.MathUtils.lerp(this.pelvisGroup.rotation.y, pelvisYawY, dt * 7);
+    this.pelvisGroup.rotation.z = THREE.MathUtils.lerp(this.pelvisGroup.rotation.z, pelvisRollZ, dt * 7);
+    this.torsoGroup.rotation.x = THREE.MathUtils.lerp(this.torsoGroup.rotation.x, torsoTiltX, dt * 7);
+    this.torsoGroup.rotation.y = THREE.MathUtils.lerp(this.torsoGroup.rotation.y, torsoYawY, dt * 7);
 
-    // Legs & Knees
-    this.rightLegGroup.rotation.x = THREE.MathUtils.lerp(this.rightLegGroup.rotation.x, rLegX, dt * 7);
-    this.rightKneeGroup.rotation.x = THREE.MathUtils.lerp(this.rightKneeGroup.rotation.x, rKneeX, dt * 7);
-    this.leftLegGroup.rotation.x = THREE.MathUtils.lerp(this.leftLegGroup.rotation.x, lLegX, dt * 7);
-    this.leftKneeGroup.rotation.x = THREE.MathUtils.lerp(this.leftKneeGroup.rotation.x, lKneeX, dt * 7);
+    // Legs, Knees & Dress Shoes
+    this.rightLegGroup.rotation.x = THREE.MathUtils.lerp(this.rightLegGroup.rotation.x, rLegX, dt * 9);
+    this.rightKneeGroup.rotation.x = THREE.MathUtils.lerp(this.rightKneeGroup.rotation.x, rKneeX, dt * 9);
+    this.rightFootGroup.rotation.x = THREE.MathUtils.lerp(this.rightFootGroup.rotation.x, rFootX, dt * 9);
+    this.leftLegGroup.rotation.x = THREE.MathUtils.lerp(this.leftLegGroup.rotation.x, lLegX, dt * 9);
+    this.leftKneeGroup.rotation.x = THREE.MathUtils.lerp(this.leftKneeGroup.rotation.x, lKneeX, dt * 9);
+    this.leftFootGroup.rotation.x = THREE.MathUtils.lerp(this.leftFootGroup.rotation.x, lFootX, dt * 9);
 
     // Head, Eyes, Brows
     this.headGroup.rotation.y = THREE.MathUtils.lerp(this.headGroup.rotation.y, headY, dt * 6);
