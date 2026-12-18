@@ -94,6 +94,26 @@
         </div>
       </div>
 
+      <!-- Indian English Audio Versions Bar -->
+      <div class="px-3 py-1.5 bg-[#071324] border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+        <label for="rajesh-voice-version" class="text-[10px] font-mono text-slate-400 uppercase shrink-0">
+          IN Audio:
+        </label>
+        <select
+          id="rajesh-voice-version"
+          aria-label="Indian English Audio Version"
+          class="flex-1 min-w-0 bg-[#0b172a] border border-slate-700 rounded-md px-2 py-1 text-[11px] font-mono text-sky-300 focus:outline-none focus:border-sky-400 cursor-pointer"
+        ></select>
+        <button
+          type="button"
+          id="rajesh-test-voice-btn"
+          title="Hear Selected Indian English Audio Version"
+          class="px-2 py-1 rounded-md bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-500/40 text-[10px] font-mono font-bold shrink-0 cursor-pointer"
+        >
+          ▶ Hear
+        </button>
+      </div>
+
       <!-- Quick Action Bar -->
       <div class="px-3 py-2 bg-[#060d1b]/90 border-b border-slate-800 flex items-center gap-1.5 overflow-x-auto shrink-0">
         <button type="button" data-rajesh-quick="quiz" class="px-2.5 py-1 rounded-lg bg-blue-600/25 hover:bg-blue-600/45 text-sky-300 border border-sky-500/40 text-[11px] font-bold whitespace-nowrap cursor-pointer">
@@ -183,7 +203,13 @@
 
 <script>
   import type { Rajesh3DCharacter, RajeshState } from '../lib/rajesh3dCharacter';
-  import { RajeshConversationEngine, type RajeshAction } from '../lib/rajeshAiEngine';
+  import {
+    INDIAN_VOICE_VERSIONS,
+    pickIndianEnglishVoice,
+    RajeshConversationEngine,
+    type IndianVoiceVersionId,
+    type RajeshAction,
+  } from '../lib/rajeshAiEngine';
 
   (function initRajeshRover() {
     const stageEl = document.getElementById('rajesh-3d-stage');
@@ -203,6 +229,8 @@
     const speakerOn = document.getElementById('rajesh-speaker-on');
     const speakerOff = document.getElementById('rajesh-speaker-off');
     const resetBtn = document.getElementById('rajesh-reset-btn');
+    const voiceVersionSelect = document.getElementById('rajesh-voice-version') as HTMLSelectElement | null;
+    const testVoiceBtn = document.getElementById('rajesh-test-voice-btn');
 
     if (!stageEl || !drawer || !chatMessages) return;
 
@@ -210,6 +238,56 @@
     const engine = new RajeshConversationEngine();
     const history: Array<{ role: 'user' | 'assistant'; content: string }> = [];
     let voiceEnabled = true;
+    const VOICE_KEY = 'rkmi_rajesh_voice_version_v1';
+    let currentVoiceId: IndianVoiceVersionId = 'exec-mumbai';
+    let cachedVoices: SpeechSynthesisVoice[] = [];
+
+    try {
+      const savedVoice = localStorage.getItem(VOICE_KEY) as IndianVoiceVersionId | null;
+      if (savedVoice && INDIAN_VOICE_VERSIONS.some((v) => v.id === savedVoice)) {
+        currentVoiceId = savedVoice;
+      }
+    } catch (_) {}
+
+    if (voiceVersionSelect) {
+      voiceVersionSelect.innerHTML = INDIAN_VOICE_VERSIONS.map(
+        (v) => `<option value="${v.id}" ${v.id === currentVoiceId ? 'selected' : ''}>${v.label}</option>`
+      ).join('');
+      voiceVersionSelect.addEventListener('change', () => {
+        const chosen = voiceVersionSelect.value as IndianVoiceVersionId;
+        if (INDIAN_VOICE_VERSIONS.some((v) => v.id === chosen)) {
+          currentVoiceId = chosen;
+          try { localStorage.setItem(VOICE_KEY, chosen); } catch (_) {}
+          const profile = INDIAN_VOICE_VERSIONS.find((v) => v.id === chosen);
+          if (profile) {
+            voiceEnabled = true;
+            speakerOn?.classList.remove('hidden');
+            speakerOff?.classList.add('hidden');
+            speakReply(profile.sampleLine);
+          }
+        }
+      });
+    }
+
+    function refreshVoices() {
+      try {
+        if ('speechSynthesis' in window) {
+          cachedVoices = window.speechSynthesis.getVoices() || [];
+        }
+      } catch (_) {}
+    }
+    refreshVoices();
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window && 'onvoiceschanged' in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    testVoiceBtn?.addEventListener('click', () => {
+      const profile = INDIAN_VOICE_VERSIONS.find((v) => v.id === currentVoiceId) || INDIAN_VOICE_VERSIONS[0];
+      voiceEnabled = true;
+      speakerOn?.classList.remove('hidden');
+      speakerOff?.classList.add('hidden');
+      speakReply(profile.sampleLine);
+    });
     let isListening = false;
     let recognition: any = null;
     let speakFallbackTimer: ReturnType<typeof setTimeout> | null = null;
@@ -297,28 +375,42 @@
         .replace(/\n/g, '<br/>');
     }
 
-    function speakReply(text: string) {
+    function resolveSpeechText(
+      speakText?: string,
+      speakVariants?: Partial<Record<IndianVoiceVersionId, string>>
+    ): string {
+      if (speakVariants && speakVariants[currentVoiceId]) {
+        return speakVariants[currentVoiceId] as string;
+      }
+      return speakText || '';
+    }
+
+    function speakReply(
+      text: string,
+      speakVariants?: Partial<Record<IndianVoiceVersionId, string>>
+    ) {
+      const spokenLine = resolveSpeechText(text, speakVariants);
+      const profile = INDIAN_VOICE_VERSIONS.find((v) => v.id === currentVoiceId) || INDIAN_VOICE_VERSIONS[0];
+
       if (!voiceEnabled || typeof window === 'undefined' || !('speechSynthesis' in window)) {
         avatar?.setSpeaking(true);
         if (speakFallbackTimer) clearTimeout(speakFallbackTimer);
         speakFallbackTimer = setTimeout(() => {
           avatar?.setSpeaking(false);
-        }, Math.min(4200, Math.max(1500, text.length * 24)));
+        }, Math.min(4400, Math.max(1500, spokenLine.length * 24)));
         return;
       }
 
       try {
         window.speechSynthesis.cancel();
-        const cleanSpeech = text.replace(/\*\*/g, '').replace(/→/g, '').trim();
+        refreshVoices();
+        const cleanSpeech = spokenLine.replace(/\*\*/g, '').replace(/→/g, '').trim();
         const utter = new SpeechSynthesisUtterance(cleanSpeech);
-        utter.rate = 1.02;
-        utter.pitch = 0.96;
-        const voices = window.speechSynthesis.getVoices();
-        const preferred =
-          voices.find(v => /en-IN/i.test(v.lang)) ||
-          voices.find(v => /en-(GB|US)/i.test(v.lang) && /male|daniel|david|ravi|george/i.test(v.name)) ||
-          voices.find(v => /^en/i.test(v.lang));
-        if (preferred) utter.voice = preferred;
+        utter.lang = profile.lang;
+        utter.rate = profile.rate;
+        utter.pitch = profile.pitch;
+        const chosenVoice = pickIndianEnglishVoice(cachedVoices, profile);
+        if (chosenVoice) utter.voice = chosenVoice;
 
         utter.onstart = () => avatar?.setSpeaking(true);
         utter.onend = () => avatar?.setSpeaking(false);
@@ -341,12 +433,12 @@
       if (action.type === 'start_quiz') {
         const resp = engine.startQuestionnaire();
         avatar?.playReaction('nod');
-        appendAssistantBubble(resp.text, resp.actions, resp.speakText);
+        appendAssistantBubble(resp.text, resp.actions, resp.speakText, resp.speakVariants);
       } else if (action.type === 'quiz_answer' && action.value) {
         appendUserBubble(action.label);
         const resp = engine.answerQuestionnaire(action.value);
         avatar?.playReaction(resp.mood === 'happy' ? 'wave' : 'nod');
-        appendAssistantBubble(resp.text, resp.actions, resp.speakText);
+        appendAssistantBubble(resp.text, resp.actions, resp.speakText, resp.speakVariants);
       } else if (action.type === 'scroll' && action.target) {
         const el = document.querySelector(action.target);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -378,13 +470,37 @@
       chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
-    function appendAssistantBubble(text: string, actions?: RajeshAction[], speakText?: string) {
+    function appendAssistantBubble(
+      text: string,
+      actions?: RajeshAction[],
+      speakText?: string,
+      speakVariants?: Partial<Record<IndianVoiceVersionId, string>>
+    ) {
       const wrapper = document.createElement('div');
       wrapper.className = 'flex flex-col items-start gap-1.5';
 
       const card = document.createElement('div');
       card.className = 'max-w-[92%] rounded-2xl rounded-bl-xs bg-[#0d1d38] border border-slate-700/80 text-slate-200 px-3.5 py-2.5 shadow-sm';
       card.innerHTML = formatAssistantText(text);
+
+      // Replay Audio Pill directly under message text so user can compare Indian English dialects anytime
+      if (speakText || speakVariants || text) {
+        const audioBar = document.createElement('div');
+        audioBar.className = 'mt-2 pt-1.5 border-t border-slate-700/60 flex items-center justify-between gap-2 text-[10px] font-mono';
+        const replayBtn = document.createElement('button');
+        replayBtn.type = 'button';
+        replayBtn.className = 'text-sky-400 hover:text-sky-300 font-bold cursor-pointer';
+        replayBtn.textContent = '▶ Replay in Selected IN Audio';
+        replayBtn.addEventListener('click', () => {
+          voiceEnabled = true;
+          speakerOn?.classList.remove('hidden');
+          speakerOff?.classList.add('hidden');
+          speakReply(speakText || text, speakVariants);
+        });
+        audioBar.appendChild(replayBtn);
+        card.appendChild(audioBar);
+      }
+
       wrapper.appendChild(card);
 
       if (actions && actions.length > 0) {
@@ -405,8 +521,8 @@
       chatMessages.appendChild(wrapper);
       chatMessages.scrollTop = chatMessages.scrollHeight;
 
-      if (speakText || text) {
-        speakReply(speakText || text);
+      if (speakText || speakVariants || text) {
+        speakReply(speakText || text, speakVariants);
       }
     }
 
@@ -421,7 +537,7 @@
       history.push({ role: 'assistant', content: resp.text });
 
       avatar?.playReaction(resp.mood === 'happy' ? 'wave' : 'nod');
-      appendAssistantBubble(resp.text, resp.actions, resp.speakText);
+      appendAssistantBubble(resp.text, resp.actions, resp.speakText, resp.speakVariants);
 
       if (typeof (window as any).rkmiTrack === 'function') {
         (window as any).rkmiTrack('cta_click', 'rajesh_rover_message');
@@ -442,7 +558,14 @@
             { label: 'Book a Consultation →', type: 'scroll', target: '#book-meeting' },
             { label: 'Explore Courses', type: 'link', target: '/courses' },
           ],
-          `Hello! How can I help you with Cybersecurity, GRC, AI Governance, or Training today?`
+          `Hello! How can I help you with Cybersecurity, GRC, AI Governance, or Training today?`,
+          {
+            'exec-mumbai': 'Namaste! Welcome to RKMIDIGILABS. How may I assist you with Cybersecurity, ISO 42001, or GRC today?',
+            'advisor-bengaluru': 'Good day from Bengaluru! Ask me about cloud security, SOC 2 controls, or AI Governance readiness.',
+            'mentor-delhi': 'Hello there! Excited to help you explore AIGP certifications, SIEM labs, or executive security workshops!',
+            'soc-hyderabad': 'Cyber Command active! Ready to brief you on stealth cryptojacking, AiTM defense, or GRC threat audits.',
+            'auditor-pune': 'Greetings! Ask about ISO 27001, ISO 42001 audit evidence, or start our 5-point GRC readiness check.',
+          }
         );
       }
     }
