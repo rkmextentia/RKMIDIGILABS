@@ -1,0 +1,257 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductVisualMockup from '../../components/ProductVisualMockup.astro';
+import { PRODUCTS } from '../../lib/products-data';
+
+const productsSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://rkmidigilabs.vercel.app/products#collection",
+      "name": "RKMIDIGILABS Product Suite — Teaching Whiteboard, RMF, AIGP, SOC & RPA GRC Tools",
+      "url": "https://rkmidigilabs.vercel.app/products",
+      "description": "Five newly launched enterprise and education tools by RKMIDIGILABS across cybersecurity, AI governance, NIST RMF, RPA compliance, and interactive teaching.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "RKMIDIGILABS",
+        "url": "https://rkmidigilabs.vercel.app"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "itemListElement": PRODUCTS.map((p, idx) => ({
+        "@type": "ListItem",
+        "position": idx + 1,
+        "name": p.name,
+        "url": `https://rkmidigilabs.vercel.app/products/${p.slug}`
+      }))
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title="5 New Tools: Whiteboard, RMF, AIGP, SOC & RPA GRC | RKMIDIGILABS"
+  description="Explore 5 RKMIDIGILABS products: Teaching Whiteboard, Risk Management Framework Tool, AIGP Tool, Cyber-SOC Tool, and RPA GRC Automation Tool. Book a demo."
+  tags={[
+    "Teaching Whiteboard",
+    "Risk Management Framework Tool",
+    "AIGP Tool",
+    "SOC Tool",
+    "RPA GRC Tool",
+    "RKMIDIGILABS Products"
+  ]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(productsSchema)} />
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-b from-[#060d1b] via-[#0c1d38] to-[#112649] text-white py-12 sm:py-16 border-b border-blue-900/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono font-semibold mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          FIVE NEWLY LAUNCHED PLATFORMS • EDITION 2026
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-4">
+          Purpose-Built Software for <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400">AI Governance, Cyber SOC, RMF, RPA GRC &amp; Live Teaching</span>
+        </h1>
+        <p class="text-sm sm:text-lg text-slate-300 leading-relaxed mb-8">
+          Replace fragmented spreadsheets and sluggish cloud widgets with five dedicated RKMIDIGILABS applications engineered for CISOs, AIGP professionals, NIST RMF teams, compliance automation leads, and technical educators.
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="#product-catalog"
+            data-cta="products_hero_explore"
+            class="px-5 py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs sm:text-sm font-bold shadow-lg transition-colors"
+          >
+            Explore All 5 Products ↓
+          </a>
+          <a
+            href="/#book-meeting"
+            data-cta="products_hero_demo"
+            class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-lg transition-colors"
+          >
+            Book a Live Product Demo
+          </a>
+          <a
+            href="https://wa.me/919371650121?text=Hello%20RKMIDIGILABS%2C%20I%20would%20like%20a%20demo%20of%20your%205%20newly%20launched%20products."
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta="products_hero_whatsapp"
+            class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-xs sm:text-sm font-bold transition-colors"
+          >
+            WhatsApp Product Desk
+          </a>
+        </div>
+
+        <!-- Quick Product Anchor Pills -->
+        <div class="mt-8 pt-6 border-t border-slate-700/60 flex flex-wrap gap-2 text-xs font-mono">
+          {PRODUCTS.map(p => (
+            <a href={`/products/${p.slug}`} class="px-3 py-1.5 rounded-lg bg-[#091529] hover:bg-[#132645] text-sky-300 border border-blue-900/60 transition-colors">
+              {p.shortName} →
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Products Showcase Grid -->
+  <section id="product-catalog" class="py-14 sm:py-16 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700">RKMIDIGILABS Suite</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
+            Five Dedicated Products — Engineered From Real Workflows
+          </h2>
+        </div>
+        <p class="text-xs font-mono text-slate-600 max-w-md">
+          Each platform has a dedicated landing page, architecture overview, FAQ schema, and direct demo workflow.
+        </p>
+      </div>
+
+      <div class="space-y-8">
+        {PRODUCTS.map((product, idx) => (
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition-all p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Details -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                <span class="px-2.5 py-1 rounded bg-[#112649] text-white font-bold">
+                  0{idx + 1} • {product.category}
+                </span>
+                <span class="px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 font-bold">
+                  {product.badge}
+                </span>
+                <span class="text-slate-500">{product.deploymentModel}</span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+                <a href={`/products/${product.slug}`} class="hover:text-blue-700 transition-colors">
+                  {product.name}
+                </a>
+              </h3>
+
+              <p class="text-sm text-slate-600 leading-relaxed">
+                {product.description}
+              </p>
+
+              <!-- Top 3 Capabilities -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                {product.features.map(f => (
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="text-xs font-bold text-slate-900">{f.title}</div>
+                    <div class="text-[11px] font-mono text-emerald-700 mt-0.5">{f.metricBadge}</div>
+                  </div>
+                ))}
+              </div>
+
+              <!-- CTAs -->
+              <div class="pt-3 flex flex-wrap items-center gap-3">
+                <a
+                  href={`/products/${product.slug}`}
+                  data-cta={`product_page_${product.slug}`}
+                  class="px-4 py-2.5 rounded-xl bg-[#112649] hover:bg-slate-800 text-white text-xs font-bold transition-colors"
+                >
+                  Open {product.shortName} Page →
+                </a>
+                {product.liveTryHref && (
+                  <a
+                    href={product.liveTryHref}
+                    data-cta={`product_live_${product.slug}`}
+                    class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-colors"
+                  >
+                    {product.liveTryLabel || 'Launch Live Simulator'}
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onclick={`window.openInquiryModal && window.openInquiryModal('Product Demo & Licensing: ${product.name}', 'PRODUCT DEMO', 'Schedule a personalized walkthrough and licensing quote for ${product.shortName}.')`}
+                  data-cta={`product_demo_btn_${product.slug}`}
+                  class="px-4 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition-colors cursor-pointer"
+                >
+                  Request Live Demo
+                </button>
+              </div>
+            </div>
+
+            <!-- Right UI Mockup Visual -->
+            <div class="lg:col-span-5">
+              <ProductVisualMockup kind={product.previewKind} />
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- LinkedIn & Industry Channel Promotion Toolkit -->
+  <section id="channel-promotion" class="py-14 bg-[#071122] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-8">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-sky-400">
+          LinkedIn &amp; Industry Outreach Kit
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">
+          Share &amp; Promote All 5 RKMIDIGILABS Tools Across LinkedIn &amp; GRC Communities
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+          Copy pre-crafted LinkedIn product launch announcements with canonical UTM-ready links or open the one-click LinkedIn Share composer directly for each tool.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {PRODUCTS.map(product => {
+          const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://rkmidigilabs.vercel.app/products/${product.slug}?utm_source=linkedin&utm_medium=social&utm_campaign=product_launch`)}`;
+          return (
+            <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-mono text-emerald-400 font-bold mb-1">{product.shortName}</div>
+                <p class="text-xs text-slate-300 whitespace-pre-line bg-slate-950/80 border border-slate-800 rounded-xl p-3 mb-4 leading-relaxed max-h-40 overflow-y-auto">
+                  {product.linkedinPostDraft}
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  data-copy-post={product.linkedinPostDraft}
+                  class="flex-1 py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700 transition-colors cursor-pointer"
+                >
+                  Copy LinkedIn Post
+                </button>
+                <a
+                  href={shareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta={`linkedin_share_${product.slug}`}
+                  class="py-2 px-3 rounded-lg bg-[#0A66C2] hover:bg-[#0955a3] text-white text-xs font-bold transition-colors"
+                >
+                  Share on LinkedIn ↗
+                </a>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-post]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy-post') || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = btn.textContent;
+          btn.textContent = 'Copied Post ✓';
+          setTimeout(() => {
+            btn.textContent = orig;
+          }, 2000);
+        } catch (_) {}
+      });
+    });
+  </script>
+</BaseLayout>

@@ -115,8 +115,48 @@ const trainingLinks = [
   }
 ];
 
+const productLinks = [
+  {
+    name: "All 5 Launched Products",
+    href: "/products",
+    desc: "Compare Whiteboard, RMF, AIGP, SOC & RPA GRC",
+    icon: `<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>`
+  },
+  {
+    name: "Teaching Whiteboard",
+    href: "/products/teaching-whiteboard",
+    desc: "Offline Infinite Scroll Canvas & Stylus Parity",
+    icon: `<svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>`
+  },
+  {
+    name: "Risk Management Framework Tool",
+    href: "/products/risk-management-framework-tool",
+    desc: "7-Step NIST SP 800-37 & 800-53 RMF Workbench",
+    icon: `<svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+  },
+  {
+    name: "AIGP Tool & AI Governance Cloud",
+    href: "/products/aigp-tool",
+    desc: "12 Modules • ISO 42001, EU AI Act & 5x5 Heatmap",
+    icon: `<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`
+  },
+  {
+    name: "SOC Tool & Telemetry Lab",
+    href: "/products/soc-tool",
+    desc: "Virtual Cyber-SOC v4.2, eBPF XDP & SOC 2 CC6.1",
+    icon: `<svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10"/></svg>`
+  },
+  {
+    name: "RPA GRC Tool",
+    href: "/products/rpa-grc-tool",
+    desc: "Automated Evidence Bots, Audit Trail & CSV Export",
+    icon: `<svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>`
+  }
+];
+
 const isCyberActive = currentPath.startsWith('/services') || currentPath.startsWith('/grc-audit-report') || currentPath.startsWith('/case-studies');
 const isAiGovActive = currentPath.startsWith('/frameworks') || currentPath.startsWith('/certifications') || currentPath.startsWith('/threat-research') || currentPath.startsWith('/resources');
+const isProductsActive = currentPath.startsWith('/products');
 const isTelemetryActive = currentPath.startsWith('/telemetry');
 const isTrainingActive = currentPath.startsWith('/videos') || currentPath.startsWith('/courses') || currentPath.startsWith('/corporate-training') || currentPath.startsWith('/specialised-training') || currentPath.startsWith('/dashboard');
 ---
@@ -197,6 +237,30 @@ const isTrainingActive = currentPath.startsWith('/videos') || currentPath.starts
                   <div class="p-1.5 rounded-md bg-[#071120] border border-slate-800 shrink-0" set:html={link.icon}></div>
                   <div>
                     <div class="text-xs font-bold text-white group-hover/item:text-sky-400 transition-colors">{link.name}</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">{link.desc}</div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Dropdown -->
+        <div class="relative group">
+          <a
+            href="/products"
+            class={`px-2 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors inline-flex items-center gap-1 ${isProductsActive ? 'text-white bg-emerald-600/30 border border-emerald-400/40' : 'text-emerald-300 hover:text-white hover:bg-[#0f1f3a]'}`}
+          >
+            <span>Products</span>
+            <svg class="w-3.5 h-3.5 text-emerald-400 group-hover:text-sky-400 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <div class="absolute left-0 top-full pt-2 w-80 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-50">
+            <div class="bg-[#0b172a] border border-blue-900/70 rounded-xl shadow-2xl p-2 space-y-1">
+              {productLinks.map(link => (
+                <a href={link.href} class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#132645] transition-colors group/item">
+                  <div class="p-1.5 rounded-md bg-[#071120] border border-slate-800 shrink-0" set:html={link.icon}></div>
+                  <div>
+                    <div class="text-xs font-bold text-white group-hover/item:text-emerald-300 transition-colors">{link.name}</div>
                     <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">{link.desc}</div>
                   </div>
                 </a>
@@ -336,6 +400,7 @@ const isTrainingActive = currentPath.startsWith('/videos') || currentPath.starts
       <a href="/" class="block px-3 py-2 rounded-lg text-white hover:bg-[#132645]">Home</a>
       <a href="/services" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Cybersecurity &amp; GRC</a>
       <a href="/frameworks" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">AI Governance &amp; AIGP</a>
+      <a href="/products" class="block px-3 py-2 rounded-lg text-emerald-300 font-bold hover:text-white hover:bg-[#132645]">Products (5 Launched Tools)</a>
       <a href="/telemetry" class="block px-3 py-2 rounded-lg text-sky-300 hover:text-white hover:bg-[#132645]">Telemetry &amp; Core Computations</a>
       <a href="/courses" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Training &amp; Courses</a>
       <a href="/about" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">About</a>
@@ -462,6 +527,12 @@ const isTrainingActive = currentPath.startsWith('/videos') || currentPath.starts
   });
 
   const searchableItems = [
+    { name: "All 5 RKMIDIGILABS Products", href: "/products", tags: "products tools whiteboard rmf aigp soc rpa grc software suite" },
+    { name: "Teaching Whiteboard Tool", href: "/products/teaching-whiteboard", tags: "teaching whiteboard offline stylus pen infinite canvas pyqt6 board buddy" },
+    { name: "Risk Management Framework Tool (RMF)", href: "/products/risk-management-framework-tool", tags: "risk management framework nist sp 800-37 800-53 oscal ssp poam workbench" },
+    { name: "AIGP Tool & AI Governance Cloud", href: "/products/aigp-tool", tags: "aigp tool ai governance iso 42001 eu ai act fria shap bias risk heatmap" },
+    { name: "SOC Tool & Telemetry Lab", href: "/products/soc-tool", tags: "soc tool virtual cyber soc siem ebpf xdp cryptojacking aitm soc 2" },
+    { name: "RPA GRC Automation Tool", href: "/products/rpa-grc-tool", tags: "rpa grc tool automation evidence hash csv export regalnova fastapi" },
     { name: "Cybersecurity & GRC Services", href: "/services", tags: "cybersecurity services consulting iso 27001 soc 2 vapt penetration testing audit" },
     { name: "AI Governance & Regulatory Frameworks", href: "/frameworks", tags: "iso 42001 eu ai act nist ai rmf ai governance consulting" },
     { name: "Telemetry & Core Computations", href: "/telemetry", tags: "vectron 3d lock virtual cyber lab simulator threat matrix audit" },

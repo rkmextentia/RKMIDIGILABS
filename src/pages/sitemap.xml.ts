@@ -9,6 +9,12 @@ export async function GET(context: APIContext) {
   const staticPages = [
     '/',
     '/telemetry',
+    '/products',
+    '/products/teaching-whiteboard',
+    '/products/risk-management-framework-tool',
+    '/products/aigp-tool',
+    '/products/soc-tool',
+    '/products/rpa-grc-tool',
     '/grc-audit-report',
     '/threat-research',
     '/videos',
@@ -40,8 +46,8 @@ export async function GET(context: APIContext) {
 ${allUrls.map(url => `  <url>
     <loc>${baseUrl}${url}</loc>
     <lastmod>${currentDate}</lastmod>
-    <changefreq>${url === '/' || url.startsWith('/grc-audit-report') || url.startsWith('/threat-research') || url.startsWith('/courses') ? 'daily' : 'weekly'}</changefreq>
-    <priority>${url === '/' ? '1.0' : url.startsWith('/grc-audit-report') || url.startsWith('/threat-research') || url.startsWith('/courses') || url.startsWith('/services') ? '0.95' : url.startsWith('/specialised') || url.startsWith('/corporate') || url.startsWith('/case-studies') || url.startsWith('/certifications') ? '0.9' : url.startsWith('/blog/') ? '0.85' : '0.8'}</priority>
+    <changefreq>${url === '/' || url.startsWith('/products') || url.startsWith('/grc-audit-report') || url.startsWith('/threat-research') || url.startsWith('/courses') ? 'daily' : 'weekly'}</changefreq>
+    <priority>${url === '/' ? '1.0' : url.startsWith('/products') || url.startsWith('/grc-audit-report') || url.startsWith('/threat-research') || url.startsWith('/courses') || url.startsWith('/services') ? '0.95' : url.startsWith('/specialised') || url.startsWith('/corporate') || url.startsWith('/case-studies') || url.startsWith('/certifications') ? '0.9' : url.startsWith('/blog/') ? '0.85' : '0.8'}</priority>
   </url>`).join('\n')}
 </urlset>`;
 
