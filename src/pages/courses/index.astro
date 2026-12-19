@@ -33,12 +33,12 @@ import { COURSES } from '../../lib/courses-data';
             <div class="text-slate-400 mt-0.5">HD Video Content</div>
           </div>
           <div>
-            <div class="text-xl font-bold text-white">30 Modules</div>
-            <div class="text-slate-400 mt-0.5">Step-by-Step Lessons</div>
+            <div class="text-xl font-bold text-white">39 Modules</div>
+            <div class="text-slate-400 mt-0.5">42.5+ Hours Video</div>
           </div>
           <div>
-            <div class="text-xl font-bold text-emerald-400">₹799–₹1,499</div>
-            <div class="text-slate-400 mt-0.5">Balanced Access Pricing</div>
+            <div class="text-xl font-bold text-emerald-400">₹299 • ₹799+ • ₹5,999</div>
+            <div class="text-slate-400 mt-0.5">Normal, Core & Vital Tiers</div>
           </div>
         </div>
 
@@ -47,7 +47,7 @@ import { COURSES } from '../../lib/courses-data';
             Watch Available Cybersecurity Videos & Threat Briefings →
           </a>
           <a href="/videos#low-cost-training-clips" class="px-4 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-amber-300 border border-amber-500/30 text-xs font-bold transition-colors">
-            Low-Cost Vault Clips (₹799–₹1,199)
+            Vault Clips Cut: ₹15,999 → ₹5,999
           </a>
         </div>
       </div>
@@ -92,8 +92,14 @@ import { COURSES } from '../../lib/courses-data';
               <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
               
               <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                  {course.category}
+                <span class={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border ${
+                  course.pricingTier === 'Vital Flagship'
+                    ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
+                    : course.pricingTier === 'Starts at ₹799'
+                    ? 'bg-sky-500/20 text-sky-300 border-sky-400/40'
+                    : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                }`}>
+                  {course.pricingTier} • {course.category}
                 </span>
                 <span class="text-[11px] font-mono text-slate-300">
                   {course.level}

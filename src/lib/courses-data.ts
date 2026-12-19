@@ -18,6 +18,7 @@ export interface Course {
   description: string;
   category: string;
   level: "Beginner" | "Practitioner" | "Lead / Executive";
+  pricingTier: "Vital Flagship" | "Starts at ₹799" | "Normal Track";
   priceInr: number;
   originalPriceInr: number;
   durationHours: string;
@@ -158,11 +159,11 @@ export const TRAINING_CLIPS_LOW_COST: LowCostTrainingClip[] = [
   {
     id: "clip-ad-kerberoasting",
     title: "Active Directory Lateral Movement & Kerberoasting Lab Clips",
-    moduleTag: "Not Publicly Released • Clip Pack 01",
+    moduleTag: "Not Publicly Released • Private Vault 01",
     duration: "65 mins (4 Clips)",
-    priceInr: 899,
-    originalPriceInr: 2499,
-    availabilityLabel: "Vaulted Clip Access — Moderate Pricing",
+    priceInr: 5999,
+    originalPriceInr: 15999,
+    availabilityLabel: "SAVE 63% (₹10,000 OFF) • Private Vault Release",
     summary: "Focused lab recordings demonstrating BloodHound attack path graphing, TGS ticket extraction signals, and Event ID 4769 anomaly indicators — unavailable on public YouTube.",
     includedTopics: [
       "BloodHound privilege escalation path analysis",
@@ -174,43 +175,27 @@ export const TRAINING_CLIPS_LOW_COST: LowCostTrainingClip[] = [
   {
     id: "clip-siem-correlation",
     title: "SOC SIEM Correlation & Wazuh / Splunk Triage Clip Pack",
-    moduleTag: "Not Publicly Released • Clip Pack 02",
+    moduleTag: "Not Publicly Released • Private Vault 02",
     duration: "80 mins (5 Clips)",
-    priceInr: 999,
-    originalPriceInr: 2999,
-    availabilityLabel: "Private Cohort Recording — Low Cost",
+    priceInr: 5999,
+    originalPriceInr: 15999,
+    availabilityLabel: "SAVE 63% (₹10,000 OFF) • Private Cohort Recording",
     summary: "Recorded practitioner clips covering alert deduplication, false-positive suppression, and ransomware pre-encryption event correlation for corporate SOC analysts.",
     includedTopics: [
       "Multi-stage auth failure & impossible-travel correlation logic",
       "Endpoint process tree triage for LOLBins (PowerShell / certutil)",
       "SOC Level-1 to Level-2 escalation checklist"
     ],
-    unlockCourseSlug: "cybersecurity-ethical-hacking-iso-27001-masterclass"
-  },
-  {
-    id: "clip-iso-evidence-walkthrough",
-    title: "ISO 27001 & ISO 42001 Audit Evidence Walkthrough Clips",
-    moduleTag: "Not Publicly Released • Clip Pack 03",
-    duration: "55 mins (4 Clips)",
-    priceInr: 799,
-    originalPriceInr: 2299,
-    availabilityLabel: "Restricted GRC Vault — Accessible Tier",
-    summary: "Step-by-step non-public walkthroughs of Statement of Applicability (SoA), AI System Impact Assessment (AIIA), and live auditor interview simulations.",
-    includedTopics: [
-      "Mapping Annex A evidence artifacts to ticketing workflows",
-      "Handling Stage 1 & Stage 2 minor non-conformities cleanly",
-      "Editable SoA & AI Risk Register starter sheet"
-    ],
-    unlockCourseSlug: "iso-42001-lead-implementer-masterclass"
+    unlockCourseSlug: "enterprise-soc-vapt-threat-hunting-flagship"
   },
   {
     id: "clip-ai-redteam-pack",
     title: "OWASP LLM Prompt Injection & AI Governance Red-Team Clips",
-    moduleTag: "Not Publicly Released • Clip Pack 04",
+    moduleTag: "Not Publicly Released • Private Vault 03",
     duration: "75 mins (5 Clips)",
-    priceInr: 1199,
-    originalPriceInr: 3499,
-    availabilityLabel: "Early Access Training Vault",
+    priceInr: 4999,
+    originalPriceInr: 14999,
+    availabilityLabel: "SAVE 67% (₹10,000 OFF) • Early Access Training Vault",
     summary: "Closed-cohort technical demonstrations on indirect RAG prompt injection, system prompt leakage testing, and NIST AI RMF MEASURE scoring.",
     includedTopics: [
       "RAG context poisoning & tool-calling boundary probes",
@@ -218,6 +203,22 @@ export const TRAINING_CLIPS_LOW_COST: LowCostTrainingClip[] = [
       "EU AI Act Article 50 / High-Risk logging evidence clip"
     ],
     unlockCourseSlug: "nist-ai-rmf-generative-ai-governance"
+  },
+  {
+    id: "clip-iso-evidence-walkthrough",
+    title: "ISO 27001 & ISO 42001 Audit Evidence Walkthrough Clips",
+    moduleTag: "Not Publicly Released • Private Vault 04",
+    duration: "55 mins (4 Clips)",
+    priceInr: 3999,
+    originalPriceInr: 12999,
+    availabilityLabel: "SAVE 69% (₹9,000 OFF) • Restricted GRC Vault",
+    summary: "Step-by-step non-public walkthroughs of Statement of Applicability (SoA), AI System Impact Assessment (AIIA), and live auditor interview simulations.",
+    includedTopics: [
+      "Mapping Annex A evidence artifacts to ticketing workflows",
+      "Handling Stage 1 & Stage 2 minor non-conformities cleanly",
+      "Editable SoA & AI Risk Register starter sheet"
+    ],
+    unlockCourseSlug: "iso-42001-lead-implementer-masterclass"
   }
 ];
 
@@ -324,8 +325,9 @@ export const COURSES: Course[] = [
     description: "Designed for security practitioners, SOC analysts, and GRC engineers across India and global teams. Watch core ethical hacking, backend AppSec, and ISO 27001 courses immediately, and unlock closed-cohort purple-team and audit walkthrough clips at moderate, fair pricing.",
     category: "Cybersecurity & GRC",
     level: "All Levels" as "Practitioner",
-    priceInr: 1299,
-    originalPriceInr: 3999,
+    pricingTier: "Starts at ₹799",
+    priceInr: 799,
+    originalPriceInr: 4999,
     durationHours: "9.5 Hours",
     totalLessons: 6,
     thumbnailUrl: "/images/rkmidigilabs-logo.jpg",
@@ -422,8 +424,9 @@ export const COURSES: Course[] = [
     description: "ISO/IEC 42001 is the global gold standard for responsible AI governance. This masterclass takes you deep into the requirements of Clause 4 through 10, provides production-tested Annex A control templates, and prepares your enterprise for Stage 1 and Stage 2 certification audits.",
     category: "ISO Standards",
     level: "Practitioner",
-    priceInr: 1499,
-    originalPriceInr: 4499,
+    pricingTier: "Vital Flagship",
+    priceInr: 5999,
+    originalPriceInr: 15999,
     durationHours: "6.5 Hours",
     totalLessons: 8,
     thumbnailUrl: "/images/rkmidigilabs-logo.jpg",
@@ -538,8 +541,9 @@ export const COURSES: Course[] = [
     description: "The European Union AI Act is the world's most aggressive and comprehensive regulatory framework for artificial intelligence. Penalties reach up to €35M or 7% of global turnover. This course provides direct, actionable blueprints to classify your systems, satisfy Article 50 transparency, and prepare High-Risk AI conformity assessments.",
     category: "AI Governance",
     level: "All Levels" as "Practitioner",
-    priceInr: 1499,
-    originalPriceInr: 4999,
+    pricingTier: "Vital Flagship",
+    priceInr: 5999,
+    originalPriceInr: 15999,
     durationHours: "7.0 Hours",
     totalLessons: 9,
     thumbnailUrl: "/images/rkmidigilabs-logo.jpg",
@@ -660,8 +664,9 @@ export const COURSES: Course[] = [
     description: "The NIST AI RMF is the most widely adopted enterprise risk framework in North America and globally. This course shows you how to translate the four core functions into engineering workflows, conduct red-teaming for hallucinations and prompt injections, and generate board-level risk dashboards.",
     category: "Risk Frameworks",
     level: "Practitioner",
-    priceInr: 1199,
-    originalPriceInr: 3599,
+    pricingTier: "Starts at ₹799",
+    priceInr: 799,
+    originalPriceInr: 3999,
     durationHours: "5.5 Hours",
     totalLessons: 7,
     thumbnailUrl: "/images/rkmidigilabs-logo.jpg",
@@ -751,6 +756,165 @@ export const COURSES: Course[] = [
         duration: "38 mins",
         description: "Packaging your NIST AI RMF assessment into executive dashboards, investor reports, and enterprise client audit dossiers.",
         videoUrl: "https://www.youtube.com/embed/7jUcTG1eeTM",
+        isFreePreview: false
+      }
+    ]
+  },
+  {
+    id: "course-enterprise-soc-vapt",
+    slug: "enterprise-soc-vapt-threat-hunting-flagship",
+    title: "Enterprise SOC Operations, VAPT & Threat Hunting Flagship",
+    subtitle: "Vital High-Impact Program for CISO Teams, SOC Leads & Red-Team Practitioners",
+    summary: "Complete enterprise cybersecurity execution program covering ransomware forensics, Zero Trust defense, SIEM correlation rules, VAPT reporting, and live incident containment.",
+    description: "Built as one of RKMIDIGILABS' highest-impact vital enterprise programs. Combines real-world threat intel analysis with production SOC triage workflows, storage anomaly detection, and executive crisis response.",
+    category: "Cybersecurity Flagship",
+    level: "Lead / Executive",
+    pricingTier: "Vital Flagship",
+    priceInr: 4999,
+    originalPriceInr: 14999,
+    durationHours: "11.0 Hours",
+    totalLessons: 6,
+    thumbnailUrl: "/images/rkmidigilabs-logo.jpg",
+    featured: true,
+    instructor: {
+      name: "Rajesh K. M.",
+      role: "Principal AIGP & Enterprise GRC Practice Lead",
+      avatar: "/images/rkmidigilabs-logo.jpg",
+      bio: "20+ years enterprise GRC advisor, certified ISO 27001/42001 auditor, and AI Governance Practice Lead."
+    },
+    whatYouWillLearn: [
+      "Detect pre-encryption ransomware and BYOVD endpoint tampering via storage & SIEM telemetry",
+      "Execute structured network & application VAPT aligned with OWASP ASVS and ISO 27001",
+      "Defend corporate tenants against AiTM cookie theft, OAuth hijack & stealth cloud cryptojacking",
+      "Design executive incident response playbooks with regulatory breach timelines",
+      "Build board-ready risk scorecards linking threat telemetry to business impact"
+    ],
+    prerequisites: [
+      "Familiarity with networking, Linux/Windows environments, or security operations",
+      "Ideal for SOC analysts, VAPT engineers, IT managers & aspiring CISOs"
+    ],
+    targetAudience: [
+      "SOC Level-2/3 Analysts, Penetration Testers & Blue-Team Leads",
+      "CISOs, Heads of IT Security, and Cloud Architects",
+      "GRC Consultants overseeing technical audit remediation"
+    ],
+    lessons: [
+      {
+        id: "soc-vapt-mod-1",
+        orderIndex: 1,
+        title: "Available Lesson: Hands-On Cybersecurity & Threat Surface Overview",
+        duration: "38 mins",
+        description: "Available walkthrough of blue-team defense architecture, credential exposure vectors, and SIEM triage fundamentals.",
+        videoUrl: "https://www.youtube.com/embed/ug8W0sFiVJo",
+        isFreePreview: true
+      },
+      {
+        id: "soc-vapt-mod-2",
+        orderIndex: 2,
+        title: "Ransomware Extortion Anatomy & Lateral Staging",
+        duration: "45 mins",
+        description: "Inspecting attacker dwell time, shadow copy deletion patterns, and exfiltration over cloud APIs.",
+        videoUrl: "https://www.youtube.com/embed/lIsWpCMBxHQ",
+        isFreePreview: false
+      },
+      {
+        id: "soc-vapt-mod-3",
+        orderIndex: 3,
+        title: "Storage-Layer Anomaly & Pre-Encryption Detection",
+        duration: "50 mins",
+        description: "Surfacing high-entropy write surges and bypassing muted endpoint controls via storage I/O correlation.",
+        videoUrl: "https://www.youtube.com/embed/7jUcTG1eeTM",
+        isFreePreview: false
+      },
+      {
+        id: "soc-vapt-mod-4",
+        orderIndex: 4,
+        title: "Zero Trust Segmentation & AiTM Session Protection",
+        duration: "55 mins",
+        description: "Closing lateral movement corridors with token binding, FIDO2 conditional access, and micro-segmentation.",
+        videoUrl: "https://www.youtube.com/embed/yn6CPQ9RioA",
+        isFreePreview: false
+      },
+      {
+        id: "soc-vapt-mod-5",
+        orderIndex: 5,
+        title: "AI-Automated Reconnaissance & Dark Web Defense",
+        duration: "48 mins",
+        description: "Defending executives and infrastructure against automated spear-phishing and polymorphic RaaS tooling.",
+        videoUrl: "https://www.youtube.com/embed/WL6ADemWSUM",
+        isFreePreview: false
+      },
+      {
+        id: "soc-vapt-mod-6",
+        orderIndex: 6,
+        title: "Identity Espionage, Cloud IAM Drift & Executive Scorecard",
+        duration: "42 mins",
+        description: "Controlling SaaS OAuth sprawl and shadow AI risks under unified board governance.",
+        videoUrl: "https://www.youtube.com/embed/FMMWSLIcaME",
+        isFreePreview: false
+      }
+    ]
+  },
+  {
+    id: "course-infosec-awareness",
+    slug: "information-security-foundations-cyber-hygiene",
+    title: "Information Security Foundations & Cyber Hygiene Basics",
+    subtitle: "Accessible Normal-Priced Track for Teams, Students & Business Professionals",
+    summary: "Clear, practical everyday cybersecurity essentials covering ISO 27001 core principles, password and MFA hygiene, backend safety, and phishing awareness at an accessible ₹299 rate.",
+    description: "Designed as an affordable normal-priced starter track (₹299) so individuals, college cohorts, and business staff can immediately build clean security awareness before stepping up to ₹799+ practitioner tracks or ₹5,999 vital masterclasses.",
+    category: "Cyber Hygiene",
+    level: "Beginner",
+    pricingTier: "Normal Track",
+    priceInr: 299,
+    originalPriceInr: 1499,
+    durationHours: "3.0 Hours",
+    totalLessons: 3,
+    thumbnailUrl: "/images/rkmidigilabs-logo.jpg",
+    featured: false,
+    instructor: {
+      name: "Rajesh K. M.",
+      role: "Principal AIGP & Enterprise GRC Practice Lead",
+      avatar: "/images/rkmidigilabs-logo.jpg",
+      bio: "20+ years enterprise GRC advisor, certified ISO 27001/42001 auditor, and AI Governance Practice Lead."
+    },
+    whatYouWillLearn: [
+      "Master core Information Security principles (Confidentiality, Integrity & Availability)",
+      "Spot everyday social engineering, credential phishing & MFA fatigue traps",
+      "Understand foundational ISO 27001 hygiene and web/API password safety"
+    ],
+    prerequisites: [
+      "Zero prior technical or security background required"
+    ],
+    targetAudience: [
+      "Corporate Employees, Operations Staff, and Non-Technical Managers",
+      "Students & Career Switchers starting their cybersecurity journey"
+    ],
+    lessons: [
+      {
+        id: "basics-mod-1",
+        orderIndex: 1,
+        title: "Available Lesson: Information Security & Data Protection Intro",
+        duration: "14 mins",
+        description: "Available foundational lesson covering enterprise data protection and core security habits.",
+        videoUrl: "https://www.youtube.com/embed/Q9BNxhOoznU",
+        isFreePreview: true
+      },
+      {
+        id: "basics-mod-2",
+        orderIndex: 2,
+        title: "What is ISO 27001 & How Security Controls Work",
+        duration: "8 mins",
+        description: "Concise walkthrough of organizational risk controls and everyday compliance duties.",
+        videoUrl: "https://www.youtube.com/embed/6VoDnaqEzgM",
+        isFreePreview: false
+      },
+      {
+        id: "basics-mod-3",
+        orderIndex: 3,
+        title: "Application & Credential Safety for Modern Teams",
+        duration: "32 mins",
+        description: "Understanding backend security hygiene, authentication risks, and safe session habits.",
+        videoUrl: "https://www.youtube.com/embed/aFfeYlz90vw",
         isFreePreview: false
       }
     ]

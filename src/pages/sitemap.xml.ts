@@ -17,6 +17,8 @@ export async function GET(context: APIContext) {
     '/courses/iso-42001-lead-implementer-masterclass',
     '/courses/eu-ai-act-technical-compliance-risk-assessment',
     '/courses/nist-ai-rmf-generative-ai-governance',
+    '/courses/enterprise-soc-vapt-threat-hunting-flagship',
+    '/courses/information-security-foundations-cyber-hygiene',
     '/specialised-training',
     '/corporate-training',
     '/case-studies',
