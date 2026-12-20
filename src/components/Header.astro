@@ -297,6 +297,16 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
 
       <!-- Desktop Search Icon + Consultation CTA -->
       <div class="hidden lg:flex items-center gap-2 shrink-0">
+        <a
+          href="/social-studio"
+          data-cta="header_social_studio"
+          class="p-2 rounded-lg bg-[#071A4A] hover:bg-[#132645] text-amber-300 border border-[#F97316]/45 transition-colors cursor-pointer"
+          title="Create Social Media Post (LinkedIn, Instagram, Facebook, X)"
+          aria-label="Create Social Post"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+        </a>
+
         <button
           type="button"
           id="header-search-trigger"
@@ -365,6 +375,7 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
       <a href="/training" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Training</a>
       <a href="/about" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">About</a>
       <a href="/contact" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Contact</a>
+      <a href="/social-studio" class="block px-3 py-2 rounded-lg text-amber-300 font-bold hover:text-white hover:bg-[#132645]">Create Social Post</a>
     </div>
 
     <div class="pt-3 border-t border-slate-800 space-y-2 text-xs text-slate-300 font-mono">
@@ -506,6 +517,7 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
     { name: "Learning Resources & Toolkits", href: "/resources", tags: "checklists fria templates genai policy glossary" },
     { name: "Blog & Analysis", href: "/blog", tags: "articles dispatches videos" },
     { name: "About RKMIDIGILABS", href: "/about", tags: "rajesh kishinchand bhagia leadership credentials" },
+    { name: "Create Social Media Post (Studio)", href: "/social-studio", tags: "linkedin facebook instagram twitter x post image generator logo branding" },
     { name: "Contact RKMIDIGILABS", href: "/contact", tags: "book consultation whatsapp email rkmvedant" },
     { name: "Privacy Policy", href: "/privacy-policy", tags: "privacy policy dpdp act data protection gdpr" },
     { name: "Terms of Service", href: "/terms", tags: "terms conditions advisory scope licensing" }
