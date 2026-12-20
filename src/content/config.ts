@@ -4,7 +4,7 @@ const postSchema = z.object({
   title: z.string(),
   date: z.date(),
   summary: z.string(),
-  category: z.enum(['AI Governance', 'Enterprise GRC', 'Corporate Training', 'Regulatory Alerts']),
+  category: z.enum(['AI Governance', 'Enterprise GRC', 'Corporate Training', 'Regulatory Alerts', 'India Cyber Safety']),
   tags: z.array(z.string()),
   youtubeUrl: z.string().optional(),
   image: z.string().optional(),

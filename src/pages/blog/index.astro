@@ -9,6 +9,7 @@ const initialPublished = sortedPosts.filter(p => p.data.published !== false);
 
 const totalCount = initialPublished.length;
 const videoCount = initialPublished.filter(p => !!p.data.youtubeUrl).length;
+const indiaSafetyCount = initialPublished.filter(p => p.data.category === 'India Cyber Safety').length;
 const aiGovCount = initialPublished.filter(p => p.data.category === 'AI Governance').length;
 const grcCount = initialPublished.filter(p => p.data.category === 'Enterprise GRC').length;
 const trainingCount = initialPublished.filter(p => p.data.category === 'Corporate Training').length;
@@ -16,6 +17,7 @@ const alertsCount = initialPublished.filter(p => p.data.category === 'Regulatory
 
 const filterTabs = [
   { id: 'All', label: 'All Articles', count: totalCount },
+  ...(indiaSafetyCount > 0 ? [{ id: 'India Cyber Safety', label: 'India Cyber Safety', count: indiaSafetyCount }] : []),
   { id: 'Videos Only', label: 'Videos Only', count: videoCount, isVideo: true },
   { id: 'AI Governance', label: 'AI Governance', count: aiGovCount },
   { id: 'Enterprise GRC', label: 'Enterprise GRC', count: grcCount },
@@ -67,8 +69,32 @@ const filterTabs = [
         RKMIDIGILABS Blog & Articles
       </h1>
       <p class="mt-4 text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
-        Daily articles, framework breakdowns, and YouTube video analyses on Artificial Intelligence Governance, EU AI Act enforcement, NIST AI RMF, and enterprise compliance.
+        Daily articles, framework breakdowns, and practical India-focused cyber safety guides covering digital arrest scams, UPI fraud, deepfakes, cloud outages, and enterprise GRC.
       </p>
+    </div>
+
+    <!-- Free Live Zoom Session Announcement Banner -->
+    <div class="mb-8 rounded-2xl bg-gradient-to-r from-[#041133] via-[#071A4A] to-[#0A2563] text-white p-5 sm:p-6 border-l-4 border-[#F97316] shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-[#EA580C] text-white text-[10px] font-mono font-bold uppercase tracking-wider mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
+          Free Live Zoom Session • Coming Soon
+        </div>
+        <h2 class="text-lg sm:text-xl font-black text-white leading-snug">
+          Free Cybersecurity Awareness Session for All Indians — On Zoom
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-200 mt-1">
+          Learn practical defense against UPI scams, digital arrest calls, WhatsApp hijacking, deepfakes, and workplace cyberattacks. For updates: <strong class="text-amber-300 font-mono">rkmvedant@gmail.com</strong> | <strong class="text-amber-300 font-mono">9371650121</strong>
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2.5 shrink-0">
+        <a href="/training" class="px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold transition-colors">
+          Explore Training →
+        </a>
+        <a href="/contact" class="px-4 py-2.5 rounded-xl bg-[#0047AB] hover:bg-[#00398F] text-white text-xs font-bold transition-colors">
+          Notify Me / Contact
+        </a>
+      </div>
     </div>
 
     <!-- Filter & Search Toolbar -->
