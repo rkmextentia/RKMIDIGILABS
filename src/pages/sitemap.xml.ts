@@ -35,6 +35,8 @@ export async function GET(context: APIContext) {
     '/frameworks',
     '/about',
     '/contact',
+    '/privacy-policy',
+    '/terms',
     '/blog',
   ];
 
