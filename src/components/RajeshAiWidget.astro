@@ -38,16 +38,16 @@
     <section
       id="rajesh-chat-drawer"
       aria-label="AI Assistant Conversation"
-      class="hidden pointer-events-auto w-[calc(100vw-1.5rem)] sm:w-[360px] max-h-[72vh] flex flex-col rounded-2xl bg-[#071120]/95 backdrop-blur-md text-white border border-blue-800/70 shadow-[0_20px_60px_rgba(0,0,0,0.6)] overflow-hidden"
+      class="hidden pointer-events-auto w-[calc(100vw-1.5rem)] sm:w-[360px] max-h-[72vh] flex flex-col rounded-2xl bg-[#041133]/95 backdrop-blur-md text-white border border-blue-800/70 shadow-[0_20px_60px_rgba(0,0,0,0.6)] overflow-hidden"
     >
       <!-- Top Controls Strip -->
-      <div class="px-3.5 py-2.5 bg-[#060d1b] border-b border-blue-900/60 flex items-center justify-between gap-2 shrink-0">
+      <div class="px-3.5 py-2.5 bg-[#041133] border-b border-blue-900/60 flex items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-1.5 overflow-x-auto">
-          <button type="button" data-rover-pose="wave" class="px-2 py-1 rounded bg-[#0b172a] hover:bg-blue-900/60 text-[10px] font-mono text-sky-300 border border-slate-700 cursor-pointer">Wave</button>
-          <button type="button" data-rover-pose="sit" class="px-2 py-1 rounded bg-[#0b172a] hover:bg-blue-900/60 text-[10px] font-mono text-sky-300 border border-slate-700 cursor-pointer">Sit</button>
-          <button type="button" data-rover-pose="stand" class="px-2 py-1 rounded bg-[#0b172a] hover:bg-blue-900/60 text-[10px] font-mono text-sky-300 border border-slate-700 cursor-pointer">Stand</button>
-          <button type="button" data-rover-pose="walk" class="px-2 py-1 rounded bg-[#0b172a] hover:bg-blue-900/60 text-[10px] font-mono text-sky-300 border border-slate-700 cursor-pointer">Walk</button>
-          <button type="button" data-rover-pose="nod" class="px-2 py-1 rounded bg-[#0b172a] hover:bg-blue-900/60 text-[10px] font-mono text-sky-300 border border-slate-700 cursor-pointer">Nod</button>
+          <button type="button" data-rover-pose="wave" class="px-2 py-1 rounded bg-[#071A4A] hover:bg-blue-900/60 text-[10px] font-mono text-sky-300 border border-slate-700 cursor-pointer">Wave</button>
+          <button type="button" data-rover-pose="sit" class="px-2 py-1 rounded bg-[#071A4A] hover:bg-blue-900/60 text-[10px] font-mono text-sky-300 border border-slate-700 cursor-pointer">Sit</button>
+          <button type="button" data-rover-pose="stand" class="px-2 py-1 rounded bg-[#071A4A] hover:bg-blue-900/60 text-[10px] font-mono text-sky-300 border border-slate-700 cursor-pointer">Stand</button>
+          <button type="button" data-rover-pose="walk" class="px-2 py-1 rounded bg-[#071A4A] hover:bg-blue-900/60 text-[10px] font-mono text-sky-300 border border-slate-700 cursor-pointer">Walk</button>
+          <button type="button" data-rover-pose="nod" class="px-2 py-1 rounded bg-[#071A4A] hover:bg-blue-900/60 text-[10px] font-mono text-sky-300 border border-slate-700 cursor-pointer">Nod</button>
         </div>
 
         <div class="flex items-center gap-1 shrink-0">
@@ -56,7 +56,7 @@
             id="rajesh-voice-toggle"
             title="Toggle Spoken Voice"
             aria-label="Toggle Spoken Voice"
-            class="p-1.5 rounded-lg bg-[#0b172a] hover:bg-[#132645] text-sky-400 border border-slate-700 cursor-pointer"
+            class="p-1.5 rounded-lg bg-[#071A4A] hover:bg-[#132645] text-sky-400 border border-slate-700 cursor-pointer"
           >
             <svg id="rajesh-speaker-on" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
             <svg id="rajesh-speaker-off" class="w-3.5 h-3.5 hidden text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
@@ -67,7 +67,7 @@
             id="rajesh-reset-btn"
             title="Reset Chat"
             aria-label="Reset Chat"
-            class="p-1.5 rounded-lg bg-[#0b172a] hover:bg-[#132645] text-slate-300 hover:text-white border border-slate-700 cursor-pointer"
+            class="p-1.5 rounded-lg bg-[#071A4A] hover:bg-[#132645] text-slate-300 hover:text-white border border-slate-700 cursor-pointer"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           </button>
@@ -77,7 +77,7 @@
             id="rajesh-disable-btn"
             title="Turn Off Virtual Character (Walks Off Screen)"
             aria-label="Turn Off Virtual Character"
-            class="px-2 py-1 rounded-lg bg-[#0b172a] hover:bg-red-950/80 text-slate-300 hover:text-red-300 border border-slate-700 text-[10px] font-mono cursor-pointer"
+            class="px-2 py-1 rounded-lg bg-[#071A4A] hover:bg-red-950/80 text-slate-300 hover:text-red-300 border border-slate-700 text-[10px] font-mono cursor-pointer"
           >
             Turn Off
           </button>
@@ -87,7 +87,7 @@
             id="rajesh-close-btn"
             title="Minimize Chat"
             aria-label="Minimize Chat"
-            class="p-1.5 rounded-lg bg-[#0b172a] hover:bg-red-950/60 text-slate-300 hover:text-white border border-slate-700 cursor-pointer"
+            class="p-1.5 rounded-lg bg-[#071A4A] hover:bg-red-950/60 text-slate-300 hover:text-white border border-slate-700 cursor-pointer"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
@@ -102,7 +102,7 @@
         <select
           id="rajesh-voice-version"
           aria-label="Indian English Audio Version"
-          class="flex-1 min-w-0 bg-[#0b172a] border border-slate-700 rounded-md px-2 py-1 text-[11px] font-mono text-sky-300 focus:outline-none focus:border-sky-400 cursor-pointer"
+          class="flex-1 min-w-0 bg-[#071A4A] border border-slate-700 rounded-md px-2 py-1 text-[11px] font-mono text-sky-300 focus:outline-none focus:border-sky-400 cursor-pointer"
         ></select>
         <button
           type="button"
@@ -115,17 +115,17 @@
       </div>
 
       <!-- Quick Action Bar -->
-      <div class="px-3 py-2 bg-[#060d1b]/90 border-b border-slate-800 flex items-center gap-1.5 overflow-x-auto shrink-0">
+      <div class="px-3 py-2 bg-[#041133]/90 border-b border-slate-800 flex items-center gap-1.5 overflow-x-auto shrink-0">
         <button type="button" data-rajesh-quick="quiz" class="px-2.5 py-1 rounded-lg bg-blue-600/25 hover:bg-blue-600/45 text-sky-300 border border-sky-500/40 text-[11px] font-bold whitespace-nowrap cursor-pointer">
           GRC Questionnaire
         </button>
-        <button type="button" data-rajesh-quick="aigov" class="px-2.5 py-1 rounded-lg bg-[#0b172a] hover:bg-[#132645] text-slate-200 border border-slate-700 text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+        <button type="button" data-rajesh-quick="aigov" class="px-2.5 py-1 rounded-lg bg-[#071A4A] hover:bg-[#132645] text-slate-200 border border-slate-700 text-[11px] font-semibold whitespace-nowrap cursor-pointer">
           AI Governance
         </button>
-        <button type="button" data-rajesh-quick="training" class="px-2.5 py-1 rounded-lg bg-[#0b172a] hover:bg-[#132645] text-slate-200 border border-slate-700 text-[11px] font-semibold whitespace-nowrap cursor-pointer">
+        <button type="button" data-rajesh-quick="training" class="px-2.5 py-1 rounded-lg bg-[#071A4A] hover:bg-[#132645] text-slate-200 border border-slate-700 text-[11px] font-semibold whitespace-nowrap cursor-pointer">
           IT &amp; AIGP Training
         </button>
-        <button type="button" data-rajesh-quick="book" class="px-2.5 py-1 rounded-lg bg-[#16A34A]/25 hover:bg-[#16A34A]/45 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold whitespace-nowrap cursor-pointer">
+        <button type="button" data-rajesh-quick="book" class="px-2.5 py-1 rounded-lg bg-[#EA580C]/25 hover:bg-[#EA580C]/45 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold whitespace-nowrap cursor-pointer">
           Book Consult
         </button>
       </div>
@@ -137,13 +137,13 @@
       ></div>
 
       <!-- Voice & Text Composer -->
-      <form id="rajesh-chat-form" class="p-2.5 bg-[#060d1b] border-t border-blue-900/60 flex items-center gap-2 shrink-0">
+      <form id="rajesh-chat-form" class="p-2.5 bg-[#041133] border-t border-blue-900/60 flex items-center gap-2 shrink-0">
         <button
           type="button"
           id="rajesh-mic-btn"
           title="Voice Input"
           aria-label="Speak Question"
-          class="p-2.5 rounded-xl bg-[#0b172a] hover:bg-[#132645] text-sky-400 border border-slate-700 transition-all cursor-pointer shrink-0"
+          class="p-2.5 rounded-xl bg-[#071A4A] hover:bg-[#132645] text-sky-400 border border-slate-700 transition-all cursor-pointer shrink-0"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
         </button>
@@ -153,7 +153,7 @@
           id="rajesh-chat-input"
           placeholder="Ask about GRC, ISO 42001, SOC 2, AIGP..."
           autocomplete="off"
-          class="flex-1 min-w-0 bg-[#0b172a] border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none"
+          class="flex-1 min-w-0 bg-[#071A4A] border border-slate-700 focus:border-sky-400 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none"
         />
 
         <button
@@ -182,7 +182,7 @@
   <button
     type="button"
     id="rajesh-restore-btn"
-    class="hidden pointer-events-auto px-3 py-1.5 rounded-full bg-[#0b172a]/90 hover:bg-[#132645] text-sky-300 border border-sky-500/40 text-[11px] font-mono shadow-lg cursor-pointer transition-colors"
+    class="hidden pointer-events-auto px-3 py-1.5 rounded-full bg-[#071A4A]/90 hover:bg-[#132645] text-sky-300 border border-sky-500/40 text-[11px] font-mono shadow-lg cursor-pointer transition-colors"
   >
     Restore Virtual Assistant
   </button>
@@ -191,7 +191,7 @@
   <div
     id="rajesh-context-menu"
     role="menu"
-    class="hidden pointer-events-auto w-48 rounded-xl bg-[#071120] border border-slate-700 shadow-2xl py-1.5 text-xs text-slate-200 font-sans z-[70]"
+    class="hidden pointer-events-auto w-48 rounded-xl bg-[#041133] border border-slate-700 shadow-2xl py-1.5 text-xs text-slate-200 font-sans z-[70]"
   >
     <button type="button" data-ctx-action="open" class="w-full text-left px-3.5 py-2 hover:bg-blue-600/30 hover:text-white cursor-pointer">Open AI Assistant</button>
     <button type="button" data-ctx-action="walk_in" class="w-full text-left px-3.5 py-2 hover:bg-blue-600/30 hover:text-white cursor-pointer">Replay Walk-In Entrance</button>
@@ -515,7 +515,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className =
-            'px-2.5 py-1 rounded-lg bg-[#0b172a] hover:bg-blue-600/30 text-sky-300 border border-sky-500/40 text-[11px] font-semibold cursor-pointer transition-colors';
+            'px-2.5 py-1 rounded-lg bg-[#071A4A] hover:bg-blue-600/30 text-sky-300 border border-sky-500/40 text-[11px] font-semibold cursor-pointer transition-colors';
           btn.textContent = act.label;
           btn.addEventListener('click', () => handleAction(act));
           bar.appendChild(btn);

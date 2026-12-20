@@ -29,7 +29,7 @@ const challengeSchema = {
 
 <section
   id="next-target-challenge"
-  class="relative bg-[#060d1b] text-white py-9 lg:py-12 border-b border-blue-900/60 overflow-hidden scroll-mt-16"
+  class="relative bg-[#041133] text-white py-9 lg:py-12 border-b border-blue-900/60 overflow-hidden scroll-mt-16"
   aria-label="60-Second Cybersecurity Readiness Challenge"
 >
   <!-- Electric Blue Ambient Glow -->
@@ -53,7 +53,7 @@ const challengeSchema = {
     </div>
 
     <!-- Challenge App Container -->
-    <div class="rounded-2xl bg-[#0b172a] border-2 border-blue-800/70 shadow-2xl overflow-hidden">
+    <div class="rounded-2xl bg-[#071A4A] border-2 border-blue-800/70 shadow-2xl overflow-hidden">
 
       <!-- Top Telemetry Bar (Timer, Progress, Instant Score Preview) -->
       <div class="bg-[#071020] px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
@@ -63,7 +63,7 @@ const challengeSchema = {
         </div>
 
         <div class="flex items-center gap-4">
-          <div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#0b172a] border border-blue-700/60">
+          <div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#071A4A] border border-blue-700/60">
             <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span class="text-slate-400">TIMER:</span>
             <strong id="ntc-timer" class="text-white">60s</strong>
@@ -197,7 +197,7 @@ const challengeSchema = {
                 type="button"
                 id="ntc-claim-assessment-btn"
                 data-cta="challenge_free_assessment"
-                class="open-inquiry-modal-btn px-5 py-3 rounded-xl text-xs font-bold font-mono bg-[#16A34A] hover:bg-[#15803D] text-white shadow-md transition-all cursor-pointer"
+                class="open-inquiry-modal-btn px-5 py-3 rounded-xl text-xs font-bold font-mono bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-md transition-all cursor-pointer"
                 data-service="Free Cyber Risk Assessment & GRC Audit"
               >
                 Get Free Cyber Risk Assessment →
@@ -215,7 +215,7 @@ const challengeSchema = {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cta="challenge_whatsapp"
-                class="px-4 py-3 rounded-xl text-xs font-bold font-mono bg-[#112649] hover:bg-[#1d3d75] text-sky-300 border border-sky-500/40 transition-all"
+                class="px-4 py-3 rounded-xl text-xs font-bold font-mono bg-[#0A2563] hover:bg-[#163F93] text-sky-300 border border-sky-500/40 transition-all"
               >
                 WhatsApp Score
               </a>
@@ -346,7 +346,7 @@ const challengeSchema = {
 
       if (optionsEl) {
         optionsEl.innerHTML = q.options.map((opt, i) => `
-          <button type="button" data-opt-idx="${i}" class="ntc-opt w-full text-left p-4 rounded-xl bg-[#071324] hover:bg-[#112649] border border-slate-700 hover:border-sky-400 text-xs sm:text-sm text-slate-200 font-medium transition-all cursor-pointer flex items-center justify-between gap-3">
+          <button type="button" data-opt-idx="${i}" class="ntc-opt w-full text-left p-4 rounded-xl bg-[#071324] hover:bg-[#0A2563] border border-slate-700 hover:border-sky-400 text-xs sm:text-sm text-slate-200 font-medium transition-all cursor-pointer flex items-center justify-between gap-3">
             <span><strong class="font-mono text-sky-400 mr-2">${String.fromCharCode(65 + i)}.</strong>${opt.label}</span>
           </button>
         `).join('');
@@ -365,7 +365,7 @@ const challengeSchema = {
 
             optionsEl.querySelectorAll('.ntc-opt').forEach((b, j) => {
               b.disabled = true;
-              b.classList.remove('hover:bg-[#112649]', 'hover:border-sky-400');
+              b.classList.remove('hover:bg-[#0A2563]', 'hover:border-sky-400');
               if (j === q.bestIdx) {
                 b.className = 'ntc-opt w-full text-left p-4 rounded-xl bg-emerald-950/60 border border-emerald-500 text-xs sm:text-sm text-emerald-200 font-bold flex items-center justify-between gap-3';
               } else if (j === chosen) {

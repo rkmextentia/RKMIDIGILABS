@@ -73,7 +73,7 @@ const productPageSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(productPageSchema)} />
 
   <!-- Product Hero -->
-  <section class="bg-gradient-to-b from-[#060d1b] via-[#0c1d38] to-[#112649] text-white py-12 sm:py-16 border-b border-blue-900/60">
+  <section class="bg-gradient-to-b from-[#041133] via-[#0c1d38] to-[#0A2563] text-white py-12 sm:py-16 border-b border-blue-900/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Breadcrumb -->
       <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-mono text-slate-400 mb-6">
@@ -127,7 +127,7 @@ const productPageSchema = {
               type="button"
               onclick={`window.openInquiryModal && window.openInquiryModal('Live Demo & Trial Request: ${product.name}', 'PRODUCT DEMO REQUEST', 'Request hands-on access, walkthrough demo, or team pricing for ${product.shortName}.')`}
               data-cta={`detail_demo_${product.slug}`}
-              class="px-5 py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs sm:text-sm font-bold shadow-lg transition-colors cursor-pointer"
+              class="px-5 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs sm:text-sm font-bold shadow-lg transition-colors cursor-pointer"
             >
               Book Live Product Demo
             </button>
@@ -221,7 +221,7 @@ const productPageSchema = {
         </ul>
       </div>
 
-      <div class="rounded-2xl bg-[#0b172a] text-white border border-blue-900/60 p-6">
+      <div class="rounded-2xl bg-[#071A4A] text-white border border-blue-900/60 p-6">
         <h2 class="text-lg font-black text-white mb-4">Standards &amp; Technical Stack</h2>
         <div class="flex flex-wrap gap-2">
           {product.standardsAndTech.map(item => (
@@ -267,7 +267,7 @@ const productPageSchema = {
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-3 shrink-0">
-          <a href="/#book-meeting" data-cta={`footer_demo_${product.slug}`} class="px-5 py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition-colors">
+          <a href="/#book-meeting" data-cta={`footer_demo_${product.slug}`} class="px-5 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold transition-colors">
             Book Consultation
           </a>
           <a href={linkedinShareUrl} target="_blank" rel="noopener noreferrer" data-cta={`footer_linkedin_${product.slug}`} class="px-5 py-3 rounded-xl bg-[#0A66C2] hover:bg-[#0955a3] text-white text-xs font-bold transition-colors">

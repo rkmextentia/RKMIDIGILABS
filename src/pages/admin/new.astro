@@ -68,7 +68,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
         <button 
           type="button" 
           id="publish-btn"
-          class="px-4 py-1.5 rounded-lg text-xs font-bold bg-[#16A34A] hover:bg-[#15803D] text-white shadow-md transition-all flex items-center gap-1.5"
+          class="px-4 py-1.5 rounded-lg text-xs font-bold bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-md transition-all flex items-center gap-1.5"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
           <span>Save Post</span>
@@ -81,7 +81,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
           class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-slate-50 border border-slate-300 shadow-sm transition-colors flex items-center gap-1.5 text-slate-800"
           title="View Administrator Profile & Organization Details"
         >
-          <span class="w-5 h-5 rounded-full bg-[#112649] text-white flex items-center justify-center text-[10px] font-black">RK</span>
+          <span class="w-5 h-5 rounded-full bg-[#0A2563] text-white flex items-center justify-center text-[10px] font-black">RK</span>
           <span class="hidden md:inline">Profile</span>
           <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </button>
@@ -122,19 +122,19 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
               id="post-title" 
               placeholder="e.g. EU AI Act Article 50: Watermarking & Transparency" 
               required
-              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-bold text-black focus:ring-2 focus:ring-[#16A34A] focus:outline-none"
+              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-bold text-black focus:ring-2 focus:ring-[#EA580C] focus:outline-none"
             />
           </div>
 
           <div>
             <label for="post-slug" class="block text-xs font-mono text-slate-500 mb-1">
-              URL Slug: <span class="text-slate-400 font-normal">/blog/</span><span id="slug-preview" class="text-[#16A34A] font-bold"></span>
+              URL Slug: <span class="text-slate-400 font-normal">/blog/</span><span id="slug-preview" class="text-[#EA580C] font-bold"></span>
             </label>
             <input 
               type="text" 
               id="post-slug" 
               placeholder="auto-generated-slug" 
-              class="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-mono text-slate-700 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-[#16A34A] focus:outline-none"
+              class="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-mono text-slate-700 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-[#EA580C] focus:outline-none"
             />
           </div>
         </div>
@@ -147,7 +147,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
             </label>
             <select 
               id="post-category"
-              class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-[#16A34A] focus:outline-none"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-800 bg-white focus:ring-2 focus:ring-[#EA580C] focus:outline-none"
             >
               <option value="AI Governance">AI Governance</option>
               <option value="Enterprise GRC">Enterprise GRC</option>
@@ -164,7 +164,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
               type="text" 
               id="post-readtime" 
               value="4 min read" 
-              class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono text-slate-700 focus:ring-2 focus:ring-[#16A34A] focus:outline-none"
+              class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono text-slate-700 focus:ring-2 focus:ring-[#EA580C] focus:outline-none"
             />
           </div>
 
@@ -173,7 +173,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
               Homepage Pin
             </label>
             <label class="flex items-center gap-2 cursor-pointer pt-1">
-              <input type="checkbox" id="post-featured" class="w-4 h-4 text-[#16A34A] rounded border-slate-300 focus:ring-[#16A34A]" />
+              <input type="checkbox" id="post-featured" class="w-4 h-4 text-[#EA580C] rounded border-slate-300 focus:ring-[#EA580C]" />
               <span class="text-xs font-bold text-slate-700">Feature on Home</span>
             </label>
           </div>
@@ -193,7 +193,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
               type="url" 
               id="post-video" 
               placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..." 
-              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-xs font-mono text-slate-800 focus:ring-2 focus:ring-[#16A34A] focus:outline-none"
+              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-xs font-mono text-slate-800 focus:ring-2 focus:ring-[#EA580C] focus:outline-none"
             />
           </div>
 
@@ -219,7 +219,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-100">
             <div>
               <label class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-[#16A34A] fill-none stroke-current" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <svg class="w-4 h-4 text-[#EA580C] fill-none stroke-current" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                 <span>Article Visual Studio: Diagram, Whiteboard & Media</span>
               </label>
               <span class="text-[11px] text-slate-500">Create independent text & drawn architecture diagrams, or upload files</span>
@@ -261,7 +261,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
               <button 
                 type="button" 
                 id="upload-image-btn" 
-                class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-bold bg-[#112649] hover:bg-[#1a3666] text-white shadow-sm transition-colors flex items-center justify-center gap-1.5"
+                class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-bold bg-[#0A2563] hover:bg-[#1a3666] text-white shadow-sm transition-colors flex items-center justify-center gap-1.5"
               >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                 <span>Upload & Insert</span>
@@ -278,7 +278,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
               type="text" 
               id="post-image" 
               placeholder="e.g. /images/blog/diagram.png or data:image/png;base64,..." 
-              class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono text-slate-800 focus:ring-2 focus:ring-[#16A34A] focus:outline-none"
+              class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono text-slate-800 focus:ring-2 focus:ring-[#EA580C] focus:outline-none"
             />
           </div>
 
@@ -288,7 +288,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
             <div class="text-xs space-y-1">
               <div class="font-bold text-black" id="image-preview-name">diagram.png</div>
               <div class="text-[11px] text-slate-500 font-mono" id="image-preview-url">/images/blog/...</div>
-              <button type="button" id="set-as-cover-btn" class="text-[11px] font-bold text-[#16A34A] hover:underline">
+              <button type="button" id="set-as-cover-btn" class="text-[11px] font-bold text-[#EA580C] hover:underline">
                 Set as Cover Image
               </button>
             </div>
@@ -319,7 +319,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
               rows="2" 
               maxlength="300"
               placeholder="1-2 sentence executive briefing that will appear in search results and social share cards..."
-              class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-[#16A34A] focus:outline-none"
+              class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs text-slate-800 focus:ring-2 focus:ring-[#EA580C] focus:outline-none"
             ></textarea>
           </div>
 
@@ -332,7 +332,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
               id="post-tags" 
               value="EU AI Act, Compliance, Governance" 
               placeholder="EU AI Act, NIST AI RMF, ISO 42001, SOC 2" 
-              class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-mono text-slate-800 focus:ring-2 focus:ring-[#16A34A] focus:outline-none"
+              class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-mono text-slate-800 focus:ring-2 focus:ring-[#EA580C] focus:outline-none"
             />
           </div>
         </div>
@@ -341,7 +341,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
         <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
             <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-[#112649] text-white flex items-center justify-center text-sm font-bold">🚀</span>
+              <span class="w-7 h-7 rounded-lg bg-[#0A2563] text-white flex items-center justify-center text-sm font-bold">🚀</span>
               <div>
                 <div class="flex items-center gap-2">
                   <h3 class="text-xs font-bold uppercase tracking-wider text-black">Social Media Broadcast Studio</h3>
@@ -353,7 +353,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
               </div>
             </div>
             <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" id="auto-webhook-push" class="rounded text-[#16A34A] focus:ring-[#16A34A]" checked />
+              <input type="checkbox" id="auto-webhook-push" class="rounded text-[#EA580C] focus:ring-[#EA580C]" checked />
               <span class="text-xs font-bold text-slate-700">Auto-Push on Publish</span>
             </label>
           </div>
@@ -384,7 +384,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
               <label for="social-custom-copy" class="text-xs font-bold uppercase tracking-wider text-slate-700">
                 Custom Social Post / Ad Copy
               </label>
-              <button type="button" id="refresh-social-copy-btn" class="text-[11px] font-bold text-[#16A34A] hover:underline flex items-center gap-1">
+              <button type="button" id="refresh-social-copy-btn" class="text-[11px] font-bold text-[#EA580C] hover:underline flex items-center gap-1">
                 <span>↻ Import from Title/Summary (Manual Only)</span>
               </button>
             </div>
@@ -392,7 +392,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
             <textarea 
               id="social-custom-copy" 
               rows="3" 
-              class="w-full px-3.5 py-2 rounded-t-lg rounded-b-none border border-slate-300 text-xs font-mono text-slate-800 focus:ring-2 focus:ring-[#16A34A] focus:outline-none min-h-[85px]"
+              class="w-full px-3.5 py-2 rounded-t-lg rounded-b-none border border-slate-300 text-xs font-mono text-slate-800 focus:ring-2 focus:ring-[#EA580C] focus:outline-none min-h-[85px]"
               placeholder="Independent social copy. Write or draft your social teaser here..."
             ></textarea>
             <div 
@@ -432,7 +432,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
               <button type="button" id="launch-facebook-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1877F2] hover:bg-[#0c65d8] text-white flex items-center gap-1.5 transition-all">
                 <span>Facebook</span>
               </button>
-              <button type="button" id="launch-all-social-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#112649] hover:bg-[#1a3666] text-white flex items-center gap-1.5 transition-all ml-auto">
+              <button type="button" id="launch-all-social-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0A2563] hover:bg-[#1a3666] text-white flex items-center gap-1.5 transition-all ml-auto">
                 <span>🚀 Launch All Channels</span>
               </button>
             </div>
@@ -497,7 +497,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
             id="post-body" 
             rows="14" 
             placeholder="Write your article body in Markdown here..."
-            class="w-full p-4 rounded-t-lg rounded-b-none border border-slate-300 font-mono text-xs leading-relaxed text-slate-800 focus:ring-2 focus:ring-[#16A34A] focus:outline-none min-h-[280px]"
+            class="w-full p-4 rounded-t-lg rounded-b-none border border-slate-300 font-mono text-xs leading-relaxed text-slate-800 focus:ring-2 focus:ring-[#EA580C] focus:outline-none min-h-[280px]"
           >### Core Regulatory Mandates & Impact Analysis
 
 - **Regulatory Citation:** Detail the requirement from EU AI Act, NIST AI RMF, or ISO 42001.
@@ -578,7 +578,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
             <!-- Preview Author Signature -->
             <div class="mt-6 pt-4 border-t border-slate-200 text-[11px] text-slate-500 flex items-center justify-between">
               <span>Author: <strong class="text-black">RKMIDIGILABS</strong></span>
-              <span class="text-[#16A34A] font-bold">Audit-Ready GRC</span>
+              <span class="text-[#EA580C] font-bold">Audit-Ready GRC</span>
             </div>
           </div>
         </div>
@@ -591,7 +591,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
       <div class="bg-white rounded-2xl shadow-2xl border border-slate-300 max-w-lg w-full overflow-hidden">
         
         <!-- Modal Header -->
-        <div class="bg-[#112649] p-6 text-white flex items-center justify-between">
+        <div class="bg-[#0A2563] p-6 text-white flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-12 h-12 rounded-xl bg-white p-1 shrink-0 border border-slate-300">
               <img src="/images/rkmidigilabs-logo.jpg" alt="RKMIDIGILABS Logo" class="w-full h-full object-contain" />
@@ -620,13 +620,13 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="p-3 rounded-lg border border-slate-200 bg-white">
               <span class="text-[10px] font-mono uppercase text-slate-500 block mb-1">Official Email</span>
-              <a href="mailto:rajeshbhagia500@gmail.com" class="font-bold text-black hover:text-[#16A34A] block truncate">
+              <a href="mailto:rajeshbhagia500@gmail.com" class="font-bold text-black hover:text-[#EA580C] block truncate">
                 rajeshbhagia500@gmail.com
               </a>
             </div>
             <div class="p-3 rounded-lg border border-slate-200 bg-white">
               <span class="text-[10px] font-mono uppercase text-slate-500 block mb-1">Mobile / WhatsApp</span>
-              <a href="tel:+919371650121" class="font-bold text-black hover:text-[#16A34A] block">
+              <a href="tel:+919371650121" class="font-bold text-black hover:text-[#EA580C] block">
                 +91 9371650121
               </a>
             </div>
@@ -639,7 +639,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
             </div>
             <div class="flex items-center justify-between text-[11px]">
               <span class="text-slate-500 font-mono">Admin API Server:</span>
-              <strong class="text-[#16A34A]">http://localhost:4322 (Healthy)</strong>
+              <strong class="text-[#EA580C]">http://localhost:4322 (Healthy)</strong>
             </div>
             <div class="flex items-center justify-between text-[11px]">
               <span class="text-slate-500 font-mono">Master Passcode:</span>
@@ -662,7 +662,7 @@ import DiagramStudio from '../../components/DiagramStudio.astro';
           <button 
             type="button" 
             id="modal-close-btn" 
-            class="px-4 py-2 rounded-lg text-xs font-bold bg-[#112649] hover:bg-[#1a3666] text-white shadow-sm transition-colors"
+            class="px-4 py-2 rounded-lg text-xs font-bold bg-[#0A2563] hover:bg-[#1a3666] text-white shadow-sm transition-colors"
           >
             Close
           </button>

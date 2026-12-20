@@ -4,7 +4,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        headerNavy: '#112649',
+        headerNavy: '#0A2563',
+        brandRoyal: '#0047AB',
+        brandNavyDeep: '#041133',
+        brandOrange: '#EA580C',
+        brandOrangeHover: '#C2410C',
+        brandGold: '#F59E0B',
         corpBlack: '#000000',
         corpText: '#111827',
         corpGrey: {
@@ -18,12 +23,12 @@ export default {
           700: '#334155',
         },
         corpGreen: {
-          50: '#F0FDF4',
-          100: '#DCFCE7',
-          500: '#22C55E',
-          600: '#16A34A',
-          700: '#15803D',
-          800: '#166534',
+          50: '#FFF7ED',
+          100: '#FFEDD5',
+          500: '#F97316',
+          600: '#EA580C',
+          700: '#C2410C',
+          800: '#9A3412',
         }
       },
       fontFamily: {

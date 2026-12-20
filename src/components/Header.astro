@@ -161,28 +161,28 @@ const isTelemetryActive = currentPath.startsWith('/telemetry');
 const isTrainingActive = currentPath.startsWith('/videos') || currentPath.startsWith('/courses') || currentPath.startsWith('/corporate-training') || currentPath.startsWith('/specialised-training') || currentPath.startsWith('/dashboard');
 ---
 
-<header class="sticky top-0 z-50 bg-[#060d1b]/95 backdrop-blur-md text-white border-b border-blue-900/60 shadow-md">
+<header class="sticky top-0 z-50 bg-[#041133]/95 backdrop-blur-md text-white border-b-2 border-[#F97316]/45 shadow-md">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16 gap-3">
 
       <!-- Brand Logo & Company Name -->
-      <a href="/" rel="home" class="flex items-center gap-2.5 group shrink-0" title="RKMIDIGILABS Home">
-        <div class="w-9 h-9 rounded-lg overflow-hidden bg-white p-0.5 shrink-0 border border-slate-300">
+      <a href="/" rel="home" class="flex items-center gap-2.5 group shrink-0" title="RKMIDIGILABS — Consult. Train. Educate.">
+        <div class="w-10 h-10 rounded-lg overflow-hidden bg-white p-0.5 shrink-0 border border-[#F97316]/70 shadow-sm">
           <img
             src="/images/rkmidigilabs-logo.jpg"
-            alt="RKMIDIGILABS Logo"
-            width="36"
-            height="36"
+            alt="RKMIDIGILABS — Consult. Train. Educate. Official Logo"
+            width="40"
+            height="40"
             decoding="async"
             class="w-full h-full object-contain"
           />
         </div>
         <div class="flex flex-col">
-          <span class="font-extrabold text-white text-base tracking-tight leading-none group-hover:text-sky-400 transition-colors">
+          <span class="font-extrabold text-white text-base tracking-tight leading-none group-hover:text-amber-300 transition-colors">
             RKMIDIGILABS
           </span>
-          <span class="text-[9px] text-slate-400 font-mono tracking-wider uppercase mt-0.5">
-            Cybersecurity • AI Governance • GRC
+          <span class="text-[10px] text-amber-300 font-semibold tracking-wide mt-0.5">
+            Consult. Train. Educate.
           </span>
         </div>
       </a>
@@ -207,10 +207,10 @@ const isTrainingActive = currentPath.startsWith('/videos') || currentPath.starts
             <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-400 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </a>
           <div class="absolute left-0 top-full pt-2 w-72 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-50">
-            <div class="bg-[#0b172a] border border-blue-900/70 rounded-xl shadow-2xl p-2 space-y-1">
+            <div class="bg-[#071A4A] border border-blue-900/70 rounded-xl shadow-2xl p-2 space-y-1">
               {cyberGrcLinks.map(link => (
                 <a href={link.href} class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#132645] transition-colors group/item">
-                  <div class="p-1.5 rounded-md bg-[#071120] border border-slate-800 shrink-0" set:html={link.icon}></div>
+                  <div class="p-1.5 rounded-md bg-[#041133] border border-slate-800 shrink-0" set:html={link.icon}></div>
                   <div>
                     <div class="text-xs font-bold text-white group-hover/item:text-sky-400 transition-colors">{link.name}</div>
                     <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">{link.desc}</div>
@@ -231,10 +231,10 @@ const isTrainingActive = currentPath.startsWith('/videos') || currentPath.starts
             <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-400 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </a>
           <div class="absolute left-0 top-full pt-2 w-72 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-50">
-            <div class="bg-[#0b172a] border border-blue-900/70 rounded-xl shadow-2xl p-2 space-y-1">
+            <div class="bg-[#071A4A] border border-blue-900/70 rounded-xl shadow-2xl p-2 space-y-1">
               {aiGovLinks.map(link => (
                 <a href={link.href} class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#132645] transition-colors group/item">
-                  <div class="p-1.5 rounded-md bg-[#071120] border border-slate-800 shrink-0" set:html={link.icon}></div>
+                  <div class="p-1.5 rounded-md bg-[#041133] border border-slate-800 shrink-0" set:html={link.icon}></div>
                   <div>
                     <div class="text-xs font-bold text-white group-hover/item:text-sky-400 transition-colors">{link.name}</div>
                     <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">{link.desc}</div>
@@ -249,16 +249,16 @@ const isTrainingActive = currentPath.startsWith('/videos') || currentPath.starts
         <div class="relative group">
           <a
             href="/products"
-            class={`px-2 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors inline-flex items-center gap-1 ${isProductsActive ? 'text-white bg-emerald-600/30 border border-emerald-400/40' : 'text-emerald-300 hover:text-white hover:bg-[#0f1f3a]'}`}
+            class={`px-2 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors inline-flex items-center gap-1 ${isProductsActive ? 'text-white bg-[#EA580C]/30 border border-[#F97316]/60' : 'text-amber-300 hover:text-white hover:bg-[#0f1f3a]'}`}
           >
             <span>Products</span>
-            <svg class="w-3.5 h-3.5 text-emerald-400 group-hover:text-sky-400 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            <svg class="w-3.5 h-3.5 text-amber-300 group-hover:text-sky-400 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </a>
           <div class="absolute left-0 top-full pt-2 w-80 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-50">
-            <div class="bg-[#0b172a] border border-blue-900/70 rounded-xl shadow-2xl p-2 space-y-1">
+            <div class="bg-[#071A4A] border border-blue-900/70 rounded-xl shadow-2xl p-2 space-y-1">
               {productLinks.map(link => (
                 <a href={link.href} class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#132645] transition-colors group/item">
-                  <div class="p-1.5 rounded-md bg-[#071120] border border-slate-800 shrink-0" set:html={link.icon}></div>
+                  <div class="p-1.5 rounded-md bg-[#041133] border border-slate-800 shrink-0" set:html={link.icon}></div>
                   <div>
                     <div class="text-xs font-bold text-white group-hover/item:text-emerald-300 transition-colors">{link.name}</div>
                     <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">{link.desc}</div>
@@ -280,10 +280,10 @@ const isTrainingActive = currentPath.startsWith('/videos') || currentPath.starts
             <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-400 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </a>
           <div class="absolute left-0 top-full pt-2 w-72 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-50">
-            <div class="bg-[#0b172a] border border-blue-900/70 rounded-xl shadow-2xl p-2 space-y-1">
+            <div class="bg-[#071A4A] border border-blue-900/70 rounded-xl shadow-2xl p-2 space-y-1">
               {telemetryLinks.map(link => (
                 <a href={link.href} class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#132645] transition-colors group/item">
-                  <div class="p-1.5 rounded-md bg-[#071120] border border-slate-800 shrink-0" set:html={link.icon}></div>
+                  <div class="p-1.5 rounded-md bg-[#041133] border border-slate-800 shrink-0" set:html={link.icon}></div>
                   <div>
                     <div class="text-xs font-bold text-white group-hover/item:text-sky-400 transition-colors">{link.name}</div>
                     <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">{link.desc}</div>
@@ -304,10 +304,10 @@ const isTrainingActive = currentPath.startsWith('/videos') || currentPath.starts
             <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-400 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </a>
           <div class="absolute right-0 top-full pt-2 w-72 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-50">
-            <div class="bg-[#0b172a] border border-blue-900/70 rounded-xl shadow-2xl p-2 space-y-1">
+            <div class="bg-[#071A4A] border border-blue-900/70 rounded-xl shadow-2xl p-2 space-y-1">
               {trainingLinks.map(link => (
                 <a href={link.href} class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#132645] transition-colors group/item">
-                  <div class="p-1.5 rounded-md bg-[#071120] border border-slate-800 shrink-0" set:html={link.icon}></div>
+                  <div class="p-1.5 rounded-md bg-[#041133] border border-slate-800 shrink-0" set:html={link.icon}></div>
                   <div>
                     <div class="text-xs font-bold text-white group-hover/item:text-sky-400 transition-colors">{link.name}</div>
                     <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">{link.desc}</div>
@@ -340,7 +340,7 @@ const isTrainingActive = currentPath.startsWith('/videos') || currentPath.starts
         <button
           type="button"
           id="header-search-trigger"
-          class="p-2 rounded-lg bg-[#0b172a] hover:bg-[#132645] text-sky-400 border border-slate-700/80 transition-colors cursor-pointer"
+          class="p-2 rounded-lg bg-[#071A4A] hover:bg-[#132645] text-sky-400 border border-slate-700/80 transition-colors cursor-pointer"
           title="Search RKMIDIGILABS (Ctrl+K)"
           aria-label="Search RKMIDIGILABS"
         >
@@ -350,7 +350,7 @@ const isTrainingActive = currentPath.startsWith('/videos') || currentPath.starts
         <a
           href="/#book-meeting"
           data-cta="header_book_consultation"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition-colors whitespace-nowrap"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-sm transition-colors whitespace-nowrap"
         >
           <span>Book a Consultation</span>
         </a>
@@ -381,7 +381,7 @@ const isTrainingActive = currentPath.startsWith('/videos') || currentPath.starts
   </div>
 
   <!-- Mobile Dropdown Menu Mirroring the Exact 7 Tabs -->
-  <div id="mobile-menu" class="hidden lg:hidden border-t border-blue-900/60 bg-[#0b172a] px-4 pt-3 pb-6 space-y-3 shadow-2xl max-h-[82vh] overflow-y-auto">
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-blue-900/60 bg-[#071A4A] px-4 pt-3 pb-6 space-y-3 shadow-2xl max-h-[82vh] overflow-y-auto">
     <div class="grid grid-cols-2 gap-2">
       <a href="/#book-meeting" data-cta="mobile_nav_book" class="py-2.5 px-3 rounded-lg text-center text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white">
         Book a Consultation
@@ -390,7 +390,7 @@ const isTrainingActive = currentPath.startsWith('/videos') || currentPath.starts
         type="button"
         onclick="window.openInquiryModal && window.openInquiryModal('Free Cyber Risk Assessment & GRC Audit', 'FREE ASSESSMENT', 'Request a complimentary cybersecurity & GRC readiness assessment.');"
         data-cta="mobile_nav_assessment"
-        class="py-2.5 px-3 rounded-lg text-center text-xs font-bold bg-[#16A34A] hover:bg-[#15803D] text-white cursor-pointer"
+        class="py-2.5 px-3 rounded-lg text-center text-xs font-bold bg-[#EA580C] hover:bg-[#C2410C] text-white cursor-pointer"
       >
         Free Risk Assessment
       </button>
@@ -400,7 +400,7 @@ const isTrainingActive = currentPath.startsWith('/videos') || currentPath.starts
       <a href="/" class="block px-3 py-2 rounded-lg text-white hover:bg-[#132645]">Home</a>
       <a href="/services" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Cybersecurity &amp; GRC</a>
       <a href="/frameworks" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">AI Governance &amp; AIGP</a>
-      <a href="/products" class="block px-3 py-2 rounded-lg text-emerald-300 font-bold hover:text-white hover:bg-[#132645]">Products (5 Launched Tools)</a>
+      <a href="/products" class="block px-3 py-2 rounded-lg text-amber-300 font-bold hover:text-white hover:bg-[#132645]">Products (5 Launched Tools)</a>
       <a href="/telemetry" class="block px-3 py-2 rounded-lg text-sky-300 hover:text-white hover:bg-[#132645]">Telemetry &amp; Core Computations</a>
       <a href="/courses" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Training &amp; Courses</a>
       <a href="/about" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">About</a>
@@ -410,18 +410,18 @@ const isTrainingActive = currentPath.startsWith('/videos') || currentPath.starts
     <div class="pt-3 border-t border-slate-800 space-y-2 text-xs text-slate-300 font-mono">
       <div>📞 +91 9371650121 • ✉️ rkmvedant@gmail.com</div>
       <div class="flex flex-wrap gap-2">
-        <a href="/grc-audit-report" class="px-2.5 py-1.5 rounded bg-[#071120] border border-slate-700 text-slate-200">GRC Audit Report</a>
-        <a href="/certifications" class="px-2.5 py-1.5 rounded bg-[#071120] border border-slate-700 text-slate-200">AIGP Roadmap</a>
-        <a href="/blog" class="px-2.5 py-1.5 rounded bg-[#071120] border border-slate-700 text-slate-200">Blog</a>
-        <a href="/dashboard" class="px-2.5 py-1.5 rounded bg-[#071120] border border-slate-700 text-slate-200">Portal</a>
+        <a href="/grc-audit-report" class="px-2.5 py-1.5 rounded bg-[#041133] border border-slate-700 text-slate-200">GRC Audit Report</a>
+        <a href="/certifications" class="px-2.5 py-1.5 rounded bg-[#041133] border border-slate-700 text-slate-200">AIGP Roadmap</a>
+        <a href="/blog" class="px-2.5 py-1.5 rounded bg-[#041133] border border-slate-700 text-slate-200">Blog</a>
+        <a href="/dashboard" class="px-2.5 py-1.5 rounded bg-[#041133] border border-slate-700 text-slate-200">Portal</a>
       </div>
     </div>
   </div>
 
   <!-- Search Overlay Modal -->
   <div id="search-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs hidden flex items-start justify-center pt-20 px-4">
-    <div class="bg-[#0b172a] border-2 border-slate-700 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl">
-      <div class="p-4 border-b border-slate-700/80 flex items-center gap-3 bg-[#060d1b]">
+    <div class="bg-[#071A4A] border-2 border-slate-700 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-slate-700/80 flex items-center gap-3 bg-[#041133]">
         <svg class="w-5 h-5 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
         <input
           type="text"
@@ -444,35 +444,35 @@ const isTrainingActive = currentPath.startsWith('/videos') || currentPath.starts
           Quick Navigation
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs" id="quick-links-grid">
-          <a href="/services" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#1d3d75] text-white flex items-center justify-between transition-colors">
+          <a href="/services" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
             <span class="font-bold">Cybersecurity &amp; GRC</span>
             <span class="text-sky-400 text-[10px] font-mono">/services</span>
           </a>
-          <a href="/frameworks" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#1d3d75] text-white flex items-center justify-between transition-colors">
+          <a href="/frameworks" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
             <span class="font-bold">AI Governance &amp; ISO 42001</span>
             <span class="text-sky-400 text-[10px] font-mono">/frameworks</span>
           </a>
-          <a href="/telemetry" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#1d3d75] text-white flex items-center justify-between transition-colors">
+          <a href="/telemetry" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
             <span class="font-bold">Telemetry &amp; Core Computations</span>
             <span class="text-sky-400 text-[10px] font-mono">/telemetry</span>
           </a>
-          <a href="/courses" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#1d3d75] text-white flex items-center justify-between transition-colors">
+          <a href="/courses" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
             <span class="font-bold">Training &amp; AIGP Academy</span>
             <span class="text-sky-400 text-[10px] font-mono">/courses</span>
           </a>
-          <a href="/grc-audit-report" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#1d3d75] text-white flex items-center justify-between transition-colors">
+          <a href="/grc-audit-report" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
             <span class="font-bold">Enterprise GRC Audit Report</span>
             <span class="text-emerald-400 text-[10px] font-mono">/grc-audit-report</span>
           </a>
-          <a href="/threat-research" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#1d3d75] text-white flex items-center justify-between transition-colors">
+          <a href="/threat-research" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
             <span class="font-bold">Threat Research Dossier</span>
             <span class="text-red-400 text-[10px] font-mono">/threat-research</span>
           </a>
-          <a href="/about" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#1d3d75] text-white flex items-center justify-between transition-colors">
+          <a href="/about" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
             <span class="font-bold">About RKMIDIGILABS</span>
             <span class="text-sky-400 text-[10px] font-mono">/about</span>
           </a>
-          <a href="/contact" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#1d3d75] text-white flex items-center justify-between transition-colors">
+          <a href="/contact" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
             <span class="font-bold">Contact &amp; Enquiries</span>
             <span class="text-emerald-400 text-[10px] font-mono">/contact</span>
           </a>
@@ -561,7 +561,7 @@ const isTrainingActive = currentPath.startsWith('/videos') || currentPath.starts
         <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 px-2 py-1">Quick Navigation</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
           ${searchableItems.slice(0, 8).map(i => `
-            <a href="${i.href}" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#1d3d75] text-white flex items-center justify-between transition-colors">
+            <a href="${i.href}" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
               <span class="font-bold">${i.name}</span>
               <span class="text-sky-400 text-[10px] font-mono">${i.href}</span>
             </a>

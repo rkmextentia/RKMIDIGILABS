@@ -1,4 +1,4 @@
-﻿---
+---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { COURSES, type Course } from '../../lib/courses-data';
 
@@ -39,7 +39,7 @@ const firstPreviewLesson = course.lessons.find(l => l.isFreePreview) || course.l
     }
   })} />
   <!-- Course Header Banner -->
-  <section class="bg-gradient-to-b from-[#112649] via-[#0d1e3a] to-slate-900 text-white py-14 sm:py-18 border-b border-[#1d3d75]">
+  <section class="bg-gradient-to-b from-[#0A2563] via-[#0d1e3a] to-slate-900 text-white py-14 sm:py-18 border-b border-[#163F93]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Breadcrumb -->
@@ -130,7 +130,7 @@ const firstPreviewLesson = course.lessons.find(l => l.isFreePreview) || course.l
           <div class="space-y-3">
             <a 
               href={`/courses/${course.slug}/learn`}
-              class="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-[#16A34A] hover:bg-[#15803D] text-white text-center transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+              class="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-[#EA580C] hover:bg-[#C2410C] text-white text-center transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Unlock Full Course & Vault Clips (₹{course.priceInr.toLocaleString('en-IN')})</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -249,7 +249,7 @@ const firstPreviewLesson = course.lessons.find(l => l.isFreePreview) || course.l
                       href={`/courses/${course.slug}/learn?lesson=${lesson.id}`}
                       class={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                         lesson.isFreePreview 
-                          ? 'bg-[#16A34A] hover:bg-[#15803D] text-white' 
+                          ? 'bg-[#EA580C] hover:bg-[#C2410C] text-white' 
                           : 'bg-slate-200 hover:bg-slate-300 text-slate-800'
                       }`}
                     >
@@ -314,7 +314,7 @@ const firstPreviewLesson = course.lessons.find(l => l.isFreePreview) || course.l
           </div>
 
           <!-- Enterprise Inquiries -->
-          <div class="bg-[#112649] text-white rounded-2xl p-6 shadow-sm border border-[#1d3d75]">
+          <div class="bg-[#0A2563] text-white rounded-2xl p-6 shadow-sm border border-[#163F93]">
             <h3 class="text-base font-bold mb-2">Team & Enterprise Licensing</h3>
             <p class="text-xs text-slate-300 leading-relaxed mb-4">
               Purchasing for 5 or more team members? Get customized corporate invoicing, GST invoices, and dedicated live Q&A cohorts.

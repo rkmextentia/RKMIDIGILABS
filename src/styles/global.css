@@ -5,11 +5,16 @@
 @layer base {
   :root {
     --color-bg-primary: #FFFFFF;
-    --color-header-bg: #112649;
+    --color-header-bg: #0A2563;
+    --color-navy-deep: #041133;
+    --color-sapphire: #0047AB;
+    --color-brand-orange: #EA580C;
+    --color-brand-orange-hover: #C2410C;
+    --color-brand-gold: #F59E0B;
     --color-text-main: #000000;
     --color-text-body: #1F2937;
-    --color-btn-green: #16A34A;
-    --color-btn-green-hover: #15803D;
+    --color-btn-green: #EA580C;
+    --color-btn-green-hover: #C2410C;
     --color-highlight-grey: #F1F5F9;
   }
 
@@ -60,20 +65,20 @@
   font-family: Calibri, 'Carlito', 'Candara', 'Segoe UI', Arial, sans-serif;
 }
 .prose-executive a {
-  color: #15803D;
+  color: #0047AB;
   text-decoration: underline;
   text-underline-offset: 3px;
   font-weight: 600;
 }
 .prose-executive a:hover {
-  color: #166534;
+  color: #EA580C;
 }
 .prose-executive strong {
   color: #000000;
   font-weight: 700;
 }
 .prose-executive code {
-  color: #112649;
+  color: #0A2563;
   background-color: #F1F5F9;
   padding: 0.2rem 0.4rem;
   border-radius: 0.25rem;
@@ -82,7 +87,7 @@
   font-weight: 600;
 }
 .prose-executive blockquote {
-  border-left: 4px solid #16A34A;
+  border-left: 4px solid #F97316;
   color: #374151;
   font-style: normal;
   background-color: #F8FAFC;

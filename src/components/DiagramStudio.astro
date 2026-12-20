@@ -38,7 +38,7 @@ const { idPrefix = 'article' } = Astro.props;
       <button 
         type="button" 
         id={`${idPrefix}-tool-select`}
-        class="studio-tool-btn px-3 py-1.5 rounded text-xs font-bold flex items-center gap-1.5 transition-colors bg-[#112649] text-white cursor-pointer"
+        class="studio-tool-btn px-3 py-1.5 rounded text-xs font-bold flex items-center gap-1.5 transition-colors bg-[#0A2563] text-white cursor-pointer"
         title="Select & Drag Objects independently (Hover: grab, Drag: grabbing)"
         data-tool="select"
       >
@@ -106,7 +106,7 @@ const { idPrefix = 'article' } = Astro.props;
       <!-- Color dots -->
       <div class="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-300">
         <button type="button" class="studio-color-btn w-5 h-5 rounded-full bg-[#10b981] ring-2 ring-emerald-500 ring-offset-1 cursor-pointer" data-color="#10b981" title="Emerald Green"></button>
-        <button type="button" class="studio-color-btn w-5 h-5 rounded-full bg-[#112649] cursor-pointer" data-color="#112649" title="Navy Blue"></button>
+        <button type="button" class="studio-color-btn w-5 h-5 rounded-full bg-[#0A2563] cursor-pointer" data-color="#0A2563" title="Navy Blue"></button>
         <button type="button" class="studio-color-btn w-5 h-5 rounded-full bg-[#dc2626] cursor-pointer" data-color="#dc2626" title="Red / High Risk"></button>
         <button type="button" class="studio-color-btn w-5 h-5 rounded-full bg-[#d97706] cursor-pointer" data-color="#d97706" title="Amber / Warning"></button>
         <button type="button" class="studio-color-btn w-5 h-5 rounded-full bg-[#7c3aed] cursor-pointer" data-color="#7c3aed" title="Purple / Cryptographic"></button>
@@ -163,7 +163,7 @@ const { idPrefix = 'article' } = Astro.props;
 
         <!-- Arrow Markers -->
         <marker id={`${idPrefix}-arrow-head`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#112649" id={`${idPrefix}-arrow-marker-path`} />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0A2563" id={`${idPrefix}-arrow-marker-path`} />
         </marker>
         <marker id={`${idPrefix}-arrow-head-emerald`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
@@ -257,7 +257,7 @@ const { idPrefix = 'article' } = Astro.props;
       <button 
         type="button" 
         id={`${idPrefix}-apply-to-article-btn`}
-        class="px-4 py-1.5 rounded-lg text-xs font-bold bg-[#16A34A] hover:bg-[#15803D] text-white transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+        class="px-4 py-1.5 rounded-lg text-xs font-bold bg-[#EA580C] hover:bg-[#C2410C] text-white transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
         title="Render diagram and insert directly into Cover Image and Article Body"
       >
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
@@ -314,7 +314,7 @@ const { idPrefix = 'article' } = Astro.props;
       text: 'AI Governance Framework (ISO 42001)',
       fontSize: 15,
       fontWeight: 'bold',
-      color: '#112649',
+      color: '#0A2563',
       bgColor: '#ecfdf5',
       borderColor: '#10b981',
       paddingX: 14,
@@ -384,7 +384,7 @@ const { idPrefix = 'article' } = Astro.props;
       startY: 205,
       endX: 340,
       endY: 205,
-      color: '#112649',
+      color: '#0A2563',
       strokeWidth: 2.5
     }
   ];
@@ -434,7 +434,7 @@ const { idPrefix = 'article' } = Astro.props;
         text.setAttribute('x', String((obj.width || 200) / 2));
         text.setAttribute('y', String((obj.height || 36) / 2 + 5));
         text.setAttribute('text-anchor', 'middle');
-        text.setAttribute('fill', obj.color || '#112649');
+        text.setAttribute('fill', obj.color || '#0A2563');
         text.setAttribute('font-size', String(obj.fontSize || 14));
         text.setAttribute('font-weight', obj.fontWeight || 'bold');
         text.setAttribute('font-family', 'ui-sans-serif, system-ui, sans-serif');
@@ -530,7 +530,7 @@ const { idPrefix = 'article' } = Astro.props;
         const d = `M ${obj.startX} ${obj.startY} L ${obj.endX} ${obj.endY}`;
         path.setAttribute('d', d);
         path.setAttribute('fill', 'none');
-        path.setAttribute('stroke', obj.color || '#112649');
+        path.setAttribute('stroke', obj.color || '#0A2563');
         path.setAttribute('stroke-width', String(obj.strokeWidth || 2.5));
         path.setAttribute('marker-end', `url(#${idPrefix}-arrow-head)`);
         g.appendChild(path);
@@ -920,7 +920,7 @@ const { idPrefix = 'article' } = Astro.props;
   function setTool(tool) {
     currentTool = tool;
     if (tool === 'select') {
-      toolSelectBtn.className = 'studio-tool-btn px-3 py-1.5 rounded text-xs font-bold flex items-center gap-1.5 transition-colors bg-[#112649] text-white cursor-pointer';
+      toolSelectBtn.className = 'studio-tool-btn px-3 py-1.5 rounded text-xs font-bold flex items-center gap-1.5 transition-colors bg-[#0A2563] text-white cursor-pointer';
       toolPenBtn.className = 'studio-tool-btn px-3 py-1.5 rounded text-xs font-bold flex items-center gap-1.5 transition-colors bg-white hover:bg-slate-100 text-slate-700 cursor-pointer';
       svg.style.cursor = 'default';
       renderAllObjects();

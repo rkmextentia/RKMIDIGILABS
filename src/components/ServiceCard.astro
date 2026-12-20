@@ -26,11 +26,11 @@ const mailtoUrl = `mailto:rkmvedant@gmail.com?cc=rajeshbhagia500@gmail.com&subje
 
 <div class={`relative rounded-xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-200 ${
   highlight 
-    ? 'bg-white border-2 border-[#16A34A] shadow-md' 
+    ? 'bg-white border-2 border-[#EA580C] shadow-md' 
     : 'bg-white border border-slate-300 shadow-sm hover:shadow-md'
 }`}>
   {highlight && (
-    <div class="absolute -top-3 left-6 sm:left-8 px-3 py-0.5 rounded text-[11px] font-bold tracking-wide uppercase bg-[#16A34A] text-white shadow-sm">
+    <div class="absolute -top-3 left-6 sm:left-8 px-3 py-0.5 rounded text-[11px] font-bold tracking-wide uppercase bg-[#EA580C] text-white shadow-sm">
       Core Practice
     </div>
   )}
@@ -62,7 +62,7 @@ const mailtoUrl = `mailto:rkmvedant@gmail.com?cc=rajeshbhagia500@gmail.com&subje
       <ul class="space-y-2.5 text-sm text-slate-800">
         {deliverables.map(item => (
           <li class="flex items-start gap-2.5">
-            <svg class="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            <svg class="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
             <span>{item}</span>
           </li>
         ))}
@@ -77,7 +77,7 @@ const mailtoUrl = `mailto:rkmvedant@gmail.com?cc=rajeshbhagia500@gmail.com&subje
       class={`flex-1 py-3 px-4 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors ${
         badgeType === "roadmap"
           ? 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300'
-          : 'bg-[#16A34A] hover:bg-[#15803D] text-white shadow-sm'
+          : 'bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-sm'
       }`}
       title="Direct Mail to rkmvedant@gmail.com"
     >
