@@ -9,22 +9,28 @@ interface Props {
 
 const {
   show = true,
-  badge = "FREE ADVISORY",
-  message = "ISO 27001, ISO 42001, SOC 2 & Cyber GRC Audits • India & Global",
-  linkText = "Book a Free Consultation →",
-  linkHref = "/#book-meeting"
+  badge = "CYBER ALERT",
+  message = "Maharashtra Bank server was hacked and ₹92 crores stolen. Microsoft had to face 5 times cyberattack and recently their Azure cloud server went down. Want to be ahead of the crowd and stay safe? Every person should be trained in cybersecurity to protect themselves and their organization.",
+  linkText = "Explore Training →",
+  linkHref = "/training"
 } = Astro.props;
 ---
 
 {show && (
-  <div class="bg-[#041133] text-white text-xs py-2 px-4 border-b border-[#F97316]/35">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 text-center">
-      <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase bg-[#0A2563] text-amber-300 border border-[#F97316]/50">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#F97316] animate-pulse"></span>
+  <div class="bg-[#041133] text-white text-xs py-2.5 px-4 border-b border-[#F97316]/60">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2 text-center sm:text-left">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase bg-[#EA580C] text-white shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
         {badge}
       </span>
-      <span class="hidden sm:inline text-slate-200">{message}</span>
-      <a href={linkHref} data-cta="top_banner_book" class="font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-2 ml-1 transition-colors">
+      <span class="text-slate-100 text-[11px] sm:text-xs leading-snug">
+        {message}
+      </span>
+      <a
+        href={linkHref}
+        data-cta="top_banner_training"
+        class="font-bold text-amber-300 hover:text-white underline underline-offset-2 shrink-0 whitespace-nowrap transition-colors"
+      >
         {linkText}
       </a>
     </div>
