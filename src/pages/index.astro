@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import NextTargetChallenge from '../components/NextTargetChallenge.astro';
 import BookMeetingSection from '../components/BookMeetingSection.astro';
+import ZoomGroupBanner from '../components/ZoomGroupBanner.astro';
 import { PRODUCTS } from '../lib/products-data';
 import { getCollection } from 'astro:content';
 
@@ -162,6 +163,13 @@ const jsonLdFaq = {
           </p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1C: Free Zoom Session & WhatsApp Business Group C.SY(1) -->
+  <section class="py-6 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ZoomGroupBanner />
     </div>
   </section>
 

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
+import ZoomGroupBanner from '../../components/ZoomGroupBanner.astro';
 import { getCollection } from 'astro:content';
 
 const allPosts = await getCollection('blog');
@@ -74,27 +75,8 @@ const filterTabs = [
     </div>
 
     <!-- Free Live Zoom Session Announcement Banner -->
-    <div class="mb-8 rounded-2xl bg-gradient-to-r from-[#041133] via-[#071A4A] to-[#0A2563] text-white p-5 sm:p-6 border-l-4 border-[#F97316] shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div>
-        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-[#EA580C] text-white text-[10px] font-mono font-bold uppercase tracking-wider mb-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-          Free Live Zoom Session • Coming Soon
-        </div>
-        <h2 class="text-lg sm:text-xl font-black text-white leading-snug">
-          Free Cybersecurity Awareness Session for All Indians — On Zoom
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-200 mt-1">
-          Learn practical defense against UPI scams, digital arrest calls, WhatsApp hijacking, deepfakes, and workplace cyberattacks. For updates: <strong class="text-amber-300 font-mono">rkmvedant@gmail.com</strong> | <strong class="text-amber-300 font-mono">9371650121</strong>
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-2.5 shrink-0">
-        <a href="/training" class="px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold transition-colors">
-          Explore Training →
-        </a>
-        <a href="/contact" class="px-4 py-2.5 rounded-xl bg-[#0047AB] hover:bg-[#00398F] text-white text-xs font-bold transition-colors">
-          Notify Me / Contact
-        </a>
-      </div>
+    <div class="mb-8">
+      <ZoomGroupBanner />
     </div>
 
     <!-- Filter & Search Toolbar -->

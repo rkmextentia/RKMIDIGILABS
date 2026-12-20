@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ZoomGroupBanner from '../../components/ZoomGroupBanner.astro';
 import { TRAINING_COURSES, TRAINING_CONTACT } from '../../lib/training-data';
 ---
 
@@ -51,25 +52,8 @@ import { TRAINING_COURSES, TRAINING_CONTACT } from '../../lib/training-data';
   <section class="py-14 bg-slate-50 min-h-screen">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Free Live Zoom Session Coming Soon Announcement -->
-      <div class="mb-8 rounded-2xl bg-gradient-to-r from-[#041133] via-[#071A4A] to-[#0A2563] text-white p-5 sm:p-6 border-l-4 border-[#F97316] shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#EA580C] text-white text-[10px] font-mono font-bold uppercase mb-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
-            Free Live Session on Zoom • Coming Soon
-          </span>
-          <h2 class="text-lg sm:text-xl font-black text-white">
-            Free Cybersecurity Awareness Session for Every Indian Citizen &amp; Professional
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-200 mt-1">
-            Practical protection against digital arrest scams, UPI/OTP fraud, banking breaches, and cloud outages. Contact us to receive the upcoming Zoom date and link.
-          </p>
-        </div>
-        <a
-          href="/contact"
-          class="px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold shrink-0 transition-colors text-center"
-        >
-          Contact for Zoom Details →
-        </a>
+      <div class="mb-8">
+        <ZoomGroupBanner />
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {TRAINING_COURSES.map((course, idx) => (

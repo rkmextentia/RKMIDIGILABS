@@ -1,0 +1,51 @@
+---
+// Reusable announcement card for Free Live Zoom Cybersecurity Session + WhatsApp Business Group C.SY(1)
+const groupName = 'C.SY(1)';
+const waNumber = '8421801742';
+const waHref = `https://wa.me/91${waNumber}?text=${encodeURIComponent(
+  `Hello RKMIDIGILABS, please add me to the WhatsApp Business group ${groupName} (limited to 20 people) for the Free Live Cybersecurity Awareness Session on Zoom.`
+)}`;
+---
+
+<div class="rounded-2xl bg-gradient-to-r from-[#041133] via-[#071A4A] to-[#0A2563] text-white p-5 sm:p-6 border border-[#F97316]/60 border-l-4 border-l-[#F97316] shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+  <div class="space-y-2 max-w-3xl">
+    <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-wider">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#EA580C] text-white">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-200 animate-pulse"></span>
+        Free Live Zoom Session • Coming Soon
+      </span>
+      <span class="px-2.5 py-0.5 rounded bg-[#0047AB] text-white border border-blue-400/40">
+        WhatsApp Business Group: {groupName}
+      </span>
+      <span class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/50">
+        Limit: Up to 20 People Only
+      </span>
+    </div>
+
+    <h2 class="text-lg sm:text-xl font-black text-white leading-snug">
+      Join WhatsApp Business Group <span class="text-amber-300">{groupName}</span> for the Free Cybersecurity Zoom Session
+    </h2>
+    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+      Reserve your spot for practical protection against digital arrest scams, UPI/OTP fraud, banking breaches, and cloud outages. Strictly limited to <strong>20 participants</strong> in batch <strong>{groupName}</strong> on WhatsApp Business number <strong class="text-amber-300 font-mono">{waNumber}</strong>.
+    </p>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+    <a
+      href={waHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-cta="zoom_group_csy1_whatsapp"
+      class="px-5 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs sm:text-sm font-bold shadow-md transition-colors text-center"
+    >
+      Join {groupName} on WhatsApp ({waNumber}) →
+    </a>
+    <a
+      href="/contact"
+      data-cta="zoom_group_csy1_contact"
+      class="px-4 py-3 rounded-xl bg-[#0047AB] hover:bg-[#00398F] text-white text-xs font-bold transition-colors text-center"
+    >
+      Contact Page
+    </a>
+  </div>
+</div>
