@@ -270,34 +270,13 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
           </div>
         </div>
 
-        <!-- 5. Training -->
-        <div class="relative group">
-          <a
-            href="/training"
-            class={`px-2.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors inline-flex items-center gap-1 ${isTrainingActive ? 'text-white bg-blue-600/25 border border-sky-400/30' : 'text-slate-200 hover:text-white hover:bg-[#0f1f3a]'}`}
-          >
-            <span>Training</span>
-            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-400 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </a>
-          <div class="absolute right-0 top-full pt-2 w-80 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-50">
-            <div class="bg-[#071A4A] border border-blue-900/70 rounded-xl shadow-2xl p-2 space-y-1 max-h-[78vh] overflow-y-auto">
-              {trainingLinks.map(link => (
-                <a href={link.href} class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-[#132645] transition-colors group/item">
-                  <div class="p-1 rounded-md bg-[#041133] border border-[#F97316]/35 shrink-0" set:html={link.icon}></div>
-                  <div>
-                    <div class="text-xs font-bold text-white group-hover/item:text-amber-300 transition-colors">{link.name}</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">{link.desc}</div>
-                  </div>
-                </a>
-              ))}
-              <div class="mt-2 pt-2 px-2.5 pb-1 border-t border-blue-900/70 text-[10px] font-mono text-slate-200 space-y-0.5">
-                <div class="text-amber-300 font-bold uppercase">For More Details</div>
-                <div>Email: <a href={`mailto:${TRAINING_CONTACT.email}`} class="text-white hover:text-amber-300 underline">{TRAINING_CONTACT.email}</a></div>
-                <div>Mobile: <a href={TRAINING_CONTACT.telHref} class="text-white hover:text-amber-300 underline">{TRAINING_CONTACT.mobile}</a></div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <!-- 5. Training (Direct link, no dropdown subsections) -->
+        <a
+          href="/training"
+          class={`px-2.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${isTrainingActive ? 'text-white bg-blue-600/25 border border-sky-400/30' : 'text-slate-200 hover:text-white hover:bg-[#0f1f3a]'}`}
+        >
+          Training
+        </a>
 
         <!-- 6. About -->
         <a
@@ -383,7 +362,7 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
       <a href="/frameworks" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">AI Governance &amp; AIGP</a>
       <a href="/products" class="block px-3 py-2 rounded-lg text-amber-300 font-bold hover:text-white hover:bg-[#132645]">Products (5 Launched Tools)</a>
       <a href="/telemetry" class="block px-3 py-2 rounded-lg text-sky-300 hover:text-white hover:bg-[#132645]">Telemetry &amp; Core Computations</a>
-      <a href="/training" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Training (9 Courses)</a>
+      <a href="/training" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Training</a>
       <a href="/about" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">About</a>
       <a href="/contact" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Contact</a>
     </div>
