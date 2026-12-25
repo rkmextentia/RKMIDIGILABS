@@ -5,7 +5,7 @@ const currentPath = Astro.url.pathname;
 
 const cyberGrcLinks = [
   {
-    name: "Cybersecurity & GRC Services",
+    name: "What We Do",
     href: "/services",
     desc: "ISO 27001, SOC 2, VAPT & Enterprise Risk",
     icon: `<svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>`
@@ -173,29 +173,13 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
           Home
         </a>
 
-        <!-- 2. Cybersecurity & GRC -->
-        <div class="relative group">
-          <a
-            href="/services"
-            class={`px-2.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors inline-flex items-center gap-1 ${isCyberActive ? 'text-white bg-blue-600/25 border border-sky-400/30' : 'text-slate-200 hover:text-white hover:bg-[#0f1f3a]'}`}
-          >
-            <span>Cybersecurity &amp; GRC</span>
-            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-400 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </a>
-          <div class="absolute left-0 top-full pt-2 w-72 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-50">
-            <div class="bg-[#071A4A] border border-blue-900/70 rounded-xl shadow-2xl p-2 space-y-1">
-              {cyberGrcLinks.map(link => (
-                <a href={link.href} class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#132645] transition-colors group/item">
-                  <div class="p-1.5 rounded-md bg-[#041133] border border-slate-800 shrink-0" set:html={link.icon}></div>
-                  <div>
-                    <div class="text-xs font-bold text-white group-hover/item:text-sky-400 transition-colors">{link.name}</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">{link.desc}</div>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
+        <!-- 2. What We Do -->
+        <a
+          href="/services"
+          class={`px-2.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${isCyberActive ? 'text-white bg-blue-600/25 border border-sky-400/30' : 'text-slate-200 hover:text-white hover:bg-[#0f1f3a]'}`}
+        >
+          What We Do
+        </a>
 
         <!-- 3. AI Governance & AIGP -->
         <div class="relative group">
@@ -368,7 +352,7 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
 
     <div class="space-y-1 text-sm font-semibold">
       <a href="/" class="block px-3 py-2 rounded-lg text-white hover:bg-[#132645]">Home</a>
-      <a href="/services" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Cybersecurity &amp; GRC</a>
+      <a href="/services" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">What We Do</a>
       <a href="/frameworks" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">AI Governance &amp; AIGP</a>
       <a href="/products" class="block px-3 py-2 rounded-lg text-amber-300 font-bold hover:text-white hover:bg-[#132645]">Products (5 Launched Tools)</a>
       <a href="/telemetry" class="block px-3 py-2 rounded-lg text-sky-300 hover:text-white hover:bg-[#132645]">Telemetry &amp; Core Computations</a>
@@ -416,7 +400,7 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs" id="quick-links-grid">
           <a href="/services" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
-            <span class="font-bold">Cybersecurity &amp; GRC</span>
+            <span class="font-bold">What We Do</span>
             <span class="text-sky-400 text-[10px] font-mono">/services</span>
           </a>
           <a href="/frameworks" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
@@ -504,7 +488,7 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
     { name: "AIGP Tool & AI Governance Cloud", href: "/products/aigp-tool", tags: "aigp tool ai governance iso 42001 eu ai act fria shap bias risk heatmap" },
     { name: "SOC Tool & Telemetry Lab", href: "/products/soc-tool", tags: "soc tool virtual cyber soc siem ebpf xdp cryptojacking aitm soc 2" },
     { name: "RPA GRC Automation Tool", href: "/products/rpa-grc-tool", tags: "rpa grc tool automation evidence hash csv export regalnova fastapi" },
-    { name: "Cybersecurity & GRC Services", href: "/services", tags: "cybersecurity services consulting iso 27001 soc 2 vapt penetration testing audit" },
+    { name: "What We Do — Trainings, Mission & Vision", href: "/services", tags: "what we do trainings mission vision leadership rkmidigilabs" },
     { name: "AI Governance & Regulatory Frameworks", href: "/frameworks", tags: "iso 42001 eu ai act nist ai rmf ai governance consulting" },
     { name: "Telemetry & Core Computations", href: "/telemetry", tags: "vectron 3d lock virtual cyber lab simulator threat matrix audit" },
     { name: "Training & AIGP Certification Courses", href: "/courses", tags: "aigp training siem training servicenow grc courses academy" },
