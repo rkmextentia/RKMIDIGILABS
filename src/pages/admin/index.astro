@@ -60,16 +60,6 @@ const staticPosts = staticCollection.map(p => ({
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5">
-        <!-- Live Studio Status Badge -->
-        <div 
-          id="system-mode-badge"
-          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-2xs"
-          title="Studio Connected & Live"
-        >
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span id="system-mode-text">Studio Live & Synced</span>
-        </div>
-
         <a 
           href="/" 
           target="_blank" 
@@ -112,48 +102,6 @@ const staticPosts = staticCollection.map(p => ({
           class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0A2563] hover:bg-[#163F93] text-white border border-[#0A2563] shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
         >
           <span>Blog</span>
-        </button>
-
-        <button 
-          type="button" 
-          id="social-settings-btn" 
-          class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 shadow-sm transition-colors flex items-center gap-1.5"
-          title="Manage Social Media Accounts & Webhooks"
-        >
-          <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-          <span class="hidden sm:inline">Social Accounts</span>
-        </button>
-
-        <!-- Inquiries Button -->
-        <button 
-          type="button" 
-          id="inquiries-btn" 
-          class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 shadow-sm transition-colors flex items-center gap-1.5"
-          title="View Client Service Inquiries delivered to rkmvedant@gmail.com"
-        >
-          <svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          <span class="hidden sm:inline">Inquiries</span>
-          <span id="inquiries-count-badge" class="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-amber-200 text-amber-900 font-black">0</span>
-        </button>
-
-        <a 
-          href="/admin/new" 
-          class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-sm transition-all flex items-center gap-1.5"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-          <span>+ New Post</span>
-        </a>
-
-        <!-- Profile Button -->
-        <button 
-          type="button" 
-          id="profile-btn" 
-          class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-slate-50 border border-slate-300 shadow-sm transition-colors flex items-center gap-1.5 text-slate-800"
-          title="View Administrator Profile & Organization Details"
-        >
-          <span class="w-5 h-5 rounded-full bg-[#0A2563] text-white flex items-center justify-center text-[10px] font-black">RK</span>
-          <span class="hidden md:inline">Profile</span>
-          <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </button>
 
         <!-- Logout Button -->
