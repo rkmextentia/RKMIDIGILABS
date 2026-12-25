@@ -4,7 +4,7 @@ import type { APIContext } from 'astro';
 export async function GET(context: APIContext) {
   const posts = (await getCollection('blog')).filter(p => p.data.published !== false);
   const baseUrl = 'https://rkmidigilabs.vercel.app';
-  const currentDate = '2026-12-19';
+  const currentDate = new Date().toISOString().split('T')[0];
 
   const staticPages = [
     '/',
@@ -57,7 +57,7 @@ export async function GET(context: APIContext) {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 ${allUrls.map(url => `  <url>
     <loc>${baseUrl}${url}</loc>
-    <lastmod>${currentDate}</lastmod>
+    <lastmod>${url.startsWith('/blog/') ? (posts.find(p => `/blog/${p.slug}` === url)?.data.date.toISOString().split('T')[0] || currentDate) : currentDate}</lastmod>
     <changefreq>${url === '/' || url.startsWith('/products') || url.startsWith('/grc-audit-report') || url.startsWith('/threat-research') || url.startsWith('/courses') ? 'daily' : 'weekly'}</changefreq>
     <priority>${url === '/' ? '1.0' : url.startsWith('/products') || url.startsWith('/grc-audit-report') || url.startsWith('/threat-research') || url.startsWith('/courses') || url.startsWith('/services') ? '0.95' : url.startsWith('/specialised') || url.startsWith('/corporate') || url.startsWith('/case-studies') || url.startsWith('/certifications') ? '0.9' : url.startsWith('/blog/') ? '0.85' : '0.8'}</priority>
   </url>`).join('\n')}
