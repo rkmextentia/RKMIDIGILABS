@@ -181,30 +181,6 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
           What We Do
         </a>
 
-        <!-- 3. AI Governance & AIGP -->
-        <div class="relative group">
-          <a
-            href="/frameworks"
-            class={`px-2.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors inline-flex items-center gap-1 ${isAiGovActive ? 'text-white bg-blue-600/25 border border-sky-400/30' : 'text-slate-200 hover:text-white hover:bg-[#0f1f3a]'}`}
-          >
-            <span>AI Governance &amp; AIGP</span>
-            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-400 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </a>
-          <div class="absolute left-0 top-full pt-2 w-72 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-50">
-            <div class="bg-[#071A4A] border border-blue-900/70 rounded-xl shadow-2xl p-2 space-y-1">
-              {aiGovLinks.map(link => (
-                <a href={link.href} class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#132645] transition-colors group/item">
-                  <div class="p-1.5 rounded-md bg-[#041133] border border-slate-800 shrink-0" set:html={link.icon}></div>
-                  <div>
-                    <div class="text-xs font-bold text-white group-hover/item:text-sky-400 transition-colors">{link.name}</div>
-                    <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">{link.desc}</div>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-
         <!-- Products Dropdown -->
         <div class="relative group">
           <a
@@ -345,7 +321,6 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
     <div class="space-y-1 text-sm font-semibold">
       <a href="/" class="block px-3 py-2 rounded-lg text-white hover:bg-[#132645]">Home</a>
       <a href="/services" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">What We Do</a>
-      <a href="/frameworks" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">AI Governance &amp; AIGP</a>
       <a href="/products" class="block px-3 py-2 rounded-lg text-amber-300 font-bold hover:text-white hover:bg-[#132645]">Products (5 Launched Tools)</a>
       <a href="/telemetry" class="block px-3 py-2 rounded-lg text-sky-300 hover:text-white hover:bg-[#132645]">Telemetry &amp; Core Computations</a>
       <a href="/training" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Training</a>
@@ -393,10 +368,6 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
           <a href="/services" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
             <span class="font-bold">What We Do</span>
             <span class="text-sky-400 text-[10px] font-mono">/services</span>
-          </a>
-          <a href="/frameworks" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
-            <span class="font-bold">AI Governance &amp; ISO 42001</span>
-            <span class="text-sky-400 text-[10px] font-mono">/frameworks</span>
           </a>
           <a href="/telemetry" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
             <span class="font-bold">Telemetry &amp; Core Computations</span>
@@ -476,7 +447,6 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
     { name: "SOC Tool & Telemetry Lab", href: "/products/soc-tool", tags: "soc tool virtual cyber soc siem ebpf xdp cryptojacking aitm soc 2" },
     { name: "RPA GRC Automation Tool", href: "/products/rpa-grc-tool", tags: "rpa grc tool automation evidence hash csv export regalnova fastapi" },
     { name: "What We Do — Trainings, Mission & Vision", href: "/services", tags: "what we do trainings mission vision leadership rkmidigilabs" },
-    { name: "AI Governance & Regulatory Frameworks", href: "/frameworks", tags: "iso 42001 eu ai act nist ai rmf ai governance consulting" },
     { name: "Telemetry & Core Computations", href: "/telemetry", tags: "vectron 3d lock virtual cyber lab simulator threat matrix audit" },
     { name: "Training & AIGP Certification Courses", href: "/courses", tags: "aigp training siem training servicenow grc courses academy" },
     { name: "Corporate Cybersecurity Training", href: "/corporate-training", tags: "corporate training security awareness executive workshops" },
