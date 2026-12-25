@@ -1,118 +1,59 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import NextTargetChallenge from '../components/NextTargetChallenge.astro';
 import BookMeetingSection from '../components/BookMeetingSection.astro';
 import ZoomGroupBanner from '../components/ZoomGroupBanner.astro';
+import { TRAINING_COURSES } from '../lib/training-data';
 import { PRODUCTS } from '../lib/products-data';
 import { getCollection } from 'astro:content';
 
-const allPosts = (await getCollection('blog')).filter(p => p.data.published !== false);
-const sortedPosts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-const recentPosts = sortedPosts.slice(0, 3);
+const recentPosts = (await getCollection('blog'))
+  .filter((p) => p.data.published !== false)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
 
-const pillars = [
-  { label: 'FRAMEWORKS', value: 'ISO 42001 & 27001', note: 'AI & Information Security Management' },
-  { label: 'ASSURANCE', value: 'SOC 2 & NIST RMF', note: 'Continuous Controls & Risk Readiness' },
-  { label: 'PLATFORMS', value: '5 In-House Tools', note: 'Whiteboard, RMF, AIGP, SOC & RPA GRC' },
-  { label: 'DELIVERY', value: 'NDA-First Advisory', note: 'Direct Lead Oversight • IST / EST' },
-];
-
-const expertiseCards = [
+const trainingCaseStudies = [
   {
-    eyebrow: 'CYBER DEFENSE',
-    title: 'Cybersecurity Consulting',
-    description: 'End-to-end cloud security, network defense, ethical hacking, penetration testing, and vulnerability assessment aligned to business risk.',
-    href: '/services#capabilities-matrix',
-  },
-  {
-    eyebrow: 'ASSURANCE & AUDIT',
-    title: 'GRC, ISO 27001 & SOC 2',
-    description: 'Practical gap-to-audit execution for ISO 27001, SOC 2 Type II, third-party risk management (TPRM), and DPDP Act 2023 readiness.',
-    href: '/grc-audit-report',
-  },
-  {
-    eyebrow: 'RESPONSIBLE AI',
-    title: 'AI Governance & ISO 42001',
-    description: 'Structured AI Management Systems (AIMS), EU AI Act Annex III readiness, Fundamental Rights Impact Assessments, and NIST AI RMF controls.',
-    href: '/frameworks#iso-42001',
-  },
-  {
-    eyebrow: '24/7 SECOPS',
-    title: 'SOC Services & Cyber Lab',
-    description: 'Incident response readiness, SIEM use-case design, and interactive attack-defense simulations in our Virtual Cyber-SOC Lab.',
-    href: '/telemetry#virtual-cybersecurity-app',
-  },
-  {
-    eyebrow: 'ENTERPRISE UPSKILLING',
-    title: 'Focused Training Programs',
-    description: 'Nine active cohorts spanning Cybersecurity, SOC, ServiceNow GRC, RMF, AIGP, CISSP, CISM, SAP PP, and Odoo ERP Training.',
+    index: '01',
+    track: 'CYBERSECURITY & SOC TRAINING',
+    title: 'Enterprise Cybersecurity, SOC Operations & Incident Response Readiness',
+    summary: 'Applied project covering phishing defense, SIEM log correlation, alert triage, and incident escalation aligned directly with our Cybersecurity Training and SOC Training cohorts.',
     href: '/training',
   },
   {
-    eyebrow: 'RISK INTELLIGENCE',
-    title: 'Telemetry & Threat Research',
-    description: 'Quantitative risk telemetry, ransomware and cryptojacking exposure reviews, and India-focused cyber threat research dispatches.',
-    href: '/telemetry',
-  },
-];
-
-const featuredCaseStudy = {
-  sector: 'CYBERSECURITY & SOC TRAINING',
-  region: 'HANDS-ON LAB PROGRAM',
-  tag: 'TRAINING CASE STUDY',
-  title: 'Enterprise Cybersecurity, SOC Operations & Incident Response Readiness',
-  summary: 'Practical applied project covering SIEM log monitoring, alert triage workflows, phishing defense, and structured incident escalation aligned directly with our Cybersecurity Training and SOC Training tracks.',
-  highlights: [
-    'Phishing, ransomware & credential-hijack simulation exercises',
-    'SOC alert triage, SIEM correlation & escalation playbooks',
-    'Role-based defense checklists for employees and IT analysts',
-  ],
-  href: '/training',
-};
-
-const caseStudies = [
-  {
-    sector: 'SERVICENOW GRC & RMF',
-    region: 'COMPLIANCE & RISK',
+    index: '02',
+    track: 'SERVICENOW GRC & RMF',
     title: 'ServiceNow GRC & NIST RMF Control Implementation',
-    summary: 'End-to-end applied project mapping organizational policies, risk registers, and all 7 NIST SP 800-37 RMF steps from Prepare and Categorize through Continuous Monitoring.',
-    outcome: 'ServiceNow GRC • RMF',
+    summary: 'Structured implementation walking through policy workflows, risk registers, and all 7 NIST SP 800-37 RMF steps from Prepare and Categorize through Continuous Monitoring.',
     href: '/training',
   },
   {
-    sector: 'AIGP, CISSP & CISM',
-    region: 'GOVERNANCE & LEADERSHIP',
+    index: '03',
+    track: 'AIGP, CISSP & CISM',
     title: 'AI Governance & Security Leadership Certification Blueprint',
-    summary: 'Structured project aligning AI risk assessments with the IAPP AIGP body of knowledge alongside CISSP security domains and CISM governance management practices.',
-    outcome: 'AIGP • CISSP • CISM',
+    summary: 'Role-based leadership project aligning AI risk assessments with the IAPP AIGP body of knowledge alongside CISSP domains and CISM governance management.',
     href: '/training',
   },
   {
-    sector: 'SAP PP & ODOO ERP',
-    region: 'ERP & MANUFACTURING',
+    index: '04',
+    track: 'SAP PP & ODOO ERP',
     title: 'SAP PP Production Planning & Odoo ERP Workflow Implementation',
-    summary: 'Hands-on configuration project covering SAP PP master data, BOMs, MRP runs, and production orders alongside Odoo ERP CRM, Sales, Purchase, Inventory, and Accounting flows.',
-    outcome: 'SAP PP Training • Odoo ERP Training',
+    summary: 'Hands-on configuration covering SAP PP master data, BOMs, MRP runs, and production orders plus Odoo ERP CRM, Sales, Purchase, Inventory, and Accounting flows.',
     href: '/training',
   },
 ];
 
 const faqs = [
   {
-    question: "How quickly can RKMIDIGILABS start an ISO 27001, ISO 42001, or SOC 2 engagement?",
-    answer: "Advisory onboarding begins with a 30–45 minute consultation with Principal Lead Rajesh Kishinchand Bhagia, followed by a tailored gap-remediation roadmap within 5 business days."
+    question: "Which training programs are currently active at RKMIDIGILABS?",
+    answer: "We actively offer nine focused tracks: Cybersecurity Training, SOC Training, ServiceNow GRC, RMF, AIGP, CISSP, CISM, SAP PP Training, and Odoo ERP Training. Visit /training for details."
   },
   {
-    question: "What does the Free Cyber Risk Assessment include?",
-    answer: "Our initial assessment reviews your cloud, IAM/AiTM, cryptojacking exposure, AI model governance controls, and compliance gaps across ISO 27001, ISO 42001, and SOC 2."
+    question: "How do I start with ₹0 preview access or join the free session?",
+    answer: "Starter previews and our upcoming live Zoom orientation start at ₹0. You can also explore verified course videos on /videos or contact us directly for cohort schedules."
   },
   {
-    question: "Do you offer Corporate Cybersecurity, AIGP, and ServiceNow GRC Training for Indian & global teams?",
-    answer: "Yes. We deliver executive briefings, AIGP preparation, SIEM training, and customized corporate security awareness workshops across IST and EST timezones."
-  },
-  {
-    question: "How can I reach RKMIDIGILABS directly?",
-    answer: "Email rkmvedant@gmail.com, call or WhatsApp +91 8421801742, or book a consultation slot directly in the calendar below."
+    question: "How can I reach RKMIDIGILABS for training or consulting?",
+    answer: "Email rkmvedant@gmail.com, call or WhatsApp +91 8421801742, or book a consultation directly in the calendar below."
   }
 ];
 
@@ -132,284 +73,218 @@ const jsonLdFaq = {
 ---
 
 <BaseLayout
-  title="RKMIDIGILABS — Cybersecurity, AI Governance & GRC Consulting"
-  description="Your Business. Your Data. Your Security. Our Expertise. Enterprise Cybersecurity, AI Governance, ISO 42001, ISO 27001, SOC 2 & Corporate Training."
+  title="RKMIDIGILABS — Cybersecurity, GRC, AI Governance & ERP Training"
+  description="Practical enterprise training and advisory in Cybersecurity, SOC, ServiceNow GRC, RMF, AIGP, CISSP, CISM, SAP PP & Odoo ERP."
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLdFaq)} />
 
-  <!-- Instant Pre-paint Script for deleted/drafted posts -->
-  <script is:inline>
-    (function() {
-      try {
-        var deleted = JSON.parse(localStorage.getItem('rkmidigi_deleted_posts') || '[]');
-        var toggles = JSON.parse(localStorage.getItem('rkmidigi_post_toggles') || '{}');
-        var css = '';
-        if (Array.isArray(deleted)) {
-          deleted.forEach(function(s) { css += '[data-slug="' + s + '"] { display: none !important; }\n'; });
-        }
-        Object.keys(toggles).forEach(function(s) {
-          if (toggles[s] === false) css += '[data-slug="' + s + '"] { display: none !important; }\n';
-        });
-        if (css) {
-          var el = document.createElement('style');
-          el.setAttribute('data-rkmidigi-suppress-home', 'true');
-          el.innerHTML = css;
-          document.head.appendChild(el);
-        }
-      } catch(e) {}
-    })();
-  </script>
+  <!-- BAND 1: THOUGHTWORKS-INSPIRED FULL-BLEED PHOTOGRAPHIC HERO -->
+  <section class="relative w-full min-h-[540px] sm:min-h-[600px] lg:min-h-[650px] flex items-center overflow-hidden bg-[#041133]">
+    <!-- Full-bleed RKMIDIGILABS Training Photograph -->
+    <img
+      src="/images/hero-rkmidigilabs-training.jpg"
+      alt="RKMIDIGILABS practical cybersecurity, GRC and enterprise training workshop"
+      width="1600"
+      height="900"
+      loading="eager"
+      decoding="async"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
 
-  <!-- BAND 1: COGNIZANT-STYLE EXECUTIVE HERO (Homepage Only) -->
-  <section class="relative overflow-hidden bg-[#000B38] text-white border-b border-[#163F93]">
-    <!-- Subtle architectural grid & ambient radial light -->
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_24%,rgba(0,71,171,0.55),transparent_52%),radial-gradient(circle_at_12%_85%,rgba(234,88,12,0.22),transparent_48%)]"></div>
-    <div class="pointer-events-none absolute inset-0 opacity-[0.06]" style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 64px 64px;"></div>
+    <!-- Clean Editorial Scrim for Crisp Text Contrast (Thoughtworks style) -->
+    <div
+      class="absolute inset-0"
+      style="background: linear-gradient(90deg, rgba(4,17,51,0.95) 0%, rgba(4,17,51,0.84) 44%, rgba(4,17,51,0.34) 76%, rgba(4,17,51,0.18) 100%);"
+    ></div>
+    <!-- Subtle bottom vignette -->
+    <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#041133]/85 to-transparent"></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Left Headline -->
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#FFB300] mb-5">
-            <span class="w-6 h-[2px] bg-[#F97316]"></span>
-            Consult. Train. Educate.
-          </div>
+    <!-- Hero Typography Overlay -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16 lg:py-24">
+      <div class="max-w-2xl">
+        <div class="w-12 h-1 bg-[#EA580C] mb-6"></div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.06] text-white">
-            Intuition engineered<br />
-            for <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] via-[#60A5FA] to-[#FFB300]">Cyber Resilience</span><br />
-            &amp; AI Governance
-          </h1>
+        <p class="text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#FFB300] mb-4">
+          RKMIDIGILABS Training • Consult. Train. Educate.
+        </p>
 
-          <p class="mt-6 text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl font-normal">
-            Your Business. Your Data. Your Security. Our Expertise. RKMIDIGILABS helps enterprises in India and globally operationalize Cybersecurity, ISO 27001, ISO 42001, SOC 2, and role-based team training.
-          </p>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.05]">
+          Build real cyber &amp; enterprise readiness
+        </h1>
 
-          <div class="mt-8 flex flex-wrap items-center gap-3.5">
-            <a
-              href="/#book-meeting"
-              data-cta="hero_book_consultation"
-              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold transition-all shadow-lg"
-            >
-              <span>Book a Consultation</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <a
-              href="#case-studies-showcase"
-              data-cta="hero_case_studies"
-              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/25 text-sm font-bold transition-all"
-            >
-              <span>Explore Case Studies</span>
-            </a>
-            <a
-              href="/products"
-              data-cta="hero_view_products"
-              class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-bold text-sky-300 hover:text-amber-300 transition-colors"
-            >
-              <span>View 5 Products →</span>
-            </a>
-          </div>
+        <p class="mt-5 text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl font-normal">
+          Hands-on training and practical guidance across Cybersecurity, SOC, ServiceNow GRC, RMF, AIGP, CISSP, CISM, SAP PP, and Odoo ERP.
+        </p>
 
-          <div class="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-slate-300">
-            <a href="mailto:rkmvedant@gmail.com" class="hover:text-[#FFB300] transition-colors">rkmvedant@gmail.com</a>
-            <span class="hidden sm:inline text-white/25">|</span>
-            <a href="tel:+918421801742" class="hover:text-[#FFB300] transition-colors">+91 8421801742</a>
-            <span class="hidden sm:inline text-white/25">|</span>
-            <span>India HQ • Global IST / EST Delivery</span>
-          </div>
-        </div>
-
-        <!-- Right Architectural Highlights Card -->
-        <div class="lg:col-span-5">
-          <div class="rounded-3xl bg-[#041133]/85 backdrop-blur-md border border-white/15 p-6 sm:p-8 shadow-2xl">
-            <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
-              <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-sky-300">
-                Advisory Snapshot
-              </span>
-              <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-emerald-300 font-bold">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                ACTIVE PRACTICE
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {pillars.map((item) => (
-                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#F97316]/60 transition-colors">
-                  <div class="text-[10px] font-mono font-bold tracking-widest text-[#FFB300]">
-                    {item.label}
-                  </div>
-                  <div class="text-base font-black text-white mt-1 leading-snug">
-                    {item.value}
-                  </div>
-                  <div class="text-[11px] text-slate-300 mt-1 leading-relaxed">
-                    {item.note}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
-              <span class="text-slate-300">Direct lead: <strong class="text-white">Rajesh Kishinchand Bhagia</strong></span>
-              <a href="/about" class="text-sky-300 hover:text-amber-300 font-bold shrink-0">About →</a>
-            </div>
-          </div>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="/training"
+            data-cta="hero_explore_training"
+            class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold tracking-wide transition-colors"
+          >
+            <span>Explore Training Programs</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/#book-meeting"
+            data-cta="hero_book_consultation"
+            class="inline-flex items-center gap-2 px-6 py-3.5 bg-transparent hover:bg-white/10 text-white border border-white/60 text-sm font-bold tracking-wide transition-colors"
+          >
+            <span>Book a Consultation</span>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- BAND 2: CRISP WHITE EDITORIAL VALUE STATEMENT (Cognizant-Style Split) -->
-  <section id="who-we-are" class="py-14 lg:py-20 bg-white border-b border-slate-200">
+  <!-- BAND 2: CLEAN EDITORIAL STATEMENT (Generous Whitespace) -->
+  <section class="py-16 lg:py-24 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         <div class="lg:col-span-5">
-          <span class="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#0047AB]">
+          <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#EA580C] mb-3">
             Who We Are
-          </span>
-          <h2 class="mt-3 text-3xl sm:text-4xl font-black tracking-tight text-[#041133] leading-[1.12]">
-            Turning complex security &amp; AI mandates into calm execution.
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-black text-[#041133] tracking-tight leading-[1.12]">
+            Practical expertise, taught clearly.
           </h2>
         </div>
 
-        <div class="lg:col-span-7 space-y-6">
-          <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
-            RKMIDIGILABS is an India-based Cybersecurity, GRC, and AI Governance advisory and training practice serving growing SMEs, fintechs, healthcare innovators, and global SaaS teams. Every engagement is built around honest scope, transparent documentation, and measurable readiness — never fabricated metrics.
+        <div class="lg:col-span-7">
+          <p class="text-lg sm:text-xl text-slate-700 leading-relaxed font-normal">
+            RKMIDIGILABS helps individuals and enterprise teams move from theory to execution — covering modern cybersecurity defense, governance frameworks, AI risk readiness, and core ERP workflows.
           </p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-slate-200">
-            <div class="p-5 border-r border-b border-slate-200">
-              <div class="text-xs font-mono font-bold uppercase text-[#0047AB]">Audit Readiness</div>
-              <div class="text-sm text-slate-700 mt-1.5 leading-relaxed">
-                ISO/IEC 27001, ISO/IEC 42001, SOC 2 Type II, NIST RMF / AI RMF, EU AI Act &amp; DPDP Act 2023.
-              </div>
-            </div>
-            <div class="p-5 border-r border-b border-slate-200">
-              <div class="text-xs font-mono font-bold uppercase text-[#EA580C]">Hands-On Labs &amp; Tools</div>
-              <div class="text-sm text-slate-700 mt-1.5 leading-relaxed">
-                Interactive <a href="/telemetry#virtual-cybersecurity-app" class="text-[#0047AB] font-bold hover:underline">Virtual Cyber-SOC Lab</a> plus <a href="/products" class="text-[#0047AB] font-bold hover:underline">five in-house desktop &amp; GRC platforms</a>.
-              </div>
-            </div>
-            <div class="p-5 border-r border-b border-slate-200">
-              <div class="text-xs font-mono font-bold uppercase text-[#0047AB]">Role-Based Training</div>
-              <div class="text-sm text-slate-700 mt-1.5 leading-relaxed">
-                Starter previews at <strong>₹0</strong> plus focused cohorts in Cybersecurity, SOC, ServiceNow GRC, RMF, AIGP, CISSP, CISM, SAP PP &amp; Odoo ERP.
-              </div>
-            </div>
-            <div class="p-5 border-r border-b border-slate-200">
-              <div class="text-xs font-mono font-bold uppercase text-[#EA580C]">Transparent Governance</div>
-              <div class="text-sm text-slate-700 mt-1.5 leading-relaxed">
-                Clear <a href="/terms" class="text-[#0047AB] hover:underline font-medium">terms of service</a>, <a href="/privacy-policy" class="text-[#0047AB] hover:underline font-medium">DPDP privacy policy</a>, and direct lead contact access.
-              </div>
-            </div>
+          <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-bold">
+            <a href="mailto:rkmvedant@gmail.com" class="text-[#041133] hover:text-[#EA580C] transition-colors">
+              rkmvedant@gmail.com
+            </a>
+            <a href="tel:+918421801742" class="text-[#041133] hover:text-[#EA580C] transition-colors">
+              +91 8421801742
+            </a>
+            <a href="/courses" class="text-[#0047AB] hover:text-[#EA580C] transition-colors">
+              Starter Previews (₹0) →
+            </a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- BAND 3: SIGNATURE CASE STUDIES SHOWCASE (Homepage Only) -->
-  <section id="case-studies-showcase" class="py-16 lg:py-24 bg-[#041133] text-white border-b border-[#163F93] scroll-mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- BAND 3: SPLIT PHOTO + 9 ACTIVE TRAINING TRACKS (Thoughtworks Editorial Split) -->
+  <section class="grid grid-cols-1 lg:grid-cols-12 border-b border-slate-200 bg-slate-50">
+    <!-- Left Full-Height Photo -->
+    <div class="lg:col-span-6 relative min-h-[340px] lg:min-h-[540px] overflow-hidden bg-[#041133]">
+      <img
+        src="/images/cand-tech-team.jpg"
+        alt="Professionals collaborating on cybersecurity and technical lab training"
+        width="1200"
+        height="800"
+        loading="lazy"
+        decoding="async"
+        class="w-full h-full object-cover object-center"
+      />
+    </div>
+
+    <!-- Right Clean Typographic Course Index -->
+    <div class="lg:col-span-6 px-6 sm:px-12 lg:px-16 py-14 lg:py-20 flex flex-col justify-center bg-[#F4F6FA]">
+      <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#0047AB] mb-3">
+        Active Curriculum • 9 Programs
+      </p>
+      <h2 class="text-3xl sm:text-4xl font-black text-[#041133] tracking-tight leading-tight">
+        Focused training built for real roles
+      </h2>
+      <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
+        Every active course is structured around practical implementation — no fluff, no outdated filler.
+      </p>
+
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 border-t border-slate-300">
+        {TRAINING_COURSES.map((course, idx) => (
+          <a
+            href="/training"
+            class="group py-3.5 pr-4 border-b border-slate-300 flex items-center justify-between gap-2 text-sm font-bold text-[#041133] hover:text-[#EA580C] transition-colors"
+          >
+            <span class="flex items-center gap-2.5">
+              <span class="text-[11px] font-mono text-slate-400 group-hover:text-[#EA580C]">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span>{course.name}</span>
+            </span>
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-8">
+        <a
+          href="/training"
+          class="inline-flex items-center gap-2 text-sm font-bold text-[#041133] hover:text-[#EA580C] underline underline-offset-4 transition-colors"
+        >
+          <span>View all 9 training programs &amp; enquire</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 4: TRAINING CASE STUDIES (Strictly Mapped to Our 9 Training Tracks) -->
+  <section id="case-studies-showcase" class="relative overflow-hidden bg-[#041133] text-white py-16 lg:py-24 border-b border-[#163F93]">
+    <!-- Subtle architectural cyber backdrop image -->
+    <img
+      src="/images/cand-cyber.jpg"
+      alt=""
+      width="1600"
+      height="900"
+      loading="lazy"
+      decoding="async"
+      aria-hidden="true"
+      class="absolute inset-0 w-full h-full object-cover opacity-[0.11] pointer-events-none"
+    />
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#FFB300] mb-3">
-            <span class="w-5 h-[2px] bg-[#F97316]"></span>
-            Training Case Studies • 9 Active Courses
-          </div>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-            Applied projects built strictly around what we train
-          </h2>
-          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-            Every case study below maps directly to our active training tracks: Cybersecurity, SOC, ServiceNow GRC, RMF, AIGP, CISSP, CISM, SAP PP, and Odoo ERP.
+          <div class="w-10 h-1 bg-[#EA580C] mb-5"></div>
+          <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#FFB300] mb-2">
+            Training Case Studies
           </p>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+            Applied projects across every track we teach
+          </h2>
         </div>
         <a
           href="/training"
-          data-cta="home_all_case_studies"
-          class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-[#041133] hover:bg-[#FFB300] text-xs font-black tracking-wide transition-colors shrink-0"
+          class="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-[#FFB300] underline underline-offset-4 shrink-0 transition-colors"
         >
-          <span>View All 9 Training Courses</span>
+          <span>Explore Training</span>
           <span aria-hidden="true">→</span>
         </a>
       </div>
 
-      <!-- Featured Lead Case Study (Full Width Editorial Split) -->
-      <a
-        href={featuredCaseStudy.href}
-        data-cta="home_case_study_featured"
-        class="group grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-gradient-to-br from-[#0A2563] via-[#071A4A] to-[#041133] border border-blue-800/80 hover:border-[#F97316] transition-all shadow-2xl mb-8"
-      >
-        <div class="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-between">
-          <div>
-            <div class="flex flex-wrap items-center gap-2.5 text-[10px] font-mono font-bold uppercase tracking-widest mb-4">
-              <span class="px-2.5 py-1 rounded-full bg-[#EA580C]/20 border border-[#F97316]/60 text-[#FFB300]">
-                {featuredCaseStudy.tag}
-              </span>
-              <span class="text-sky-300">{featuredCaseStudy.sector}</span>
-              <span class="text-white/30">•</span>
-              <span class="text-slate-300">{featuredCaseStudy.region}</span>
-            </div>
-
-            <h3 class="text-2xl sm:text-3xl font-black text-white leading-snug group-hover:text-[#FFB300] transition-colors">
-              {featuredCaseStudy.title}
-            </h3>
-
-            <p class="mt-4 text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
-              {featuredCaseStudy.summary}
-            </p>
-          </div>
-
-          <div class="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#FFB300] group-hover:gap-3.5 transition-all">
-            <span>Explore Training Program</span>
-            <span aria-hidden="true">→</span>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 bg-[#041133]/70 border-t lg:border-t-0 lg:border-l border-white/10 p-8 sm:p-10 flex flex-col justify-center">
-          <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-sky-300 mb-4">
-            Key Delivery Components
-          </div>
-          <ul class="space-y-3.5 text-sm text-slate-200">
-            {featuredCaseStudy.highlights.map((h) => (
-              <li class="flex items-start gap-3">
-                <span class="w-5 h-5 rounded-full bg-[#EA580C]/20 border border-[#F97316]/50 text-[#FFB300] flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">
-                  ✓
-                </span>
-                <span class="leading-snug">{h}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </a>
-
-      <!-- 3 Secondary Case Study Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {caseStudies.map((cs, i) => (
+      <!-- Clean Editorial Ruled Rows (Zero Cluttered Boxes) -->
+      <div class="border-t border-white/20">
+        {trainingCaseStudies.map((cs) => (
           <a
             href={cs.href}
-            data-cta={`home_case_study_${i + 2}`}
-            class="group p-6 sm:p-7 rounded-2xl bg-[#071A4A] border border-blue-900/80 hover:border-[#F97316] transition-all flex flex-col justify-between"
+            class="group block py-8 border-b border-white/20 transition-colors hover:bg-white/[0.04] px-2 -mx-2"
           >
-            <div>
-              <div class="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-wider mb-3">
-                <span class="text-[#FFB300] font-bold">{cs.sector}</span>
-                <span class="text-white/30 font-black text-sm">0{i + 2}</span>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start lg:items-center">
+              <div class="lg:col-span-2 text-xs font-mono">
+                <span class="text-[#FFB300] font-bold">{cs.index}</span>
+                <div class="text-[10px] text-sky-300 tracking-wider uppercase mt-1">{cs.track}</div>
               </div>
-              <h3 class="text-lg sm:text-xl font-black text-white leading-snug group-hover:text-[#FFB300] transition-colors">
-                {cs.title}
-              </h3>
-              <p class="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                {cs.summary}
-              </p>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-white/10">
-              <div class="text-[10px] font-mono text-sky-300 uppercase tracking-wider mb-2">
-                {cs.outcome}
+              <div class="lg:col-span-4">
+                <h3 class="text-xl sm:text-2xl font-black text-white leading-snug group-hover:text-[#FFB300] transition-colors">
+                  {cs.title}
+                </h3>
               </div>
-              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-[#FFB300] group-hover:gap-2.5 transition-all">
-                <span>Explore Training</span>
-                <span aria-hidden="true">→</span>
+              <div class="lg:col-span-5">
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  {cs.summary}
+                </p>
+              </div>
+              <div class="lg:col-span-1 flex lg:justify-end text-xl font-bold text-[#FFB300] group-hover:translate-x-1.5 transition-transform">
+                →
               </div>
             </div>
           </a>
@@ -418,98 +293,39 @@ const jsonLdFaq = {
     </div>
   </section>
 
-  <!-- BAND 4: COGNIZANT-STYLE CLEAN EXPERTISE GRID -->
-  <section id="services-overview" class="py-16 lg:py-20 bg-slate-50 border-b border-slate-200 scroll-mt-16">
+  <!-- BAND 5: 5 IN-HOUSE PLATFORMS (Minimal White Strip) -->
+  <section class="py-16 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <span class="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#0047AB]">
-            Core Capabilities
-          </span>
-          <h2 class="mt-2 text-3xl sm:text-4xl font-black text-[#041133] tracking-tight">
-            Services engineered for enterprise scale
+          <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#0047AB] mb-2">
+            Tools &amp; Platforms
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#041133] tracking-tight">
+            Five platforms supporting our practice
           </h2>
         </div>
-        <a
-          href="/services"
-          data-cta="services_explore_all"
-          class="inline-flex items-center gap-2 text-sm font-bold text-[#0047AB] hover:text-[#EA580C] transition-colors shrink-0"
-        >
-          <span>Explore all services</span>
-          <span aria-hidden="true">→</span>
+        <a href="/products" class="text-sm font-bold text-[#041133] hover:text-[#EA580C] underline underline-offset-4">
+          View all 5 products →
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-200 border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
-        {expertiseCards.map((card) => (
-          <a
-            href={card.href}
-            class="group bg-white p-7 flex flex-col justify-between transition-colors hover:bg-[#F8FAFF] border-t-4 border-t-transparent hover:border-t-[#EA580C]"
-          >
-            <div>
-              <div class="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#0047AB] mb-2.5">
-                {card.eyebrow}
-              </div>
-              <h3 class="text-xl font-black text-[#041133] group-hover:text-[#0047AB] transition-colors leading-snug">
-                {card.title}
-              </h3>
-              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-                {card.description}
-              </p>
-            </div>
-            <div class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold text-[#041133] group-hover:text-[#EA580C] group-hover:gap-2.5 transition-all">
-              <span>Learn more</span>
-              <span aria-hidden="true">→</span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- BAND 5: 5-PRODUCT PLATFORM SUITE (Clean Light Editorial Band) -->
-  <section id="launched-products" class="py-14 lg:py-16 bg-white border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <span class="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#EA580C]">
-            In-House Product Suite
-          </span>
-          <h2 class="mt-1.5 text-2xl sm:text-3xl font-black text-[#041133] tracking-tight">
-            Five platforms built from real GRC &amp; security workflows
-          </h2>
-        </div>
-        <a
-          href="/products"
-          data-cta="home_products_all"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#041133] hover:bg-[#0047AB] text-white text-xs font-bold transition-colors shrink-0"
-        >
-          <span>Explore All 5 Products</span>
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-slate-200">
         {PRODUCTS.map((p) => (
           <a
             href={`/products/${p.slug}`}
-            data-cta={`home_product_${p.slug}`}
-            class="group p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-[#0047AB] hover:bg-white transition-all flex flex-col justify-between"
+            class="group p-6 border-r border-b border-slate-200 hover:bg-slate-50 transition-colors flex flex-col justify-between"
           >
             <div>
-              <div class="text-[10px] font-mono font-bold uppercase text-[#0047AB] mb-1.5">
+              <div class="text-[10px] font-mono font-bold uppercase text-[#EA580C] mb-2">
                 {p.category}
               </div>
-              <h3 class="text-sm font-black text-[#041133] group-hover:text-[#EA580C] transition-colors leading-snug">
+              <h3 class="text-base font-black text-[#041133] group-hover:text-[#0047AB] leading-snug">
                 {p.shortName}
               </h3>
-              <p class="mt-2 text-xs text-slate-600 leading-relaxed line-clamp-3">
-                {p.summary}
-              </p>
             </div>
-            <div class="mt-4 pt-2.5 border-t border-slate-200/80 flex items-center justify-between text-[11px] font-bold text-[#041133] group-hover:text-[#0047AB]">
-              <span>View Product</span>
-              <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+            <div class="mt-6 text-xs font-bold text-[#041133] group-hover:text-[#EA580C]">
+              Explore →
             </div>
           </a>
         ))}
@@ -518,83 +334,68 @@ const jsonLdFaq = {
   </section>
 
   <!-- BAND 6: FREE LIVE ZOOM BANNER -->
-  <section class="py-8 bg-slate-50 border-b border-slate-200">
+  <section class="py-10 bg-slate-50 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <ZoomGroupBanner />
     </div>
   </section>
 
-  <!-- BAND 7: INTERACTIVE 60-SECOND CYBERSECURITY CHALLENGE -->
-  <NextTargetChallenge />
-
-  <!-- BAND 8: LATEST INSIGHTS & EXECUTIVE FAQS -->
-  <section id="insights-and-faq" class="py-14 lg:py-20 bg-white border-b border-slate-200 scroll-mt-16">
+  <!-- BAND 7: LATEST INSIGHTS & CONCISE FAQS -->
+  <section class="py-16 lg:py-20 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
-          <span class="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#0047AB]">
-            Latest Thinking
-          </span>
-          <h2 class="mt-1.5 text-2xl sm:text-3xl font-black text-[#041133] tracking-tight">
-            Insights, research &amp; threat advisories
+          <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#EA580C] mb-2">
+            Latest Insights
+          </p>
+          <h2 class="text-3xl font-black text-[#041133] tracking-tight">
+            Articles &amp; threat advisories
           </h2>
         </div>
-        <a href="/blog" class="text-sm font-bold text-[#0047AB] hover:text-[#EA580C] transition-colors">
-          View all articles →
+        <a href="/blog" class="text-sm font-bold text-[#041133] hover:text-[#EA580C] underline underline-offset-4">
+          All articles →
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14" id="home-recent-grid">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
         {recentPosts.map((post) => (
           <a
             href={`/blog/${post.slug}`}
-            data-slug={post.slug}
-            class="home-recent-wrapper group p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-[#0047AB] hover:bg-white transition-all flex flex-col justify-between"
+            class="group border-t-2 border-[#041133] hover:border-[#EA580C] pt-5 flex flex-col justify-between transition-colors"
           >
             <div>
-              <div class="flex items-center gap-2 text-[10px] font-mono text-slate-500 mb-2.5">
-                <span class="font-bold text-[#0047AB] uppercase">{post.data.category}</span>
-                <span>•</span>
-                <span>{post.data.readTime}</span>
+              <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0047AB] mb-2">
+                {post.data.category} • {post.data.readTime}
               </div>
-              <h3 class="text-base sm:text-lg font-black text-[#041133] group-hover:text-[#0047AB] transition-colors leading-snug">
+              <h3 class="text-lg font-black text-[#041133] group-hover:text-[#EA580C] leading-snug transition-colors">
                 {post.data.title}
               </h3>
-              <p class="mt-2.5 text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed">
+              <p class="mt-2.5 text-sm text-slate-600 line-clamp-2 leading-relaxed">
                 {post.data.summary}
               </p>
             </div>
-            <div class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-[#041133] group-hover:text-[#EA580C] transition-colors">
-              <span>Read article</span>
-              <span aria-hidden="true">→</span>
+            <div class="mt-5 text-xs font-bold text-[#041133] group-hover:text-[#EA580C]">
+              Read article →
             </div>
           </a>
         ))}
       </div>
 
-      <!-- Concise FAQs -->
-      <div class="max-w-4xl">
-        <div class="mb-4">
-          <span class="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#0047AB]">Quick Answers</span>
-          <h2 class="text-2xl font-black text-[#041133] tracking-tight mt-1">
-            Frequently Asked Questions
-          </h2>
-        </div>
-
-        <div class="space-y-3">
+      <!-- Minimal FAQs -->
+      <div class="max-w-3xl">
+        <h2 class="text-2xl font-black text-[#041133] tracking-tight mb-4">
+          Quick Questions
+        </h2>
+        <div class="border-t border-slate-200 divide-y divide-slate-200">
           {faqs.map((faq) => (
-            <details class="group bg-slate-50 rounded-xl border border-slate-200 hover:border-[#0047AB] transition-all overflow-hidden">
-              <summary class="flex items-center justify-between p-4 cursor-pointer list-none select-none">
-                <span class="font-bold text-sm text-[#041133] group-open:text-[#0047AB] transition-colors pr-4">
-                  {faq.question}
-                </span>
-                <span class="p-1 rounded-md bg-white border border-slate-200 text-slate-600 group-open:bg-[#0047AB] group-open:text-white transition-all shrink-0">
-                  <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                </span>
+            <details class="group py-4">
+              <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm sm:text-base text-[#041133] group-open:text-[#EA580C]">
+                <span class="pr-4">{faq.question}</span>
+                <span class="text-xl leading-none font-normal transition-transform group-open:rotate-45">+</span>
               </summary>
-              <div class="px-4 pb-4 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-200 pt-3 bg-white">
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
                 {faq.answer}
-              </div>
+              </p>
             </details>
           ))}
         </div>
@@ -602,6 +403,6 @@ const jsonLdFaq = {
     </div>
   </section>
 
-  <!-- BAND 9: CONSULTING-FOCUSED ENDING -->
+  <!-- BAND 8: CONSULTATION BOOKING -->
   <BookMeetingSection />
 </BaseLayout>
