@@ -37,4 +37,4 @@ Below is our practitioner breakdown of Article 50 operational obligations, techn
 
 ## Advisory & Training Support
 
-Need tailored advisory or team training on this framework? Reach out to the **RKMIDIGILABS** practice at [rajeshbhagia500@gmail.com](mailto:rajeshbhagia500@gmail.com) or call **+91 8421801742**.
+Need tailored advisory or team training on this framework? Reach out to the **RKMIDIGILABS** practice at [rkmvedant@gmail.com](mailto:rkmvedant@gmail.com) or call **+91 8421801742**.

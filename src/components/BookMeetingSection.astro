@@ -222,7 +222,7 @@
                 WhatsApp Direct: +91 8421801742 →
               </a>
               <a
-                href="mailto:rkmvedant@gmail.com?cc=rajeshbhagia500@gmail.com&subject=Executive%20Consultation%20Inquiry%20%E2%80%94%20RKMIDIGILABS"
+                href="mailto:rkmvedant@gmail.com?subject=Executive%20Consultation%20Inquiry%20%E2%80%94%20RKMIDIGILABS"
                 data-cta="ending_email"
                 class="w-full py-2 px-3 rounded-lg bg-[#071A4A] hover:bg-[#132645] text-sky-300 border border-sky-500/40 font-bold text-center block transition-colors"
               >
@@ -236,9 +236,6 @@
               >
                 Open Quick Consultation Form ↗
               </button>
-              <div class="text-[10px] text-slate-400">
-                Alt Email: rajeshbhagia500@gmail.com
-              </div>
             </div>
           </aside>
 
@@ -435,7 +432,7 @@
 
                 <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div class="text-[11px] font-mono text-slate-400">
-                    Generates Submission ID with your Mail ID &amp; dispatches to <strong class="text-emerald-400">rkmvedant@gmail.com</strong>, <strong class="text-sky-300">rajeshbhagia500@gmail.com</strong> &amp; your inbox.
+                    Generates Submission ID with your Mail ID &amp; dispatches to <strong class="text-emerald-400">rkmvedant@gmail.com</strong> &amp; your inbox.
                   </div>
                   <button
                     type="submit"
@@ -461,7 +458,7 @@
                 </span>
                 <h3 class="text-2xl font-black text-white mt-2">Consultation Scheduled with Rajesh Kishinchand Bhagia</h3>
                 <p id="bm-confirm-subtext" class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto mt-1">
-                  Your Submission ID embeds your registered Mail ID and notifies <strong class="text-white">rkmvedant@gmail.com</strong>, <strong class="text-white">rajeshbhagia500@gmail.com</strong>, and your inbox. Complete or save your action below.
+                  Your Submission ID embeds your registered Mail ID and notifies <strong class="text-white">rkmvedant@gmail.com</strong> and your inbox. Complete or save your action below.
                 </p>
               </div>
 
@@ -1005,7 +1002,7 @@
         }
         renderAvailability();
 
-        // Dispatch via FormSubmit cloud dispatcher to BOTH rkmvedant@gmail.com and rajeshbhagia500@gmail.com
+        // Dispatch via FormSubmit cloud dispatcher to rkmvedant@gmail.com
         let cloudDispatched = false;
         try {
           const res = await fetch('https://formsubmit.co/ajax/rkmvedant@gmail.com', {
@@ -1013,8 +1010,7 @@
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({
               _subject: `[Consultation Confirmed: ${refId}] ${topic} — ${firstName} ${lastName}`,
-              _cc: 'rajeshbhagia500@gmail.com',
-              _replyto: email,
+                    _replyto: email,
               _template: 'table',
               "Submission ID": refId,
               "Attendee Mail ID": email,
@@ -1056,7 +1052,7 @@
           `Reasons of Meeting:`,
           reasons,
           ``,
-          `Recipients: rkmvedant@gmail.com, rajeshbhagia500@gmail.com, ${email}`
+          `Recipients: rkmvedant@gmail.com, ${email}`
         ].join('\n');
 
         lastBookingReceipt = { refId, email, dateStr, istKey: conv.istKey, istLabel: conv.istLabel, duration, topic, firstName, lastName, company, reasons, bodyText };
@@ -1071,7 +1067,7 @@
           summaryCard.innerHTML = `
             <div><span class="text-slate-400">Submission ID:</span> <strong class="text-emerald-400 break-all">${refId}</strong></div>
             <div><span class="text-slate-400">Attendee Mail ID:</span> <strong class="text-sky-300">${email}</strong></div>
-            <div><span class="text-slate-400">Main Host:</span> <strong>Rajesh Kishinchand Bhagia</strong> (rkmvedant@gmail.com, rajeshbhagia500@gmail.com)</div>
+            <div><span class="text-slate-400">Main Host:</span> <strong>Rajesh Kishinchand Bhagia</strong> (rkmvedant@gmail.com)</div>
             <div><span class="text-slate-400">Topic:</span> <strong>${topic}</strong> (${duration})</div>
             <div><span class="text-slate-400">Indian Time (IST):</span> <strong class="text-emerald-300">${dateStr} • ${conv.istLabel}</strong></div>
             <div><span class="text-slate-400">EST Equivalent:</span> <strong>${conv.estLabel}</strong></div>
@@ -1082,14 +1078,14 @@
 
         const subjectStr = `[${refId}] Consultation: ${topic} (${dateStr} ${conv.istLabel})`;
         if (gmailBtn) {
-          gmailBtn.setAttribute('href', `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(`rkmvedant@gmail.com,rajeshbhagia500@gmail.com,${email}`)}&su=${encodeURIComponent(subjectStr)}&body=${encodeURIComponent(bodyText)}`);
+          gmailBtn.setAttribute('href', `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(`rkmvedant@gmail.com,${email}`)}&su=${encodeURIComponent(subjectStr)}&body=${encodeURIComponent(bodyText)}`);
         }
         if (mailtoBtn) {
-          mailtoBtn.setAttribute('href', `mailto:rkmvedant@gmail.com,rajeshbhagia500@gmail.com?cc=${encodeURIComponent(email)}&subject=${encodeURIComponent(subjectStr)}&body=${encodeURIComponent(bodyText)}`);
+          mailtoBtn.setAttribute('href', `mailto:rkmvedant@gmail.com?cc=${encodeURIComponent(email)}&subject=${encodeURIComponent(subjectStr)}&body=${encodeURIComponent(bodyText)}`);
         }
         if (selfMailBtn) {
           selfMailBtn.textContent = `Copy to ${email}`;
-          selfMailBtn.setAttribute('href', `mailto:${encodeURIComponent(email)}?cc=rkmvedant@gmail.com,rajeshbhagia500@gmail.com&subject=${encodeURIComponent(`Your RKMIDIGILABS Booking Receipt (${refId})`)}&body=${encodeURIComponent(bodyText)}`);
+          selfMailBtn.setAttribute('href', `mailto:${encodeURIComponent(email)}?cc=rkmvedant@gmail.com&subject=${encodeURIComponent(`Your RKMIDIGILABS Booking Receipt (${refId})`)}&body=${encodeURIComponent(bodyText)}`);
         }
         if (whatsappBtn) {
           whatsappBtn.setAttribute('href', `https://wa.me/918421801742?text=${encodeURIComponent(bodyText)}`);

@@ -715,7 +715,7 @@
               </div>
               <div class="text-[11px] font-mono text-slate-400 sm:text-right shrink-0">
                 <div>Submission ID: <strong id="audit-submission-id" class="text-emerald-400">RKM-AUDIT-PREVIEW</strong></div>
-                <div>Dispatches to: <strong class="text-white">rkmvedant@gmail.com</strong> &amp; <strong class="text-sky-300">rajeshbhagia500@gmail.com</strong></div>
+                <div>Dispatches to: <strong class="text-white">rkmvedant@gmail.com</strong></div>
               </div>
             </div>
 
@@ -749,7 +749,7 @@
 
               <a 
                 id="direct-audit-mailto-link" 
-                href="mailto:rkmvedant@gmail.com,rajeshbhagia500@gmail.com?subject=Request%20Cyber%20GRC%20Audit%20Scope"
+                href="mailto:rkmvedant@gmail.com?subject=Request%20Cyber%20GRC%20Audit%20Scope"
                 class="px-4 py-2.5 rounded-xl text-xs font-bold font-mono bg-[#0A2563] hover:bg-[#163F93] text-white border border-[#163F93] transition-all flex items-center justify-center gap-1.5 shadow-sm"
               >
                 <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
@@ -893,7 +893,7 @@
             `Selected Modules & Verified Audit Outcomes:`,
             outcomesText || '- No modules selected',
             ``,
-            `Recipients: rkmvedant@gmail.com, rajeshbhagia500@gmail.com${emailVal !== 'Not provided' ? ', ' + emailVal : ''}`
+            `Recipients: rkmvedant@gmail.com${emailVal !== 'Not provided' ? ', ' + emailVal : ''}`
           ].join('\n');
         }
 
@@ -927,11 +927,11 @@
 
           const bodyText = buildAuditBriefText(selected, subId);
           const clientMail = (clientEmailInput?.value || '').trim().toLowerCase();
-          const recipients = clientMail ? `rkmvedant@gmail.com,rajeshbhagia500@gmail.com,${clientMail}` : `rkmvedant@gmail.com,rajeshbhagia500@gmail.com`;
+          const recipients = clientMail ? `rkmvedant@gmail.com,${clientMail}` : `rkmvedant@gmail.com`;
           const subj = `[${subId}] Cyber GRC Audit & Outcomes Request (${selected.length}/6 Modules)`;
 
           if (mailtoLink) {
-            mailtoLink.setAttribute('href', `mailto:rkmvedant@gmail.com,rajeshbhagia500@gmail.com${clientMail ? '?cc=' + encodeURIComponent(clientMail) + '&' : '?'}subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(bodyText)}`);
+            mailtoLink.setAttribute('href', `mailto:rkmvedant@gmail.com${clientMail ? '?cc=' + encodeURIComponent(clientMail) + '&' : '?'}subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(bodyText)}`);
           }
           if (gmailLink) {
             gmailLink.setAttribute('href', `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipients)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(bodyText)}`);

@@ -185,7 +185,7 @@
           Inquiry &amp; Action Receipt Generated!
         </h4>
         <p class="text-xs text-slate-600 max-w-sm mx-auto mt-1 leading-relaxed">
-          Your submission has been bound to your Mail ID and formatted for <strong class="text-black font-bold">rkmvedant@gmail.com</strong>, <strong class="text-black font-bold">rajeshbhagia500@gmail.com</strong>, and your inbox.
+          Your submission has been bound to your Mail ID and formatted for <strong class="text-black font-bold">rkmvedant@gmail.com</strong> and your inbox.
         </p>
       </div>
 
@@ -195,7 +195,7 @@
         <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Your Mail ID:</span> <strong id="success-client-email" class="text-blue-700 break-all text-right">--</strong></div>
         <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Lead Category:</span> <strong id="success-lead-category" class="text-blue-700 text-right">--</strong></div>
         <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Offering:</span> <strong id="success-service-name" class="text-emerald-700 text-right">--</strong></div>
-        <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Recipients:</span> <strong class="text-black text-right">rkmvedant@gmail.com, rajeshbhagia500@gmail.com</strong></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Recipients:</span> <strong class="text-black text-right">rkmvedant@gmail.com</strong></div>
       </div>
 
       <!-- Multi-Channel Completion Options -->
@@ -385,9 +385,9 @@
         let dispatched = false;
         const cleanEmail = (payload.email || 'guest').toLowerCase();
         const generatedInqId = `RKM-INQ-${cleanEmail}-${Date.now().toString(36).toUpperCase()}`;
-        const receiptBody = `Dear Rajesh Kishinchand Bhagia / RKMIDIGILABS,\n\nSubmission ID (with Mail ID): ${generatedInqId}\nClient Mail ID: ${cleanEmail}\nLead Category: ${leadCategory}\nRole: ${payload.role}\n60s Challenge Score: ${payload.challengeScore}\nService Requested: ${payload.service}\n\nClient Name: ${payload.name}\nEmail: ${cleanEmail}\nPhone: ${payload.phone}\n\nProject Scope & Questions:\n${payload.description}\n\n--\nDispatched via RKMIDIGILABS Portal (rkmvedant@gmail.com, rajeshbhagia500@gmail.com, ${cleanEmail})`;
+        const receiptBody = `Dear Rajesh Kishinchand Bhagia / RKMIDIGILABS,\n\nSubmission ID (with Mail ID): ${generatedInqId}\nClient Mail ID: ${cleanEmail}\nLead Category: ${leadCategory}\nRole: ${payload.role}\n60s Challenge Score: ${payload.challengeScore}\nService Requested: ${payload.service}\n\nClient Name: ${payload.name}\nEmail: ${cleanEmail}\nPhone: ${payload.phone}\n\nProject Scope & Questions:\n${payload.description}\n\n--\nDispatched via RKMIDIGILABS Portal (rkmvedant@gmail.com, ${cleanEmail})`;
         const subjectLine = `[${generatedInqId}] ${payload.service} - ${payload.name}`;
-        let mailtoUrl = `mailto:rkmvedant@gmail.com,rajeshbhagia500@gmail.com?cc=${encodeURIComponent(cleanEmail)}&subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(receiptBody)}`;
+        let mailtoUrl = `mailto:rkmvedant@gmail.com?cc=${encodeURIComponent(cleanEmail)}&subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(receiptBody)}`;
 
         // 1. If local environment, attempt local dual-stack API server
         const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
@@ -421,8 +421,7 @@
               },
               body: JSON.stringify({
                 _subject: subjectLine,
-                _cc: 'rajeshbhagia500@gmail.com',
-                _replyto: cleanEmail,
+                        _replyto: cleanEmail,
                 _template: 'table',
                 "Submission ID": generatedInqId,
                 "Client Mail ID": cleanEmail,
@@ -464,11 +463,11 @@
         if (successServiceName) successServiceName.textContent = payload.service;
         if (directMailtoBtn) directMailtoBtn.href = mailtoUrl;
         if (directGmailBtn) {
-          directGmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(`rkmvedant@gmail.com,rajeshbhagia500@gmail.com,${cleanEmail}`)}&su=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(receiptBody)}`;
+          directGmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(`rkmvedant@gmail.com,${cleanEmail}`)}&su=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(receiptBody)}`;
         }
         if (directSelfBtn) {
           directSelfBtn.textContent = `Copy to ${cleanEmail}`;
-          directSelfBtn.href = `mailto:${encodeURIComponent(cleanEmail)}?cc=rkmvedant@gmail.com,rajeshbhagia500@gmail.com&subject=${encodeURIComponent(`Your RKMIDIGILABS Inquiry Receipt (${generatedInqId})`)}&body=${encodeURIComponent(receiptBody)}`;
+          directSelfBtn.href = `mailto:${encodeURIComponent(cleanEmail)}?cc=rkmvedant@gmail.com&subject=${encodeURIComponent(`Your RKMIDIGILABS Inquiry Receipt (${generatedInqId})`)}&body=${encodeURIComponent(receiptBody)}`;
         }
         if (directDownloadBtn) {
           directDownloadBtn.onclick = () => {
