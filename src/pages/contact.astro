@@ -5,25 +5,153 @@ import BookMeetingSection from '../components/BookMeetingSection.astro';
 
 <BaseLayout 
   title="Contact Us & Book a Meeting — RKMIDIGILABS"
-  description="Book a direct meeting with Rajesh Kishinchand Bhagia (EST/IST) or enquire for Cybersecurity Consulting, ISO 42001, SOC 2 & Corporate Training."
+  description="Send a message directly to rkmvedant@gmail.com or book a meeting with Rajesh Kishinchand Bhagia (IST/EST) for Cybersecurity, GRC & Training."
 >
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 lg:pt-20 pb-16">
     
     <!-- Header -->
-    <div class="text-center max-w-2xl mx-auto mb-12">
+    <div class="text-center max-w-2xl mx-auto mb-10">
       <span class="text-xs font-mono font-bold tracking-widest uppercase bg-slate-100 text-slate-700 border border-slate-300 px-3 py-1 rounded-full">
         Direct Communication
       </span>
-      <h1 class="text-3xl sm:text-5xl font-black text-black tracking-tight mt-3">
-        Contact RKMIDIGILABS
+      <h1 class="text-3xl sm:text-5xl font-black text-[#041133] tracking-tight mt-3">
+        Contact Us
       </h1>
-      <p class="mt-4 text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
-        Connect directly with our advisory and training team. No account registration or portal sign-in required.
+      <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+        Send your enquiry directly to <strong class="text-[#041133]">rkmvedant@gmail.com</strong> — no account registration or sign-in required.
       </p>
     </div>
 
-    <!-- Direct Contact Cards Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+    <!-- Primary Contact Form (Styled Email Template Dispatch to rkmvedant@gmail.com) -->
+    <section class="bg-[#041133] text-white rounded-2xl border-t-4 border-[#EA580C] p-6 sm:p-10 shadow-2xl mb-12">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-7 pb-5 border-b border-white/10">
+        <div>
+          <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#FFB300]">
+            Structured Enquiry Form
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">
+            Send Us a Message
+          </h2>
+        </div>
+        <div class="text-xs font-mono text-slate-300">
+          Delivers to: <strong class="text-amber-300">rkmvedant@gmail.com</strong>
+        </div>
+      </div>
+
+      <form id="contact-page-form" class="space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="cp-name" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">Full Name *</label>
+            <input
+              id="cp-name"
+              name="Full Name"
+              type="text"
+              required
+              placeholder="Enter your full name"
+              class="w-full px-4 py-3 rounded-xl bg-[#071A4A] border border-white/20 text-white text-sm placeholder-slate-400 focus:outline-none focus:border-[#F97316]"
+            />
+          </div>
+          <div>
+            <label for="cp-email" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">Email Address *</label>
+            <input
+              id="cp-email"
+              name="Email"
+              type="email"
+              required
+              placeholder="you@company.com"
+              class="w-full px-4 py-3 rounded-xl bg-[#071A4A] border border-white/20 text-white text-sm placeholder-slate-400 focus:outline-none focus:border-[#F97316]"
+            />
+          </div>
+          <div>
+            <label for="cp-phone" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">Phone / WhatsApp *</label>
+            <input
+              id="cp-phone"
+              name="Phone"
+              type="tel"
+              required
+              placeholder="+91 8421801742"
+              class="w-full px-4 py-3 rounded-xl bg-[#071A4A] border border-white/20 text-white text-sm placeholder-slate-400 focus:outline-none focus:border-[#F97316]"
+            />
+          </div>
+          <div>
+            <label for="cp-company" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">Company / Organization</label>
+            <input
+              id="cp-company"
+              name="Company"
+              type="text"
+              placeholder="Optional"
+              class="w-full px-4 py-3 rounded-xl bg-[#071A4A] border border-white/20 text-white text-sm placeholder-slate-400 focus:outline-none focus:border-[#F97316]"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="cp-topic" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">Subject / Training Track *</label>
+          <select
+            id="cp-topic"
+            name="Subject"
+            class="w-full px-4 py-3 rounded-xl bg-[#071A4A] border border-white/20 text-white text-sm focus:outline-none focus:border-[#F97316]"
+          >
+            <option value="Cybersecurity Training">Cybersecurity Training</option>
+            <option value="SOC Training">SOC Training</option>
+            <option value="ServiceNow GRC">ServiceNow GRC</option>
+            <option value="RMF">RMF</option>
+            <option value="AIGP">AIGP</option>
+            <option value="CISSP">CISSP</option>
+            <option value="CISM">CISM</option>
+            <option value="SAP PP Training">SAP PP Training</option>
+            <option value="Odoo ERP Training">Odoo ERP Training</option>
+            <option value="Corporate Training & Advisory">Corporate Training &amp; Advisory</option>
+            <option value="General Enquiry">General Enquiry</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="cp-message" class="block text-xs font-mono uppercase tracking-wider text-slate-300 mb-1.5">Message / Requirements *</label>
+          <textarea
+            id="cp-message"
+            name="Message"
+            rows="4"
+            required
+            placeholder="Share your learning goal, team size, preferred schedule (IST/EST), or question..."
+            class="w-full px-4 py-3 rounded-xl bg-[#071A4A] border border-white/20 text-white text-sm placeholder-slate-400 focus:outline-none focus:border-[#F97316]"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+          <p class="text-[11px] font-mono text-slate-400">
+            Formatted as a clean summary table and emailed directly to rkmvedant@gmail.com.
+          </p>
+          <button
+            id="cp-submit-btn"
+            type="submit"
+            class="px-8 py-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-black tracking-wide transition-colors shadow-lg cursor-pointer shrink-0"
+          >
+            Send Message →
+          </button>
+        </div>
+      </form>
+
+      <!-- Submission Status & Template Preview -->
+      <div id="cp-status" class="hidden mt-6 p-5 sm:p-6 rounded-xl bg-[#071A4A] border border-emerald-400/50 text-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="cp-status-title" class="font-black text-emerald-300">✓ Enquiry Prepared &amp; Dispatched</span>
+          <span id="cp-ref-id" class="text-[11px] font-mono text-amber-300"></span>
+        </div>
+        <div id="cp-status-summary" class="text-xs font-mono text-slate-200 bg-[#041133] p-4 rounded-lg border border-white/10 whitespace-pre-wrap leading-relaxed"></div>
+        <div class="flex flex-wrap gap-3">
+          <a id="cp-mailto-btn" href="mailto:rkmvedant@gmail.com" class="px-4 py-2.5 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold transition-colors">
+            Open in Email App ↗
+          </a>
+          <a id="cp-wa-btn" href="https://wa.me/918421801742" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition-colors">
+            Send on WhatsApp (8421801742) ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Contact Cards Grid (Moved Below Form) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
       
       <!-- Direct Email Card -->
       <div class="p-6 sm:p-8 rounded-xl bg-slate-50 border border-slate-200 shadow-sm flex flex-col justify-between">
@@ -34,12 +162,12 @@ import BookMeetingSection from '../components/BookMeetingSection.astro';
           <span class="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold block mb-1">Official Email</span>
           <h2 class="text-xl font-black text-black">rkmvedant@gmail.com</h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-            Send inquiries regarding EU AI Act assessments, NIST AI RMF implementation, or enterprise team training.
+            Reach out directly for training details, batch timings, or enterprise inquiries.
           </p>
         </div>
         <div class="mt-6 pt-6 border-t border-slate-200">
           <a 
-            href="mailto:rkmvedant@gmail.com?subject=Inquiry%20to%20RKMIDIGILABS%3A%20AI%20Governance%20%26%20GRC"
+            href="mailto:rkmvedant@gmail.com?subject=Inquiry%20to%20RKMIDIGILABS"
             class="w-full text-center block py-3 px-4 rounded-lg font-bold text-sm bg-[#EA580C] hover:bg-[#C2410C] text-white transition-colors shadow-sm"
           >
             Send Direct Email →
@@ -56,7 +184,7 @@ import BookMeetingSection from '../components/BookMeetingSection.astro';
           <span class="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold block mb-1">Direct Phone / WhatsApp</span>
           <h2 class="text-xl font-black text-black">+91 8421801742</h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-            Available for executive consulting scheduling, corporate masterclass inquiries, and speaking events.
+            Available for consultation scheduling, course assistance, and corporate training enquiries.
           </p>
         </div>
         <div class="mt-6 pt-6 border-t border-slate-200 flex items-center gap-3">
@@ -70,7 +198,7 @@ import BookMeetingSection from '../components/BookMeetingSection.astro';
             href="https://wa.me/918421801742" 
             target="_blank" 
             rel="noopener noreferrer" 
-            class="flex-1 text-center py-3 px-4 rounded-lg font-bold text-sm bg-slate-200 hover:bg-slate-300 text-slate-800 transition-colors"
+            class="flex-1 text-center py-3 px-4 rounded-lg font-bold text-sm bg-[#16A34A] hover:bg-[#15803D] text-white transition-colors"
           >
             WhatsApp ↗
           </a>
@@ -79,59 +207,95 @@ import BookMeetingSection from '../components/BookMeetingSection.astro';
 
     </div>
 
-    <!-- Company Summary Details Box -->
-    <div class="p-6 sm:p-8 rounded-xl bg-white border border-slate-300 shadow-sm mb-10">
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">Corporate Entity</span>
-          <h3 class="text-2xl font-black text-black mt-1">RKMIDIGILABS</h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Specialized in AI Governance (AIGP alignment), Enterprise GRC (ISO 27001, SOC 2), and Corporate Training.
-          </p>
-        </div>
-        <div class="text-xs text-slate-700 font-mono space-y-1 bg-slate-50 p-4 rounded-lg border border-slate-200 shrink-0">
-          <div><span class="font-bold text-slate-900">Entity:</span> RKMIDIGILABS</div>
-          <div><span class="font-bold text-slate-900">Email:</span> rkmvedant@gmail.com</div>
-          <div><span class="font-bold text-slate-900">Phone:</span> +91 8421801742</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Quick Inquiry Templates -->
-    <div class="p-6 sm:p-8 rounded-xl bg-slate-100 border border-slate-300">
-      <h3 class="text-xs font-bold font-mono text-slate-700 uppercase tracking-wider mb-4">
-        Click to Start a Pre-Filled Email to rkmvedant@gmail.com:
-      </h3>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-        <a 
-          href="mailto:rkmvedant@gmail.com?subject=Inquiry%3A%20EU%20AI%20Act%20Readiness%20Assessment&body=Hi%20RKMIDIGILABS%2C%0A%0AWe%20would%20like%20to%20discuss%20an%20AI%20Governance%20assessment%20for%20our%20models.%0A%0ACompany%3A%0APhone%3A"
-          data-service="AI Governance Consultancy"
-          class="open-inquiry-modal-btn p-3.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 hover:text-emerald-700 block transition-colors shadow-sm cursor-pointer"
-        >
-          <span class="font-bold block mb-1 text-black">EU AI Act Assessment</span>
-          <span>Model classification, Annex III, FRIA →</span>
-        </a>
-        <a 
-          href="mailto:rkmvedant@gmail.com?subject=Inquiry%3A%20Corporate%20AI%20Governance%20Training%20Cohort&body=Hi%20RKMIDIGILABS%2C%0A%0AWe%20would%20like%20to%20inquire%20about%20corporate%20training%20for%20our%20team.%0A%0ATeam%20Size%3A%0APreferred%20Dates%3A"
-          data-service="Corporate Training Workshops"
-          class="open-inquiry-modal-btn p-3.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 hover:text-emerald-700 block transition-colors shadow-sm cursor-pointer"
-        >
-          <span class="font-bold block mb-1 text-black">Corporate Training</span>
-          <span>Executive & engineering masterclasses →</span>
-        </a>
-        <a 
-          href="mailto:rkmvedant@gmail.com?subject=Inquiry%3A%20Enterprise%20GRC%20%26%20ISO%2042001%20Advisory&body=Hi%20RKMIDIGILABS%2C%0A%0AWe%20are%20preparing%20for%20an%20audit%20and%20need%20advisory%20support.%0A%0AFramework%3A%20ISO%2042001%20%2F%20SOC%202%20%2F%20ISO%2027001%0A"
-          data-service="Enterprise GRC Advisory"
-          class="open-inquiry-modal-btn p-3.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 hover:text-emerald-700 block transition-colors shadow-sm cursor-pointer"
-        >
-          <span class="font-bold block mb-1 text-black">ISO 42001 & SOC 2</span>
-          <span>Audit readiness, controls, TPRM →</span>
-        </a>
-      </div>
-    </div>
-
   </div>
 
   <!-- Book a Meeting with Rajesh Bhagia Direct -->
   <BookMeetingSection />
+
+  <script>
+    const form = document.getElementById('contact-page-form') as HTMLFormElement | null;
+    const submitBtn = document.getElementById('cp-submit-btn') as HTMLButtonElement | null;
+    const statusBox = document.getElementById('cp-status');
+    const statusTitle = document.getElementById('cp-status-title');
+    const refIdEl = document.getElementById('cp-ref-id');
+    const summaryEl = document.getElementById('cp-status-summary');
+    const mailtoBtn = document.getElementById('cp-mailto-btn') as HTMLAnchorElement | null;
+    const waBtn = document.getElementById('cp-wa-btn') as HTMLAnchorElement | null;
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!submitBtn) return;
+
+      const name = (document.getElementById('cp-name') as HTMLInputElement).value.trim();
+      const email = (document.getElementById('cp-email') as HTMLInputElement).value.trim();
+      const phone = (document.getElementById('cp-phone') as HTMLInputElement).value.trim();
+      const company = (document.getElementById('cp-company') as HTMLInputElement).value.trim() || 'Not specified';
+      const topic = (document.getElementById('cp-topic') as HTMLSelectElement).value;
+      const message = (document.getElementById('cp-message') as HTMLTextAreaElement).value.trim();
+      const refId = `RKMI-${Date.now().toString().slice(-6)}`;
+      const timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+
+      const formattedTemplate =
+`========================================
+RKMIDIGILABS — NEW WEBSITE ENQUIRY
+========================================
+Reference ID : ${refId}
+Submitted At : ${timestamp} IST
+Topic        : ${topic}
+----------------------------------------
+Full Name    : ${name}
+Email        : ${email}
+Phone        : ${phone}
+Company      : ${company}
+----------------------------------------
+Message:
+${message}
+========================================
+Sent via https://rkmidigilabs.vercel.app/contact`;
+
+      const subject = `[RKMIDIGILABS Enquiry #${refId}] ${topic} — ${name}`;
+
+      if (refIdEl) refIdEl.textContent = `Ref: ${refId}`;
+      if (summaryEl) summaryEl.textContent = formattedTemplate;
+      if (mailtoBtn) mailtoBtn.href = `mailto:rkmvedant@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedTemplate)}`;
+      if (waBtn) waBtn.href = `https://wa.me/918421801742?text=${encodeURIComponent(formattedTemplate)}`;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusBox?.classList.remove('hidden');
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/rkmvedant@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            _subject: subject,
+            _template: 'table',
+            _replyto: email,
+            _captcha: 'false',
+            'Reference ID': refId,
+            'Submitted (IST)': timestamp,
+            'Topic / Track': topic,
+            'Full Name': name,
+            'Email': email,
+            'Phone / WhatsApp': phone,
+            'Company': company,
+            'Message': message,
+          }),
+        });
+        if (res.ok) {
+          if (statusTitle) statusTitle.textContent = '✓ Message Sent to rkmvedant@gmail.com';
+          form.reset();
+        } else {
+          if (statusTitle) statusTitle.textContent = '✓ Enquiry Formatted — Click "Open in Email App" or WhatsApp to Send';
+        }
+      } catch {
+        if (statusTitle) statusTitle.textContent = '✓ Enquiry Formatted — Click "Open in Email App" or WhatsApp to Send';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message →';
+        statusBox?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+  </script>
 </BaseLayout>
