@@ -37,8 +37,8 @@ import { COURSES } from '../../lib/courses-data';
             <div class="text-slate-400 mt-0.5">42.5+ Hours Video</div>
           </div>
           <div>
-            <div class="text-xl font-bold text-emerald-400">₹299 • ₹799+ • ₹5,999</div>
-            <div class="text-slate-400 mt-0.5">Normal, Core & Vital Tiers</div>
+            <div class="text-xl font-bold text-emerald-400">+91 9371650121</div>
+            <div class="text-slate-400 mt-0.5">Call / WhatsApp for Fees</div>
           </div>
         </div>
 
@@ -46,8 +46,8 @@ import { COURSES } from '../../lib/courses-data';
           <a href="/videos" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors shadow-md">
             Watch Available Cybersecurity Videos & Threat Briefings →
           </a>
-          <a href="/videos#low-cost-training-clips" class="px-4 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-amber-300 border border-amber-500/30 text-xs font-bold transition-colors">
-            Vault Clips Cut: ₹15,999 → ₹5,999
+          <a href="tel:+919371650121" class="px-4 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-amber-300 border border-amber-500/30 text-xs font-bold transition-colors">
+            Vault Clips — Call +91 9371650121 for Assistance
           </a>
         </div>
       </div>
@@ -95,7 +95,7 @@ import { COURSES } from '../../lib/courses-data';
                 <span class={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border ${
                   course.pricingTier === 'Vital Flagship'
                     ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
-                    : course.pricingTier === 'Starts at ₹799'
+                    : course.pricingTier === 'Core Practitioner'
                     ? 'bg-sky-500/20 text-sky-300 border-sky-400/40'
                     : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
                 }`}>
@@ -146,16 +146,28 @@ import { COURSES } from '../../lib/courses-data';
                 </div>
               </div>
 
-              <!-- Price & CTA Area -->
+              <!-- Contact for Pricing & CTA Area -->
               <div class="pt-4 border-t border-slate-100">
-                <div class="flex items-baseline justify-between mb-4">
-                  <div>
-                    <span class="text-2xl font-black text-slate-900">₹{course.priceInr.toLocaleString('en-IN')}</span>
-                    <span class="text-xs text-slate-400 line-through ml-2 font-mono">₹{course.originalPriceInr.toLocaleString('en-IN')}</span>
+                <div class="mb-4 rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5">
+                  <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
+                    For Fees & Further Assistance
                   </div>
-                  <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">
-                    SAVE {Math.round((1 - course.priceInr / course.originalPriceInr) * 100)}%
-                  </span>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mt-1">
+                    <a href="tel:+919371650121" class="text-sm font-black text-[#0A2563] hover:text-[#EA580C] transition-colors">
+                      📞 +91 9371650121
+                    </a>
+                    <a href={`https://wa.me/919371650121?text=${encodeURIComponent(`Hi RKMIDIGILABS, I need fee details and assistance for ${course.title}.`)}`} target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 hover:bg-emerald-200 text-[10px] font-bold transition-colors">
+                      WhatsApp ↗
+                    </a>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5 pt-1.5 border-t border-slate-200/80 text-[11px] font-mono">
+                    <a href="mailto:rkmvedant@gmail.com" class="text-slate-600 hover:text-[#0A2563] truncate">
+                      ✉️ rkmvedant@gmail.com
+                    </a>
+                    <a href="/contact" class="text-[#EA580C] hover:underline font-bold shrink-0">
+                      Consult via Contact →
+                    </a>
+                  </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2">

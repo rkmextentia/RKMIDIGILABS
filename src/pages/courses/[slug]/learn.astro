@@ -78,17 +78,17 @@ const initialLesson = lessons[0];
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
               </div>
               <h2 class="text-xl sm:text-2xl font-black text-white mb-2">
-                Private Vault Clip Locked — Moderate Access Tier
+                Private Vault Clip Locked — Contact for Access
               </h2>
               <p class="text-xs sm:text-sm text-slate-400 max-w-md mb-6 leading-relaxed">
-                This closed-cohort training clip is not publicly listed. Unlock <strong class="text-white">{course.title}</strong> at balanced fair pricing to access all {course.totalLessons} modules and lab walkthroughs.
+                This closed-cohort training clip is not publicly listed. Call or WhatsApp <a href="tel:+919371650121" class="text-amber-300 font-bold underline">+91 9371650121</a> for pricing and further assistance to unlock <strong class="text-white">{course.title}</strong> ({course.totalLessons} modules).
               </p>
               <div class="flex flex-col sm:flex-row items-center gap-3">
                 <button 
                   id="enroll-now-btn"
                   class="py-3 px-6 rounded-xl font-bold text-sm bg-[#EA580C] hover:bg-[#C2410C] text-white transition-all shadow-lg cursor-pointer flex items-center gap-2"
                 >
-                  <span>Unlock All Clips for ₹{course.priceInr.toLocaleString('en-IN')}</span>
+                  <span>Contact +91 9371650121 for Fees & Access</span>
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </button>
                 <button 
@@ -265,16 +265,15 @@ const initialLesson = lessons[0];
 
       <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-2">
         <div class="flex justify-between font-bold text-slate-700">
-          <span>Masterclass Lifetime Pass</span>
-          <span>₹{course.priceInr.toLocaleString('en-IN')}</span>
+          <span>Fees & Enrollment Assistance</span>
+          <a href="tel:+919371650121" class="text-[#0A2563] hover:text-[#EA580C]">+91 9371650121</a>
         </div>
         <div class="flex justify-between text-slate-500">
-          <span>Taxes & GST</span>
-          <span>Included</span>
+          <span>WhatsApp Direct</span>
+          <a href={`https://wa.me/919371650121?text=${encodeURIComponent(`Hi RKMIDIGILABS, I need fee details and assistance for ${course.title}.`)}`} target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-bold hover:underline">Chat on WhatsApp ↗</a>
         </div>
-        <div class="border-t border-slate-200 pt-2 flex justify-between font-black text-sm text-slate-900">
-          <span>Total Payable</span>
-          <span class="text-emerald-700">₹{course.priceInr.toLocaleString('en-IN')}</span>
+        <div class="border-t border-slate-200 pt-2 text-slate-600">
+          Contact our team for pricing, GST invoicing, and cohort enrollment assistance.
         </div>
       </div>
 

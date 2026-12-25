@@ -18,7 +18,7 @@ export interface Course {
   description: string;
   category: string;
   level: "Beginner" | "Practitioner" | "Lead / Executive";
-  pricingTier: "Vital Flagship" | "Starts at ₹799" | "Normal Track";
+  pricingTier: "Vital Flagship" | "Core Practitioner" | "Starter Track";
   priceInr: number;
   originalPriceInr: number;
   durationHours: string;
@@ -163,7 +163,7 @@ export const TRAINING_CLIPS_LOW_COST: LowCostTrainingClip[] = [
     duration: "65 mins (4 Clips)",
     priceInr: 5999,
     originalPriceInr: 15999,
-    availabilityLabel: "SAVE 63% (₹10,000 OFF) • Private Vault Release",
+    availabilityLabel: "Private Vault Release • Contact +91 9371650121 for Fees",
     summary: "Focused lab recordings demonstrating BloodHound attack path graphing, TGS ticket extraction signals, and Event ID 4769 anomaly indicators — unavailable on public YouTube.",
     includedTopics: [
       "BloodHound privilege escalation path analysis",
@@ -179,7 +179,7 @@ export const TRAINING_CLIPS_LOW_COST: LowCostTrainingClip[] = [
     duration: "80 mins (5 Clips)",
     priceInr: 5999,
     originalPriceInr: 15999,
-    availabilityLabel: "SAVE 63% (₹10,000 OFF) • Private Cohort Recording",
+    availabilityLabel: "Private Cohort Recording • Contact +91 9371650121 for Fees",
     summary: "Recorded practitioner clips covering alert deduplication, false-positive suppression, and ransomware pre-encryption event correlation for corporate SOC analysts.",
     includedTopics: [
       "Multi-stage auth failure & impossible-travel correlation logic",
@@ -195,7 +195,7 @@ export const TRAINING_CLIPS_LOW_COST: LowCostTrainingClip[] = [
     duration: "75 mins (5 Clips)",
     priceInr: 4999,
     originalPriceInr: 14999,
-    availabilityLabel: "SAVE 67% (₹10,000 OFF) • Early Access Training Vault",
+    availabilityLabel: "Early Access Training Vault • Contact +91 9371650121 for Fees",
     summary: "Closed-cohort technical demonstrations on indirect RAG prompt injection, system prompt leakage testing, and NIST AI RMF MEASURE scoring.",
     includedTopics: [
       "RAG context poisoning & tool-calling boundary probes",
@@ -211,7 +211,7 @@ export const TRAINING_CLIPS_LOW_COST: LowCostTrainingClip[] = [
     duration: "55 mins (4 Clips)",
     priceInr: 3999,
     originalPriceInr: 12999,
-    availabilityLabel: "SAVE 69% (₹9,000 OFF) • Restricted GRC Vault",
+    availabilityLabel: "Restricted GRC Vault • Contact +91 9371650121 for Fees",
     summary: "Step-by-step non-public walkthroughs of Statement of Applicability (SoA), AI System Impact Assessment (AIIA), and live auditor interview simulations.",
     includedTopics: [
       "Mapping Annex A evidence artifacts to ticketing workflows",
@@ -325,7 +325,7 @@ export const COURSES: Course[] = [
     description: "Designed for security practitioners, SOC analysts, and GRC engineers across India and global teams. Watch core ethical hacking, backend AppSec, and ISO 27001 courses immediately, and unlock closed-cohort purple-team and audit walkthrough clips at moderate, fair pricing.",
     category: "Cybersecurity & GRC",
     level: "All Levels" as "Practitioner",
-    pricingTier: "Starts at ₹799",
+    pricingTier: "Core Practitioner",
     priceInr: 799,
     originalPriceInr: 4999,
     durationHours: "9.5 Hours",
@@ -664,7 +664,7 @@ export const COURSES: Course[] = [
     description: "The NIST AI RMF is the most widely adopted enterprise risk framework in North America and globally. This course shows you how to translate the four core functions into engineering workflows, conduct red-teaming for hallucinations and prompt injections, and generate board-level risk dashboards.",
     category: "Risk Frameworks",
     level: "Practitioner",
-    pricingTier: "Starts at ₹799",
+    pricingTier: "Core Practitioner",
     priceInr: 799,
     originalPriceInr: 3999,
     durationHours: "5.5 Hours",
@@ -859,12 +859,12 @@ export const COURSES: Course[] = [
     id: "course-infosec-awareness",
     slug: "information-security-foundations-cyber-hygiene",
     title: "Information Security Foundations & Cyber Hygiene Basics",
-    subtitle: "Accessible Normal-Priced Track for Teams, Students & Business Professionals",
-    summary: "Clear, practical everyday cybersecurity essentials covering ISO 27001 core principles, password and MFA hygiene, backend safety, and phishing awareness at an accessible ₹299 rate.",
-    description: "Designed as an affordable normal-priced starter track (₹299) so individuals, college cohorts, and business staff can immediately build clean security awareness before stepping up to ₹799+ practitioner tracks or ₹5,999 vital masterclasses.",
+    subtitle: "Accessible Starter Track for Teams, Students & Business Professionals",
+    summary: "Clear, practical everyday cybersecurity essentials covering ISO 27001 core principles, password and MFA hygiene, backend safety, and phishing awareness. Contact +91 9371650121 for fees.",
+    description: "Designed as an accessible starter track so individuals, college cohorts, and business staff can immediately build clean security awareness before stepping up to practitioner tracks or vital masterclasses. Contact +91 9371650121 for enrollment and fee assistance.",
     category: "Cyber Hygiene",
     level: "Beginner",
-    pricingTier: "Normal Track",
+    pricingTier: "Starter Track",
     priceInr: 299,
     originalPriceInr: 1499,
     durationHours: "3.0 Hours",
