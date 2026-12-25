@@ -247,6 +247,13 @@ ${message}
 ========================================
 Sent via https://rkmidigilabs.vercel.app/contact`;
 
+      try {
+        const key = 'rkmidigi_contact_enquiries';
+        const existing = JSON.parse(localStorage.getItem(key) || '[]');
+        existing.unshift({ id: refId, timestamp, name, email, phone, company, topic, message, status: 'New', notes: '' });
+        localStorage.setItem(key, JSON.stringify(existing));
+      } catch {}
+
       const subject = `[RKMIDIGILABS Enquiry #${refId}] ${topic} — ${name}`;
 
       if (refIdEl) refIdEl.textContent = `Ref: ${refId}`;

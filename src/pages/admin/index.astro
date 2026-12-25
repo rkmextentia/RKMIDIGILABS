@@ -82,10 +82,36 @@ const staticPosts = staticCollection.map(p => ({
         <button 
           type="button" 
           id="rebuild-btn" 
-          class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 shadow-sm transition-colors flex items-center gap-1.5"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
         >
           <svg class="w-3.5 h-3.5 text-[#EA580C]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-          <span>Rebuild</span>
+          <span>Rebuild Site</span>
+        </button>
+
+        <button
+          type="button"
+          id="quick-contact-enq-btn"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>Contact Enquiries</span>
+          <span id="quick-contact-badge" class="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-sky-200 text-sky-900 font-black">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="quick-consult-enq-btn"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>Consultation Enquiries</span>
+          <span id="quick-consult-badge" class="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-indigo-200 text-indigo-900 font-black">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="quick-blog-btn"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0A2563] hover:bg-[#163F93] text-white border border-[#0A2563] shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>Blog</span>
         </button>
 
         <button 
@@ -179,6 +205,116 @@ const staticPosts = staticCollection.map(p => ({
         <span class="text-[11px] font-mono font-bold uppercase text-amber-700">Active Enrollments</span>
         <div id="stat-enrollments" class="text-2xl font-black text-amber-600 mt-1.5">--</div>
         <span class="text-[10px] text-slate-400" id="stat-revenue">Est. Rev: ₹0</span>
+      </div>
+    </div>
+
+    <!-- QUICK ADMIN MANAGEMENT PANELS: Contact Enquiries & Consultation Enquiries (View / Edit / Delete) -->
+    <div id="admin-enquiries-panels" class="hidden mb-8 space-y-6">
+      <div id="panel-contact-enquiries" class="hidden bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-sky-50 border-b border-sky-200 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-black text-[#041133]">Contact Enquiries (from /contact)</h2>
+            <p class="text-xs text-slate-600">View, edit status/notes, or delete enquiries submitted on the Contact Us form in this browser.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="add-sample-contact-btn" class="px-3 py-1.5 rounded-lg bg-white border border-sky-300 text-sky-900 text-xs font-bold hover:bg-sky-100 cursor-pointer">+ Add Enquiry</button>
+            <button type="button" id="close-contact-panel-btn" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-300 cursor-pointer">Close</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-700 uppercase font-mono border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">Ref / Date</th>
+                <th class="py-3 px-4">Name &amp; Contact</th>
+                <th class="py-3 px-4">Topic</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="contact-enquiries-tbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="panel-consult-enquiries" class="hidden bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-indigo-50 border-b border-indigo-200 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-black text-[#041133]">Request a Consultation Enquiries (from Homepage)</h2>
+            <p class="text-xs text-slate-600">View, edit status/notes, or delete consultation requests submitted on the Homepage form in this browser.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="add-sample-consult-btn" class="px-3 py-1.5 rounded-lg bg-white border border-indigo-300 text-indigo-900 text-xs font-bold hover:bg-indigo-100 cursor-pointer">+ Add Enquiry</button>
+            <button type="button" id="close-consult-panel-btn" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-300 cursor-pointer">Close</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-700 uppercase font-mono border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">Ref / Date</th>
+                <th class="py-3 px-4">Name &amp; Contact</th>
+                <th class="py-3 px-4">Track / Country</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="consult-enquiries-tbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- View / Edit Enquiry Modal -->
+    <div id="enq-crud-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+          <h3 id="enq-modal-title" class="text-lg font-black text-[#041133]">View / Edit Enquiry</h3>
+          <button type="button" id="enq-modal-close" class="text-slate-400 hover:text-slate-900 font-black text-xl cursor-pointer">×</button>
+        </div>
+        <form id="enq-modal-form" class="space-y-3 text-xs">
+          <input type="hidden" id="enq-type" />
+          <input type="hidden" id="enq-id" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-mono font-bold text-slate-600 mb-1">Full Name</label>
+              <input id="enq-name" type="text" required class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block font-mono font-bold text-slate-600 mb-1">Phone</label>
+              <input id="enq-phone" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-mono font-bold text-slate-600 mb-1">Email</label>
+              <input id="enq-email" type="email" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block font-mono font-bold text-slate-600 mb-1">Topic / Track</label>
+              <input id="enq-topic" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block font-mono font-bold text-slate-600 mb-1">Status</label>
+              <select id="enq-status" class="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+                <option value="New">New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Scheduled">Scheduled</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block font-mono font-bold text-slate-600 mb-1">Company / Country</label>
+            <input id="enq-extra" type="text" class="w-full px-3 py-2 border border-slate-300 rounded-lg" />
+          </div>
+          <div>
+            <label class="block font-mono font-bold text-slate-600 mb-1">Message / Admin Notes</label>
+            <textarea id="enq-message" rows="3" class="w-full px-3 py-2 border border-slate-300 rounded-lg"></textarea>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200">
+            <button type="button" id="enq-modal-cancel" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold cursor-pointer">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold cursor-pointer">Save Changes</button>
+          </div>
+        </form>
       </div>
     </div>
 
@@ -2429,5 +2565,168 @@ const staticPosts = staticCollection.map(p => ({
   fetchPosts();
   fetchCoursesFromSupabase().then(() => renderCourses());
   fetchStudentsAndEnrollments();
+
+  // ---- CONTACT & CONSULTATION ENQUIRIES (View / Edit / Delete via localStorage) ----
+  const CONTACT_KEY = 'rkmidigi_contact_enquiries';
+  const CONSULT_KEY = 'rkmidigi_consultation_enquiries';
+
+  const loadList = (key: string): any[] => {
+    try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
+  };
+  const saveList = (key: string, items: any[]) => {
+    localStorage.setItem(key, JSON.stringify(items));
+  };
+
+  function statusClass(st: string) {
+    if (st === 'Resolved') return 'bg-emerald-100 text-emerald-800';
+    if (st === 'Scheduled') return 'bg-blue-100 text-blue-800';
+    if (st === 'Contacted') return 'bg-amber-100 text-amber-800';
+    return 'bg-rose-100 text-rose-800';
+  }
+
+  function renderEnquiryTable(type: 'contact' | 'consult') {
+    const key = type === 'contact' ? CONTACT_KEY : CONSULT_KEY;
+    const list = loadList(key);
+    const badge = document.getElementById(type === 'contact' ? 'quick-contact-badge' : 'quick-consult-badge');
+    if (badge) badge.textContent = String(list.length);
+
+    const tbody = document.getElementById(type === 'contact' ? 'contact-enquiries-tbody' : 'consult-enquiries-tbody');
+    if (!tbody) return;
+
+    if (list.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-500">No ${type === 'contact' ? 'contact' : 'consultation'} enquiries saved in this browser yet.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = list.map((item: any) => `
+      <tr class="hover:bg-slate-50">
+        <td class="py-3 px-4 font-mono">
+          <div class="font-bold text-[#041133]">${item.id || '-'}</div>
+          <div class="text-[10px] text-slate-500">${item.timestamp || ''}</div>
+        </td>
+        <td class="py-3 px-4">
+          <div class="font-bold text-slate-900">${item.name || '-'}</div>
+          <div class="text-[11px] text-slate-600">${item.email || ''} ${item.phone ? '• ' + item.phone : ''}</div>
+        </td>
+        <td class="py-3 px-4">
+          <div class="font-semibold text-slate-800">${type === 'contact' ? (item.topic || '-') : (item.track || '-')}</div>
+          <div class="text-[10px] text-slate-500">${type === 'contact' ? (item.company || '') : (item.country || '')}</div>
+        </td>
+        <td class="py-3 px-4">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${statusClass(item.status || 'New')}">${item.status || 'New'}</span>
+        </td>
+        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+          <button type="button" data-enq-action="edit" data-enq-type="${type}" data-enq-id="${item.id}" class="px-2.5 py-1 rounded bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 font-bold cursor-pointer">View / Edit</button>
+          <button type="button" data-enq-action="delete" data-enq-type="${type}" data-enq-id="${item.id}" class="px-2.5 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold cursor-pointer">Delete</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function openEnqModal(type: 'contact' | 'consult', id: string | null) {
+    const key = type === 'contact' ? CONTACT_KEY : CONSULT_KEY;
+    const item = id ? loadList(key).find((x: any) => x.id === id) : null;
+    (document.getElementById('enq-type') as HTMLInputElement).value = type;
+    (document.getElementById('enq-id') as HTMLInputElement).value = item?.id || '';
+    (document.getElementById('enq-name') as HTMLInputElement).value = item?.name || '';
+    (document.getElementById('enq-phone') as HTMLInputElement).value = item?.phone || '';
+    (document.getElementById('enq-email') as HTMLInputElement).value = item?.email || '';
+    (document.getElementById('enq-topic') as HTMLInputElement).value = (type === 'contact' ? item?.topic : item?.track) || '';
+    (document.getElementById('enq-status') as HTMLSelectElement).value = item?.status || 'New';
+    (document.getElementById('enq-extra') as HTMLInputElement).value = (type === 'contact' ? item?.company : item?.country) || '';
+    (document.getElementById('enq-message') as HTMLTextAreaElement).value = (type === 'contact' ? (item?.message || item?.notes) : item?.notes) || '';
+    const title = document.getElementById('enq-modal-title');
+    if (title) title.textContent = `${item ? 'View / Edit' : 'Add'} ${type === 'contact' ? 'Contact' : 'Consultation'} Enquiry`;
+    document.getElementById('enq-crud-modal')?.classList.remove('hidden');
+  }
+
+  const panelsWrap = document.getElementById('admin-enquiries-panels');
+  const contactPanel = document.getElementById('panel-contact-enquiries');
+  const consultPanel = document.getElementById('panel-consult-enquiries');
+
+  document.getElementById('quick-contact-enq-btn')?.addEventListener('click', () => {
+    panelsWrap?.classList.remove('hidden');
+    contactPanel?.classList.remove('hidden');
+    renderEnquiryTable('contact');
+    contactPanel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  document.getElementById('quick-consult-enq-btn')?.addEventListener('click', () => {
+    panelsWrap?.classList.remove('hidden');
+    consultPanel?.classList.remove('hidden');
+    renderEnquiryTable('consult');
+    consultPanel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  document.getElementById('quick-blog-btn')?.addEventListener('click', () => {
+    document.getElementById('tab-btn-articles')?.click();
+    document.getElementById('section-articles')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  document.getElementById('close-contact-panel-btn')?.addEventListener('click', () => {
+    contactPanel?.classList.add('hidden');
+    if (consultPanel?.classList.contains('hidden')) panelsWrap?.classList.add('hidden');
+  });
+  document.getElementById('close-consult-panel-btn')?.addEventListener('click', () => {
+    consultPanel?.classList.add('hidden');
+    if (contactPanel?.classList.contains('hidden')) panelsWrap?.classList.add('hidden');
+  });
+  document.getElementById('add-sample-contact-btn')?.addEventListener('click', () => openEnqModal('contact', null));
+  document.getElementById('add-sample-consult-btn')?.addEventListener('click', () => openEnqModal('consult', null));
+  document.getElementById('enq-modal-close')?.addEventListener('click', () => document.getElementById('enq-crud-modal')?.classList.add('hidden'));
+  document.getElementById('enq-modal-cancel')?.addEventListener('click', () => document.getElementById('enq-crud-modal')?.classList.add('hidden'));
+
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement)?.closest('[data-enq-action]') as HTMLElement | null;
+    if (!btn) return;
+    const action = btn.dataset.enqAction;
+    const type = btn.dataset.enqType as 'contact' | 'consult';
+    const id = btn.dataset.enqId || '';
+    if (action === 'edit') {
+      openEnqModal(type, id);
+    } else if (action === 'delete') {
+      if (!confirm('Delete this enquiry permanently?')) return;
+      const key = type === 'contact' ? CONTACT_KEY : CONSULT_KEY;
+      saveList(key, loadList(key).filter((x: any) => x.id !== id));
+      renderEnquiryTable(type);
+      showToast('Enquiry deleted.');
+    }
+  });
+
+  document.getElementById('enq-modal-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const type = (document.getElementById('enq-type') as HTMLInputElement).value as 'contact' | 'consult';
+    const id = (document.getElementById('enq-id') as HTMLInputElement).value;
+    const key = type === 'contact' ? CONTACT_KEY : CONSULT_KEY;
+    const list = loadList(key);
+    const payload: any = {
+      id: id || `${type === 'contact' ? 'RKMI' : 'CONS'}-${Date.now().toString().slice(-6)}`,
+      timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+      name: (document.getElementById('enq-name') as HTMLInputElement).value.trim(),
+      phone: (document.getElementById('enq-phone') as HTMLInputElement).value.trim(),
+      email: (document.getElementById('enq-email') as HTMLInputElement).value.trim(),
+      status: (document.getElementById('enq-status') as HTMLSelectElement).value,
+    };
+    if (type === 'contact') {
+      payload.topic = (document.getElementById('enq-topic') as HTMLInputElement).value.trim();
+      payload.company = (document.getElementById('enq-extra') as HTMLInputElement).value.trim();
+      payload.message = (document.getElementById('enq-message') as HTMLTextAreaElement).value.trim();
+    } else {
+      payload.track = (document.getElementById('enq-topic') as HTMLInputElement).value.trim();
+      payload.country = (document.getElementById('enq-extra') as HTMLInputElement).value.trim();
+      payload.notes = (document.getElementById('enq-message') as HTMLTextAreaElement).value.trim();
+    }
+    const idx = list.findIndex((x: any) => x.id === payload.id);
+    if (idx >= 0) {
+      payload.timestamp = list[idx].timestamp || payload.timestamp;
+      list[idx] = payload;
+    } else {
+      list.unshift(payload);
+    }
+    saveList(key, list);
+    renderEnquiryTable(type);
+    document.getElementById('enq-crud-modal')?.classList.add('hidden');
+    showToast('Enquiry saved.');
+  });
+
+  renderEnquiryTable('contact');
+  renderEnquiryTable('consult');
 </script>
 </BaseLayout>

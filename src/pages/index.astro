@@ -382,6 +382,23 @@ const jsonLdFaq = {
 
       const msg = `Hi RKMIDIGILABS,\n\nI would like a FREE Career Consultation.\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nTrack: ${track}\nCountry: ${country}`;
 
+      try {
+        const key = 'rkmidigi_consultation_enquiries';
+        const existing = JSON.parse(localStorage.getItem(key) || '[]');
+        existing.unshift({
+          id: `CONS-${Date.now().toString().slice(-6)}`,
+          timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+          name,
+          phone,
+          email,
+          track,
+          country,
+          status: 'New',
+          notes: ''
+        });
+        localStorage.setItem(key, JSON.stringify(existing));
+      } catch {}
+
       if (waLink) waLink.href = `https://wa.me/918421801742?text=${encodeURIComponent(msg)}`;
       if (mailLink) mailLink.href = `mailto:rkmvedant@gmail.com?subject=${encodeURIComponent(`Career Consultation Request: ${track}`)}&body=${encodeURIComponent(msg)}`;
       confirmation?.classList.remove('hidden');
