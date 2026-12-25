@@ -262,14 +262,6 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
           Training
         </a>
 
-        <!-- 6. About -->
-        <a
-          href="/about"
-          class={`px-2.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${currentPath.startsWith('/about') ? 'text-white bg-blue-600/25 border border-sky-400/30' : 'text-slate-200 hover:text-white hover:bg-[#0f1f3a]'}`}
-        >
-          About
-        </a>
-
         <!-- 7. Contact -->
         <a
           href="/contact"
@@ -357,7 +349,6 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
       <a href="/products" class="block px-3 py-2 rounded-lg text-amber-300 font-bold hover:text-white hover:bg-[#132645]">Products (5 Launched Tools)</a>
       <a href="/telemetry" class="block px-3 py-2 rounded-lg text-sky-300 hover:text-white hover:bg-[#132645]">Telemetry &amp; Core Computations</a>
       <a href="/training" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Training</a>
-      <a href="/about" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">About</a>
       <a href="/contact" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Contact</a>
       <a href="/social-studio" class="block px-3 py-2 rounded-lg text-amber-300 font-bold hover:text-white hover:bg-[#132645]">Create Social Post</a>
     </div>
@@ -422,10 +413,6 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
           <a href="/threat-research" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
             <span class="font-bold">Threat Research Dossier</span>
             <span class="text-red-400 text-[10px] font-mono">/threat-research</span>
-          </a>
-          <a href="/about" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
-            <span class="font-bold">About RKMIDIGILABS</span>
-            <span class="text-sky-400 text-[10px] font-mono">/about</span>
           </a>
           <a href="/contact" class="p-2.5 rounded-lg bg-[#0e2242] hover:bg-[#163F93] text-white flex items-center justify-between transition-colors">
             <span class="font-bold">Contact &amp; Enquiries</span>
@@ -500,7 +487,6 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
     { name: "Enterprise Case Studies", href: "/case-studies", tags: "fintech healthtech saas outcomes" },
     { name: "Learning Resources & Toolkits", href: "/resources", tags: "checklists fria templates genai policy glossary" },
     { name: "Blog & Analysis", href: "/blog", tags: "articles dispatches videos" },
-    { name: "About RKMIDIGILABS", href: "/about", tags: "rajesh kishinchand bhagia leadership credentials" },
     { name: "Create Social Media Post (Studio)", href: "/social-studio", tags: "linkedin facebook instagram twitter x post image generator logo branding" },
     { name: "Contact RKMIDIGILABS", href: "/contact", tags: "book consultation whatsapp email rkmvedant" },
     { name: "Privacy Policy", href: "/privacy-policy", tags: "privacy policy dpdp act data protection gdpr" },
