@@ -1,7 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ZoomGroupBanner from '../../components/ZoomGroupBanner.astro';
+import KineticThreatTicker from '../../components/KineticThreatTicker.astro';
+import { getCollection } from 'astro:content';
 import { TRAINING_COURSES, TRAINING_CONTACT } from '../../lib/training-data';
+
+const threatArticles = (await getCollection('blog'))
+  .filter((p) => p.data.published !== false)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
 <BaseLayout
@@ -55,6 +61,9 @@ import { TRAINING_COURSES, TRAINING_CONTACT } from '../../lib/training-data';
       <div class="mb-8">
         <ZoomGroupBanner />
       </div>
+
+      <!-- Kinetic Typography Cyber Threat Alert Wall -->
+      <KineticThreatTicker />
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {TRAINING_COURSES.map((course, idx) => (
           <article class="bg-white rounded-2xl border border-slate-200 hover:border-[#F97316]/70 shadow-sm hover:shadow-lg transition-all p-6 flex flex-col justify-between">
@@ -95,6 +104,81 @@ import { TRAINING_COURSES, TRAINING_CONTACT } from '../../lib/training-data';
           </article>
         ))}
       </div>
+
+      <!-- Latest Cyber Threat Alerts & Articles (Editorial Kinetic Typography) -->
+      <section aria-labelledby="latest-threat-alerts-heading" class="mt-16 rounded-3xl bg-[#041133] text-white border border-[#163F93] overflow-hidden shadow-2xl">
+        <div class="px-6 sm:px-8 py-6 sm:py-8 border-b border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EA580C]/20 border border-[#F97316]/50 text-[#FFB300] text-[10px] font-mono font-bold uppercase tracking-widest mb-2.5">
+              <span class="w-2 h-2 rounded-full bg-[#F97316] animate-pulse"></span>
+              Latest Cyber Threat Alerts • {threatArticles.length} Dispatches
+            </div>
+            <h2 id="latest-threat-alerts-heading" class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+              Maximum <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FFB300] via-[#F97316] to-[#EA580C]">Cyber Threat Alert</span> Articles
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl">
+              Latest threat intelligence, India cyber safety advisories, and enterprise GRC briefings explaining why hands-on training matters right now.
+            </p>
+          </div>
+          <a
+            href="/blog"
+            class="shrink-0 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-[#EA580C] text-white border border-white/20 hover:border-[#EA580C] text-xs font-bold transition-colors"
+          >
+            Open Full Knowledge Hub →
+          </a>
+        </div>
+
+        <div class="divide-y divide-white/10">
+          {threatArticles.map((post, idx) => (
+            <a
+              href={`/blog/${post.slug}`}
+              class="group block px-6 sm:px-8 py-5 transition-colors duration-200 hover:bg-[#0A2563]"
+            >
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start md:items-center">
+                <!-- Typographic Index -->
+                <div class="md:col-span-1 flex items-center gap-3">
+                  <span class="text-2xl sm:text-3xl font-black font-mono text-white/25 group-hover:text-[#F97316] transition-colors leading-none">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <!-- Headline & Summary -->
+                <div class="md:col-span-8">
+                  <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono mb-1.5">
+                    <span class="px-2 py-0.5 rounded bg-[#EA580C]/20 border border-[#F97316]/40 text-[#FFB300] font-bold uppercase tracking-wider">
+                      {post.data.category}
+                    </span>
+                    <time class="text-slate-400">
+                      {post.data.date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+                    </time>
+                    <span class="text-slate-600">•</span>
+                    <span class="text-slate-400">{post.data.readTime}</span>
+                    {post.data.featured && (
+                      <span class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-bold uppercase">
+                        Priority Alert
+                      </span>
+                    )}
+                  </div>
+                  <h3 class="text-lg sm:text-xl font-black tracking-tight text-white leading-snug transition-transform duration-300 group-hover:translate-x-1.5 group-hover:text-[#FFB300]">
+                    {post.data.title}
+                  </h3>
+                  <p class="text-xs text-slate-300 mt-1 line-clamp-2 leading-relaxed">
+                    {post.data.summary}
+                  </p>
+                </div>
+
+                <!-- Kinetic Action Sweep -->
+                <div class="md:col-span-3 flex md:justify-end">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#FFB300] group-hover:gap-3 transition-all">
+                    <span>Read Alert</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
 
       <!-- Direct Contact Strip -->
       <div class="mt-12 rounded-2xl bg-[#0A2563] text-white border-t-4 border-[#F97316] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
