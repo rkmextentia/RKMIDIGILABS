@@ -4,6 +4,7 @@ date: 2026-12-25
 category: "India Cyber Safety"
 tags: ["Banking Cyberattack", "India Cyber Safety", "Digital Defense", "Cyber Defense", "RKMIDIGILABS"]
 summary: "A late December 2026 wave of cyber incidents across seven Indian banks, 100+ Rajasthan government websites, Iberia, and global retail — and why everyone needs cyber defense today."
+image: "/images/cand-cyber.jpg"
 featured: true
 published: true
 readTime: "6 min read"
