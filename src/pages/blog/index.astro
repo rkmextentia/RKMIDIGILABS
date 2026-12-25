@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import ZoomGroupBanner from '../../components/ZoomGroupBanner.astro';
+import KineticThreatTicker from '../../components/KineticThreatTicker.astro';
 import { getCollection } from 'astro:content';
 
 const allPosts = await getCollection('blog');
@@ -73,6 +74,9 @@ const filterTabs = [
         Daily articles, framework breakdowns, and practical India-focused cyber safety guides covering digital arrest scams, UPI fraud, deepfakes, cloud outages, and enterprise GRC.
       </p>
     </div>
+
+    <!-- Kinetic Typography Threat Showcase -->
+    <KineticThreatTicker />
 
     <!-- Free Live Zoom Session Announcement Banner -->
     <div class="mb-8">
