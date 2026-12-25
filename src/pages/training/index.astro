@@ -176,33 +176,6 @@ const threatArticles = (await getCollection('blog'))
         </div>
       </section>
 
-      <!-- Direct Contact Strip -->
-      <div class="mt-12 rounded-2xl bg-[#0A2563] text-white border-t-4 border-[#F97316] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-black">Contact for More Details &amp; Upcoming Batches</h2>
-          <p class="text-xs sm:text-sm text-slate-200 mt-1 font-mono">
-            Email: <a href={`mailto:${TRAINING_CONTACT.email}`} class="text-amber-300 underline">{TRAINING_CONTACT.email}</a>
-            &nbsp;|&nbsp;
-            Mobile: <a href={TRAINING_CONTACT.telHref} class="text-amber-300 underline">{TRAINING_CONTACT.mobile}</a>
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-3 shrink-0">
-          <a
-            href={`mailto:${TRAINING_CONTACT.email}?subject=RKMIDIGILABS%20Training%20Details`}
-            class="px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold transition-colors"
-          >
-            Email Us
-          </a>
-          <a
-            href={TRAINING_CONTACT.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-5 py-2.5 rounded-xl bg-[#0047AB] hover:bg-[#00398F] text-white text-xs font-bold transition-colors"
-          >
-            WhatsApp ({TRAINING_CONTACT.mobile})
-          </a>
-        </div>
-      </div>
     </div>
   </section>
 </BaseLayout>
