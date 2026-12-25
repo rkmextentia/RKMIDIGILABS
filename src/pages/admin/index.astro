@@ -328,6 +328,7 @@ const staticPosts = staticCollection.map(p => ({
       <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
         <div class="text-xs font-bold text-[#041133]">Blog Actions — Add, Import CSV/Excel, or Manage Articles</div>
         <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="bulk-delete-blogs-btn" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">Bulk Delete Blogs (<span id="blogs-selected-count">0</span>)</button>
           <label class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
             Import Blogs CSV/Excel
             <input type="file" id="import-blogs-file" accept=".csv,.xlsx,.xls" class="hidden" />
@@ -382,6 +383,7 @@ const staticPosts = staticCollection.map(p => ({
           <table class="w-full text-left text-xs">
             <thead class="bg-slate-100 text-slate-700 uppercase font-mono tracking-wider border-b border-slate-200">
               <tr>
+                <th class="py-3 px-4 w-10"><input type="checkbox" id="select-all-blogs" class="cursor-pointer" aria-label="Select all blog posts" /></th>
                 <th class="py-3 px-4">Title & Details</th>
                 <th class="py-3 px-4">Category</th>
                 <th class="py-3 px-4">Published Date</th>
@@ -1163,7 +1165,7 @@ const staticPosts = staticCollection.map(p => ({
     if (posts.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="6" class="py-12 text-center text-slate-500">
+          <td colspan="7" class="py-12 text-center text-slate-500">
             <p class="text-sm font-bold text-slate-700">No blog posts found.</p>
             <p class="text-xs text-slate-400 mt-1">Click "+ New Post / Video" above to create your first article.</p>
           </td>
@@ -1179,6 +1181,7 @@ const staticPosts = staticCollection.map(p => ({
 
       return `
         <tr class="hover:bg-slate-50/80 transition-colors">
+          <td class="py-3.5 px-4"><input type="checkbox" class="blog-row-check cursor-pointer" data-slug="${post.slug}" aria-label="Select ${post.title}" /></td>
           <td class="py-3.5 px-4">
             <div class="flex items-center gap-2.5">
               ${isFeatured ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider">FEATURED</span>` : ''}
@@ -2915,5 +2918,62 @@ const staticPosts = staticCollection.map(p => ({
 
   renderEnquiryTable('contact');
   renderEnquiryTable('consult');
+
+  // ---- BULK SELECT & BULK DELETE FOR BLOGS ----
+  function updateBlogsSelectedCount() {
+    const count = document.querySelectorAll('.blog-row-check:checked').length;
+    const el = document.getElementById('blogs-selected-count');
+    if (el) el.textContent = String(count);
+  }
+
+  document.getElementById('select-all-blogs')?.addEventListener('change', (e) => {
+    const checked = (e.target as HTMLInputElement).checked;
+    document.querySelectorAll<HTMLInputElement>('.blog-row-check').forEach((cb) => { cb.checked = checked; });
+    updateBlogsSelectedCount();
+  });
+
+  document.addEventListener('change', (e) => {
+    if ((e.target as HTMLElement)?.classList.contains('blog-row-check')) {
+      const all = document.querySelectorAll('.blog-row-check').length;
+      const sel = document.querySelectorAll('.blog-row-check:checked').length;
+      const selectAll = document.getElementById('select-all-blogs') as HTMLInputElement | null;
+      if (selectAll) selectAll.checked = all > 0 && sel === all;
+      updateBlogsSelectedCount();
+    }
+  });
+
+  document.getElementById('bulk-delete-blogs-btn')?.addEventListener('click', async () => {
+    const slugs = Array.from(document.querySelectorAll<HTMLInputElement>('.blog-row-check:checked'))
+      .map((cb) => cb.dataset.slug || '')
+      .filter(Boolean);
+    if (slugs.length === 0) {
+      showToast('Select at least one blog post first.', true);
+      return;
+    }
+    if (!confirm(`Delete ${slugs.length} selected blog post(s)?`)) return;
+
+    try {
+      const deleted: string[] = JSON.parse(localStorage.getItem('rkmidigi_deleted_posts') || '[]');
+      slugs.forEach((s) => { if (!deleted.includes(s)) deleted.push(s); });
+      localStorage.setItem('rkmidigi_deleted_posts', JSON.stringify(deleted));
+
+      const custom: any[] = JSON.parse(localStorage.getItem('rkmidigi_custom_posts') || '[]');
+      localStorage.setItem('rkmidigi_custom_posts', JSON.stringify(custom.filter((p) => !slugs.includes(p.slug))));
+
+      try {
+        const bc = new BroadcastChannel('rkmidigi_blog_channel');
+        bc.postMessage({ type: 'bulk_delete', slugs });
+        bc.close();
+      } catch {}
+
+      const selectAll = document.getElementById('select-all-blogs') as HTMLInputElement | null;
+      if (selectAll) selectAll.checked = false;
+      await fetchPosts();
+      updateBlogsSelectedCount();
+      showToast(`Deleted ${slugs.length} blog post(s).`);
+    } catch (err: any) {
+      showToast(err.message || 'Bulk delete failed', true);
+    }
+  });
 </script>
 </BaseLayout>
