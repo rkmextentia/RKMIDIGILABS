@@ -238,6 +238,14 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
           Training
         </a>
 
+        <!-- 6. Blog -->
+        <a
+          href="/blog"
+          class={`px-2.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${currentPath.startsWith('/blog') ? 'text-white bg-blue-600/25 border border-sky-400/30' : 'text-slate-200 hover:text-white hover:bg-[#0f1f3a]'}`}
+        >
+          Blog
+        </a>
+
         <!-- 7. Contact -->
         <a
           href="/contact"
@@ -275,6 +283,15 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-sm transition-colors whitespace-nowrap"
         >
           <span>Book a Consultation</span>
+        </a>
+
+        <a
+          href="/login"
+          data-cta="header_student_login"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-[#071A4A] hover:bg-[#163F93] text-sky-200 hover:text-white border border-sky-400/40 transition-colors whitespace-nowrap"
+          title="Student Login & Sign Up"
+        >
+          <span>Student Login</span>
         </a>
       </div>
 
@@ -324,7 +341,9 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
       <a href="/products" class="block px-3 py-2 rounded-lg text-amber-300 font-bold hover:text-white hover:bg-[#132645]">Products (5 Launched Tools)</a>
       <a href="/telemetry" class="block px-3 py-2 rounded-lg text-sky-300 hover:text-white hover:bg-[#132645]">Telemetry &amp; Core Computations</a>
       <a href="/training" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Training</a>
+      <a href="/blog" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Blog</a>
       <a href="/contact" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Contact Us</a>
+      <a href="/login" class="block px-3 py-2 rounded-lg text-sky-300 font-bold hover:text-white hover:bg-[#132645]">Student Login / Sign Up</a>
       <a href="/social-studio" class="block px-3 py-2 rounded-lg text-amber-300 font-bold hover:text-white hover:bg-[#132645]">Create Social Post</a>
     </div>
 
