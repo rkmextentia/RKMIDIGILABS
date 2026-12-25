@@ -162,10 +162,16 @@ const staticPosts = staticCollection.map(p => ({
         <div class="px-6 py-4 bg-sky-50 border-b border-sky-200 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-black text-[#041133]">Contact Enquiries (from /contact)</h2>
-            <p class="text-xs text-slate-600">View, edit status/notes, or delete enquiries submitted on the Contact Us form in this browser.</p>
+            <p class="text-xs text-slate-600">Add, view, edit, bulk delete, or import/export CSV &amp; Excel files.</p>
           </div>
-          <div class="flex items-center gap-2">
-            <button type="button" id="add-sample-contact-btn" class="px-3 py-1.5 rounded-lg bg-white border border-sky-300 text-sky-900 text-xs font-bold hover:bg-sky-100 cursor-pointer">+ Add Enquiry</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="bulk-delete-contact-btn" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">Bulk Delete (<span id="contact-selected-count">0</span>)</button>
+            <label class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+              Import CSV/Excel
+              <input type="file" id="import-contact-file" accept=".csv,.xlsx,.xls" class="hidden" />
+            </label>
+            <button type="button" id="export-contact-btn" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-100 cursor-pointer">Export CSV</button>
+            <button type="button" id="add-sample-contact-btn" class="px-3 py-1.5 rounded-lg bg-[#0A2563] text-white text-xs font-bold hover:bg-[#163F93] cursor-pointer">+ Add Enquiry</button>
             <button type="button" id="close-contact-panel-btn" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-300 cursor-pointer">Close</button>
           </div>
         </div>
@@ -173,6 +179,7 @@ const staticPosts = staticCollection.map(p => ({
           <table class="w-full text-left text-xs">
             <thead class="bg-slate-100 text-slate-700 uppercase font-mono border-b border-slate-200">
               <tr>
+                <th class="py-3 px-4 w-10"><input type="checkbox" id="select-all-contact" class="cursor-pointer" aria-label="Select all contact enquiries" /></th>
                 <th class="py-3 px-4">Ref / Date</th>
                 <th class="py-3 px-4">Name &amp; Contact</th>
                 <th class="py-3 px-4">Topic</th>
@@ -189,10 +196,16 @@ const staticPosts = staticCollection.map(p => ({
         <div class="px-6 py-4 bg-indigo-50 border-b border-indigo-200 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-black text-[#041133]">Request a Consultation Enquiries (from Homepage)</h2>
-            <p class="text-xs text-slate-600">View, edit status/notes, or delete consultation requests submitted on the Homepage form in this browser.</p>
+            <p class="text-xs text-slate-600">Add, view, edit, bulk delete, or import/export CSV &amp; Excel files.</p>
           </div>
-          <div class="flex items-center gap-2">
-            <button type="button" id="add-sample-consult-btn" class="px-3 py-1.5 rounded-lg bg-white border border-indigo-300 text-indigo-900 text-xs font-bold hover:bg-indigo-100 cursor-pointer">+ Add Enquiry</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="bulk-delete-consult-btn" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">Bulk Delete (<span id="consult-selected-count">0</span>)</button>
+            <label class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+              Import CSV/Excel
+              <input type="file" id="import-consult-file" accept=".csv,.xlsx,.xls" class="hidden" />
+            </label>
+            <button type="button" id="export-consult-btn" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-100 cursor-pointer">Export CSV</button>
+            <button type="button" id="add-sample-consult-btn" class="px-3 py-1.5 rounded-lg bg-[#0A2563] text-white text-xs font-bold hover:bg-[#163F93] cursor-pointer">+ Add Enquiry</button>
             <button type="button" id="close-consult-panel-btn" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-300 cursor-pointer">Close</button>
           </div>
         </div>
@@ -200,6 +213,7 @@ const staticPosts = staticCollection.map(p => ({
           <table class="w-full text-left text-xs">
             <thead class="bg-slate-100 text-slate-700 uppercase font-mono border-b border-slate-200">
               <tr>
+                <th class="py-3 px-4 w-10"><input type="checkbox" id="select-all-consult" class="cursor-pointer" aria-label="Select all consultation enquiries" /></th>
                 <th class="py-3 px-4">Ref / Date</th>
                 <th class="py-3 px-4">Name &amp; Contact</th>
                 <th class="py-3 px-4">Track / Country</th>
@@ -310,6 +324,17 @@ const staticPosts = staticCollection.map(p => ({
 
     <!-- TAB 1: Articles & Media Section -->
     <div id="section-articles" class="space-y-6">
+      <!-- Quick Add / Import / Export Bar for Blogs -->
+      <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="text-xs font-bold text-[#041133]">Blog Actions — Add, Import CSV/Excel, or Manage Articles</div>
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+            Import Blogs CSV/Excel
+            <input type="file" id="import-blogs-file" accept=".csv,.xlsx,.xls" class="hidden" />
+          </label>
+          <a href="/admin/new" class="px-3.5 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold transition-colors">+ Add Blog</a>
+        </div>
+      </div>
       <!-- Posts Filter & Search -->
       <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
         <div class="w-full sm:w-80 relative">
@@ -2542,12 +2567,14 @@ const staticPosts = staticCollection.map(p => ({
     if (!tbody) return;
 
     if (list.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-500">No ${type === 'contact' ? 'contact' : 'consultation'} enquiries saved in this browser yet.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500">No ${type === 'contact' ? 'contact' : 'consultation'} enquiries saved in this browser yet.</td></tr>`;
+      updateSelectedCount(type);
       return;
     }
 
     tbody.innerHTML = list.map((item: any) => `
       <tr class="hover:bg-slate-50">
+        <td class="py-3 px-4"><input type="checkbox" class="enq-row-check-${type} cursor-pointer" data-id="${item.id}" /></td>
         <td class="py-3 px-4 font-mono">
           <div class="font-bold text-[#041133]">${item.id || '-'}</div>
           <div class="text-[10px] text-slate-500">${item.timestamp || ''}</div>
@@ -2569,7 +2596,196 @@ const staticPosts = staticCollection.map(p => ({
         </td>
       </tr>
     `).join('');
+    const selectAll = document.getElementById(`select-all-${type}`) as HTMLInputElement | null;
+    if (selectAll) selectAll.checked = false;
+    updateSelectedCount(type);
   }
+
+  function updateSelectedCount(type: 'contact' | 'consult') {
+    const checked = document.querySelectorAll(`.enq-row-check-${type}:checked`).length;
+    const el = document.getElementById(`${type}-selected-count`);
+    if (el) el.textContent = String(checked);
+  }
+
+  function bindBulkControls(type: 'contact' | 'consult') {
+    const key = type === 'contact' ? CONTACT_KEY : CONSULT_KEY;
+    document.getElementById(`select-all-${type}`)?.addEventListener('change', (e) => {
+      const checked = (e.target as HTMLInputElement).checked;
+      document.querySelectorAll<HTMLInputElement>(`.enq-row-check-${type}`).forEach((cb) => { cb.checked = checked; });
+      updateSelectedCount(type);
+    });
+    document.addEventListener('change', (e) => {
+      if ((e.target as HTMLElement)?.classList.contains(`enq-row-check-${type}`)) updateSelectedCount(type);
+    });
+    document.getElementById(`bulk-delete-${type}-btn`)?.addEventListener('click', () => {
+      const ids = Array.from(document.querySelectorAll<HTMLInputElement>(`.enq-row-check-${type}:checked`)).map((cb) => cb.dataset.id);
+      if (ids.length === 0) { showToast('Select at least one enquiry first.', true); return; }
+      if (!confirm(`Delete ${ids.length} selected ${type} enquiry record(s)?`)) return;
+      saveList(key, loadList(key).filter((x: any) => !ids.includes(x.id)));
+      renderEnquiryTable(type);
+      showToast(`Deleted ${ids.length} enquiry record(s).`);
+    });
+    document.getElementById(`export-${type}-btn`)?.addEventListener('click', () => {
+      const list = loadList(key);
+      const headers = type === 'contact'
+        ? ['id', 'timestamp', 'name', 'email', 'phone', 'company', 'topic', 'status', 'message']
+        : ['id', 'timestamp', 'name', 'email', 'phone', 'track', 'country', 'status', 'notes'];
+      const esc = (v: any) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const csv = [headers.join(','), ...list.map((row: any) => headers.map((h) => esc(row[h])).join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `rkmidigilabs-${type}-enquiries.csv`;
+      a.click();
+    });
+  }
+  bindBulkControls('contact');
+  bindBulkControls('consult');
+
+  // Zero-cost CSV parser + on-demand SheetJS loader for Excel (.xlsx / .xls)
+  function parseCsvText(text: string): Record<string, string>[] {
+    const rows: string[][] = [];
+    let row: string[] = [];
+    let val = '';
+    let inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === '"' && text[i + 1] === '"') { val += '"'; i++; }
+      else if (ch === '"') { inQuotes = !inQuotes; }
+      else if (ch === ',' && !inQuotes) { row.push(val.trim()); val = ''; }
+      else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+        if (ch === '\r' && text[i + 1] === '\n') i++;
+        row.push(val.trim());
+        if (row.some((c) => c !== '')) rows.push(row);
+        row = []; val = '';
+      } else { val += ch; }
+    }
+    if (val.length || row.length) { row.push(val.trim()); if (row.some((c) => c !== '')) rows.push(row); }
+    if (rows.length < 2) return [];
+    const headers = rows[0].map((h) => h.toLowerCase().trim());
+    return rows.slice(1).map((r) => {
+      const obj: Record<string, string> = {};
+      headers.forEach((h, idx) => { obj[h] = r[idx] || ''; });
+      return obj;
+    });
+  }
+
+  async function parseImportFile(file: File): Promise<Record<string, any>[]> {
+    if (file.name.toLowerCase().endsWith('.csv')) {
+      return parseCsvText(await file.text());
+    }
+    // Load SheetJS on-demand from jsDelivr CDN (zero bundle cost)
+    if (!(window as any).XLSX) {
+      await new Promise<void>((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('Could not load Excel parser CDN. Please use CSV format.'));
+        document.head.appendChild(s);
+      });
+    }
+    const XLSX = (window as any).XLSX;
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    const raw = XLSX.utils.sheet_to_json(ws, { defval: '' }) as Record<string, any>[];
+    return raw.map((r) => {
+      const norm: Record<string, any> = {};
+      Object.keys(r).forEach((k) => { norm[k.toLowerCase().trim()] = String(r[k] ?? '').trim(); });
+      return norm;
+    });
+  }
+
+  const pick = (r: Record<string, any>, keys: string[]) => keys.map((k) => r[k]).find((v) => v && String(v).trim()) || '';
+
+  document.getElementById('import-contact-file')?.addEventListener('change', async (e) => {
+    const input = e.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      const rows = await parseImportFile(file);
+      const list = loadList(CONTACT_KEY);
+      const ts = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+      rows.forEach((r, idx) => {
+        list.unshift({
+          id: pick(r, ['id', 'ref', 'reference']) || `RKMI-IMP-${Date.now().toString().slice(-4)}${idx}`,
+          timestamp: pick(r, ['timestamp', 'date']) || ts,
+          name: pick(r, ['name', 'full name', 'client']) || 'Imported Contact',
+          email: pick(r, ['email', 'mail']),
+          phone: pick(r, ['phone', 'mobile', 'whatsapp']),
+          company: pick(r, ['company', 'organization', 'org']),
+          topic: pick(r, ['topic', 'subject', 'service', 'track']) || 'General Enquiry',
+          message: pick(r, ['message', 'notes', 'query']),
+          status: pick(r, ['status']) || 'New',
+        });
+      });
+      saveList(CONTACT_KEY, list);
+      renderEnquiryTable('contact');
+      showToast(`Imported ${rows.length} contact enquiry row(s).`);
+    } catch (err: any) {
+      showToast(err.message || 'Import failed', true);
+    } finally { input.value = ''; }
+  });
+
+  document.getElementById('import-consult-file')?.addEventListener('change', async (e) => {
+    const input = e.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      const rows = await parseImportFile(file);
+      const list = loadList(CONSULT_KEY);
+      const ts = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+      rows.forEach((r, idx) => {
+        list.unshift({
+          id: pick(r, ['id', 'ref', 'reference']) || `CONS-IMP-${Date.now().toString().slice(-4)}${idx}`,
+          timestamp: pick(r, ['timestamp', 'date']) || ts,
+          name: pick(r, ['name', 'full name', 'client']) || 'Imported Lead',
+          email: pick(r, ['email', 'mail']),
+          phone: pick(r, ['phone', 'mobile', 'whatsapp']),
+          track: pick(r, ['track', 'course', 'topic', 'subject']) || 'General Career Guidance',
+          country: pick(r, ['country', 'location']) || 'India',
+          notes: pick(r, ['notes', 'message', 'goal']),
+          status: pick(r, ['status']) || 'New',
+        });
+      });
+      saveList(CONSULT_KEY, list);
+      renderEnquiryTable('consult');
+      showToast(`Imported ${rows.length} consultation enquiry row(s).`);
+    } catch (err: any) {
+      showToast(err.message || 'Import failed', true);
+    } finally { input.value = ''; }
+  });
+
+  document.getElementById('import-blogs-file')?.addEventListener('change', async (e) => {
+    const input = e.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      const rows = await parseImportFile(file);
+      const existing = JSON.parse(localStorage.getItem('rkmidigi_custom_posts') || '[]');
+      const today = new Date().toISOString().split('T')[0];
+      rows.forEach((r, idx) => {
+        const title = pick(r, ['title', 'headline', 'name']) || `Imported Article ${idx + 1}`;
+        const slug = pick(r, ['slug']) || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        existing.unshift({
+          slug,
+          title,
+          category: pick(r, ['category']) || 'India Cyber Safety',
+          date: pick(r, ['date']) || today,
+          summary: pick(r, ['summary', 'description', 'excerpt']) || title,
+          tags: (pick(r, ['tags']) || 'Cybersecurity').split(/[;,]/).map((t: string) => t.trim()).filter(Boolean),
+          readTime: pick(r, ['readtime', 'read time']) || '4 min read',
+          published: true,
+          body: pick(r, ['body', 'content']) || title,
+          author: 'RKMIDIGILABS',
+        });
+      });
+      localStorage.setItem('rkmidigi_custom_posts', JSON.stringify(existing));
+      await fetchPosts();
+      showToast(`Imported ${rows.length} blog post(s).`);
+    } catch (err: any) {
+      showToast(err.message || 'Blog import failed', true);
+    } finally { input.value = ''; }
+  });
 
   function openEnqModal(type: 'contact' | 'consult', id: string | null) {
     const key = type === 'contact' ? CONTACT_KEY : CONSULT_KEY;
