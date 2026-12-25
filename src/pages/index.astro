@@ -3,12 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BookMeetingSection from '../components/BookMeetingSection.astro';
 import ZoomGroupBanner from '../components/ZoomGroupBanner.astro';
 import { TRAINING_COURSES } from '../lib/training-data';
-import { getCollection } from 'astro:content';
-
-const recentPosts = (await getCollection('blog'))
-  .filter((p) => p.data.published !== false)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 3);
 
 const outcomeCards = [
   {
@@ -511,47 +505,9 @@ const jsonLdFaq = {
     </div>
   </section>
 
-  <!-- BAND 7: LATEST INSIGHTS & CONCISE FAQS -->
+  <!-- BAND 7: CONCISE FAQS -->
   <section class="py-16 lg:py-20 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-        <div>
-          <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#EA580C] mb-2">
-            Latest Insights
-          </p>
-          <h2 class="text-3xl font-black text-[#041133] tracking-tight">
-            Articles &amp; threat advisories
-          </h2>
-        </div>
-        <a href="/blog" class="text-sm font-bold text-[#041133] hover:text-[#EA580C] underline underline-offset-4">
-          All articles →
-        </a>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-        {recentPosts.map((post) => (
-          <a
-            href={`/blog/${post.slug}`}
-            class="group border-t-2 border-[#041133] hover:border-[#EA580C] pt-5 flex flex-col justify-between transition-colors"
-          >
-            <div>
-              <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0047AB] mb-2">
-                {post.data.category} • {post.data.readTime}
-              </div>
-              <h3 class="text-lg font-black text-[#041133] group-hover:text-[#EA580C] leading-snug transition-colors">
-                {post.data.title}
-              </h3>
-              <p class="mt-2.5 text-sm text-slate-600 line-clamp-2 leading-relaxed">
-                {post.data.summary}
-              </p>
-            </div>
-            <div class="mt-5 text-xs font-bold text-[#041133] group-hover:text-[#EA580C]">
-              Read article →
-            </div>
-          </a>
-        ))}
-      </div>
-
       <!-- Minimal FAQs -->
       <div class="max-w-3xl">
         <h2 class="text-2xl font-black text-[#041133] tracking-tight mb-4">
