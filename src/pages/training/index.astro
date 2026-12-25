@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ZoomGroupBanner from '../../components/ZoomGroupBanner.astro';
-import KineticThreatTicker from '../../components/KineticThreatTicker.astro';
 import { getCollection } from 'astro:content';
 import { TRAINING_COURSES, TRAINING_CONTACT } from '../../lib/training-data';
 
@@ -61,9 +60,6 @@ const threatArticles = (await getCollection('blog'))
       <div class="mb-8">
         <ZoomGroupBanner />
       </div>
-
-      <!-- Kinetic Typography Cyber Threat Alert Wall -->
-      <KineticThreatTicker />
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {TRAINING_COURSES.map((course, idx) => (
           <article class="bg-white rounded-2xl border border-slate-200 hover:border-[#F97316]/70 shadow-sm hover:shadow-lg transition-all p-6 flex flex-col justify-between">
