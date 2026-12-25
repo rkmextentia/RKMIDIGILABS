@@ -165,39 +165,186 @@ const jsonLdFaq = {
     </div>
   </section>
 
-  <!-- BAND 2: CLEAN EDITORIAL STATEMENT (Generous Whitespace) -->
-  <section class="py-16 lg:py-24 bg-white border-b border-slate-200">
+  <!-- BAND 2: DISTINCT CAREER CONSULTATION & GUIDANCE SECTION (Original RKMIDIGILABS Layout) -->
+  <section id="career-consultation" class="py-16 lg:py-20 bg-[#EEF2F9] border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-        <div class="lg:col-span-5">
-          <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#EA580C] mb-3">
-            Who We Are
-          </p>
-          <h2 class="text-3xl sm:text-4xl font-black text-[#041133] tracking-tight leading-[1.12]">
-            Practical expertise, taught clearly.
-          </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+        <!-- LEFT: Architectural Navy Form Panel (Reversed & Distinct Composition) -->
+        <div class="lg:col-span-6 order-2 lg:order-1">
+          <form
+            id="home-career-form"
+            class="bg-[#041133] text-white border-t-4 border-[#EA580C] p-7 sm:p-9 shadow-xl"
+          >
+            <div class="mb-6">
+              <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#FFB300]">
+                Free Career Guidance
+              </p>
+              <h2 class="mt-1.5 text-2xl sm:text-3xl font-black tracking-tight text-white">
+                Request a Consultation
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="hc-name" class="block text-[11px] font-mono uppercase tracking-wider text-slate-300 mb-1.5">Full Name *</label>
+                <input
+                  id="hc-name"
+                  type="text"
+                  required
+                  placeholder="Your full name"
+                  class="w-full px-3.5 py-2.5 bg-[#071A4A] border border-white/20 text-white text-sm placeholder-slate-400 focus:outline-none focus:border-[#F97316]"
+                />
+              </div>
+              <div>
+                <label for="hc-phone" class="block text-[11px] font-mono uppercase tracking-wider text-slate-300 mb-1.5">Phone / WhatsApp *</label>
+                <input
+                  id="hc-phone"
+                  type="tel"
+                  required
+                  placeholder="+91 ..."
+                  class="w-full px-3.5 py-2.5 bg-[#071A4A] border border-white/20 text-white text-sm placeholder-slate-400 focus:outline-none focus:border-[#F97316]"
+                />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="hc-email" class="block text-[11px] font-mono uppercase tracking-wider text-slate-300 mb-1.5">Email Address *</label>
+                <input
+                  id="hc-email"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full px-3.5 py-2.5 bg-[#071A4A] border border-white/20 text-white text-sm placeholder-slate-400 focus:outline-none focus:border-[#F97316]"
+                />
+              </div>
+              <div>
+                <label for="hc-track" class="block text-[11px] font-mono uppercase tracking-wider text-slate-300 mb-1.5">Interested Track</label>
+                <select
+                  id="hc-track"
+                  class="w-full px-3.5 py-2.5 bg-[#071A4A] border border-white/20 text-white text-sm focus:outline-none focus:border-[#F97316]"
+                >
+                  <option value="Cybersecurity Training">Cybersecurity Training</option>
+                  <option value="SOC Training">SOC Training</option>
+                  <option value="ServiceNow GRC">ServiceNow GRC</option>
+                  <option value="RMF">RMF</option>
+                  <option value="AIGP">AIGP</option>
+                  <option value="CISSP">CISSP</option>
+                  <option value="CISM">CISM</option>
+                  <option value="SAP PP Training">SAP PP Training</option>
+                  <option value="Odoo ERP Training">Odoo ERP Training</option>
+                  <option value="General Career Guidance">General Career Guidance</option>
+                </select>
+              </div>
+              <div>
+                <label for="hc-country" class="block text-[11px] font-mono uppercase tracking-wider text-slate-300 mb-1.5">Country</label>
+                <select
+                  id="hc-country"
+                  class="w-full px-3.5 py-2.5 bg-[#071A4A] border border-white/20 text-white text-sm focus:outline-none focus:border-[#F97316]"
+                >
+                  <option value="India">India</option>
+                  <option value="United States">United States</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="UAE">UAE</option>
+                  <option value="Singapore">Singapore</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="mt-6 w-full py-3.5 px-5 bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-black tracking-wide transition-colors cursor-pointer"
+            >
+              Request Free Consultation →
+            </button>
+
+            <div id="hc-confirmation" class="hidden mt-5 p-4 bg-[#071A4A] border border-emerald-400/50 text-xs text-slate-200 space-y-3">
+              <div class="font-bold text-emerald-300">Ready to send your consultation request:</div>
+              <div class="flex flex-wrap gap-2.5">
+                <a id="hc-wa-link" href="https://wa.me/918421801742" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold transition-colors">
+                  Send on WhatsApp (8421801742) ↗
+                </a>
+                <a id="hc-mail-link" href="mailto:rkmvedant@gmail.com" class="px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold transition-colors">
+                  Send via Email ↗
+                </a>
+              </div>
+            </div>
+          </form>
         </div>
 
-        <div class="lg:col-span-7">
-          <p class="text-lg sm:text-xl text-slate-700 leading-relaxed font-normal">
-            RKMIDIGILABS helps individuals and enterprise teams move from theory to execution — covering modern cybersecurity defense, governance frameworks, AI risk readiness, and core ERP workflows.
+        <!-- RIGHT: Clean Editorial Copy & Real Training Scope -->
+        <div class="lg:col-span-6 order-1 lg:order-2">
+          <div class="w-12 h-1 bg-[#EA580C] mb-5"></div>
+          <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#0047AB] mb-3">
+            Start Your Path • Practical Mentorship
+          </p>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-[#041133] tracking-tight leading-[1.08]">
+            Plan your transition into Cybersecurity, GRC &amp; Enterprise IT
+          </h2>
+          <p class="mt-5 text-base text-slate-700 leading-relaxed">
+            Whether you are moving from a non-IT background, sharpening SOC and GRC skills, or upskilling a corporate team, get clear guidance on the right learning track before you commit.
           </p>
 
-          <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-bold">
+          <ul class="mt-6 space-y-3 text-sm text-slate-700">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 bg-[#041133] text-[#FFB300] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span>Direct consultation and roadmap aligned with your current role and goals.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 bg-[#041133] text-[#FFB300] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span>Starter previews and upcoming live Zoom orientation begin at <strong>₹0</strong>.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 bg-[#041133] text-[#FFB300] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span>Flexible batch coordination across <strong>IST</strong> and <strong>EST</strong> timezones.</span>
+            </li>
+          </ul>
+
+          <div class="mt-7 pt-6 border-t border-slate-300 flex flex-wrap gap-2">
+            {['Cybersecurity', 'SOC', 'ServiceNow GRC', 'RMF', 'AIGP', 'CISSP', 'CISM', 'SAP PP', 'Odoo ERP'].map((label) => (
+              <a
+                href="/training"
+                class="px-2.5 py-1 bg-white border border-slate-300 hover:border-[#EA580C] text-[11px] font-mono font-bold text-[#041133] hover:text-[#EA580C] transition-colors"
+              >
+                {label}
+              </a>
+            ))}
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-bold">
             <a href="mailto:rkmvedant@gmail.com" class="text-[#041133] hover:text-[#EA580C] transition-colors">
               rkmvedant@gmail.com
             </a>
             <a href="tel:+918421801742" class="text-[#041133] hover:text-[#EA580C] transition-colors">
               +91 8421801742
             </a>
-            <a href="/courses" class="text-[#0047AB] hover:text-[#EA580C] transition-colors">
-              Starter Previews (₹0) →
-            </a>
           </div>
         </div>
+
       </div>
     </div>
   </section>
+
+  <script>
+    const careerForm = document.getElementById('home-career-form') as HTMLFormElement | null;
+    const confirmation = document.getElementById('hc-confirmation');
+    const waLink = document.getElementById('hc-wa-link') as HTMLAnchorElement | null;
+    const mailLink = document.getElementById('hc-mail-link') as HTMLAnchorElement | null;
+
+    careerForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = (document.getElementById('hc-name') as HTMLInputElement)?.value.trim() || '';
+      const phone = (document.getElementById('hc-phone') as HTMLInputElement)?.value.trim() || '';
+      const email = (document.getElementById('hc-email') as HTMLInputElement)?.value.trim() || '';
+      const track = (document.getElementById('hc-track') as HTMLSelectElement)?.value || 'General Career Guidance';
+      const country = (document.getElementById('hc-country') as HTMLSelectElement)?.value || 'India';
+
+      const msg = `Hi RKMIDIGILABS,\n\nI would like a FREE Career Consultation.\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nTrack: ${track}\nCountry: ${country}`;
+
+      if (waLink) waLink.href = `https://wa.me/918421801742?text=${encodeURIComponent(msg)}`;
+      if (mailLink) mailLink.href = `mailto:rkmvedant@gmail.com?subject=${encodeURIComponent(`Career Consultation Request: ${track}`)}&body=${encodeURIComponent(msg)}`;
+      confirmation?.classList.remove('hidden');
+    });
+  </script>
 
   <!-- BAND 3: SPLIT PHOTO + 9 ACTIVE TRAINING TRACKS (Thoughtworks Editorial Split) -->
   <section class="grid grid-cols-1 lg:grid-cols-12 border-b border-slate-200 bg-slate-50">
