@@ -29,4 +29,4 @@ India's Digital Personal Data Protection (DPDP) Act emphasizes lawful consent, p
 We are organizing a **Free Live Cybersecurity & Data Protection Session on Zoom — Coming Soon** to equip Indian citizens, students, and professionals with everyday defense habits and career-ready training insights.
 
 - **Explore All Training Courses:** [Visit /training](/training)
-- **Contact for Free Session Updates:** [Contact Page](/contact) | Email: **rkmvedant@gmail.com** | Mobile: **9371650121**
+- **Contact for Free Session Updates:** [Contact Page](/contact) | Email: **rkmvedant@gmail.com** | Mobile: **8421801742**

@@ -1,4 +1,4 @@
-﻿export interface Lesson {
+export interface Lesson {
   id: string;
   orderIndex: number;
   title: string;
@@ -163,7 +163,7 @@ export const TRAINING_CLIPS_LOW_COST: LowCostTrainingClip[] = [
     duration: "65 mins (4 Clips)",
     priceInr: 5999,
     originalPriceInr: 15999,
-    availabilityLabel: "Private Vault Release • Contact +91 9371650121 for Fees",
+    availabilityLabel: "Private Vault Release • Contact +91 8421801742 for Fees",
     summary: "Focused lab recordings demonstrating BloodHound attack path graphing, TGS ticket extraction signals, and Event ID 4769 anomaly indicators — unavailable on public YouTube.",
     includedTopics: [
       "BloodHound privilege escalation path analysis",
@@ -179,7 +179,7 @@ export const TRAINING_CLIPS_LOW_COST: LowCostTrainingClip[] = [
     duration: "80 mins (5 Clips)",
     priceInr: 5999,
     originalPriceInr: 15999,
-    availabilityLabel: "Private Cohort Recording • Contact +91 9371650121 for Fees",
+    availabilityLabel: "Private Cohort Recording • Contact +91 8421801742 for Fees",
     summary: "Recorded practitioner clips covering alert deduplication, false-positive suppression, and ransomware pre-encryption event correlation for corporate SOC analysts.",
     includedTopics: [
       "Multi-stage auth failure & impossible-travel correlation logic",
@@ -195,7 +195,7 @@ export const TRAINING_CLIPS_LOW_COST: LowCostTrainingClip[] = [
     duration: "75 mins (5 Clips)",
     priceInr: 4999,
     originalPriceInr: 14999,
-    availabilityLabel: "Early Access Training Vault • Contact +91 9371650121 for Fees",
+    availabilityLabel: "Early Access Training Vault • Contact +91 8421801742 for Fees",
     summary: "Closed-cohort technical demonstrations on indirect RAG prompt injection, system prompt leakage testing, and NIST AI RMF MEASURE scoring.",
     includedTopics: [
       "RAG context poisoning & tool-calling boundary probes",
@@ -211,7 +211,7 @@ export const TRAINING_CLIPS_LOW_COST: LowCostTrainingClip[] = [
     duration: "55 mins (4 Clips)",
     priceInr: 3999,
     originalPriceInr: 12999,
-    availabilityLabel: "Restricted GRC Vault • Contact +91 9371650121 for Fees",
+    availabilityLabel: "Restricted GRC Vault • Contact +91 8421801742 for Fees",
     summary: "Step-by-step non-public walkthroughs of Statement of Applicability (SoA), AI System Impact Assessment (AIIA), and live auditor interview simulations.",
     includedTopics: [
       "Mapping Annex A evidence artifacts to ticketing workflows",
@@ -860,8 +860,8 @@ export const COURSES: Course[] = [
     slug: "information-security-foundations-cyber-hygiene",
     title: "Information Security Foundations & Cyber Hygiene Basics",
     subtitle: "Accessible Starter Track for Teams, Students & Business Professionals",
-    summary: "Clear, practical everyday cybersecurity essentials covering ISO 27001 core principles, password and MFA hygiene, backend safety, and phishing awareness. Contact +91 9371650121 for fees.",
-    description: "Designed as an accessible starter track so individuals, college cohorts, and business staff can immediately build clean security awareness before stepping up to practitioner tracks or vital masterclasses. Contact +91 9371650121 for enrollment and fee assistance.",
+    summary: "Clear, practical everyday cybersecurity essentials covering ISO 27001 core principles, password and MFA hygiene, backend safety, and phishing awareness. Contact +91 8421801742 for fees.",
+    description: "Designed as an accessible starter track so individuals, college cohorts, and business staff can immediately build clean security awareness before stepping up to practitioner tracks or vital masterclasses. Contact +91 8421801742 for enrollment and fee assistance.",
     category: "Cyber Hygiene",
     level: "Beginner",
     pricingTier: "Starter Track",

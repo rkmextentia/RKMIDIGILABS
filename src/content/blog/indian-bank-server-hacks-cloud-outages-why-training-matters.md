@@ -37,4 +37,4 @@ Whether you are a citizen wanting to stay safe online, a student building a care
 We are launching a **Free Live Cybersecurity Awareness & Career Guidance Session on Zoom — Coming Soon**, open to all Indians wanting practical protection skills and a clear roadmap into Cybersecurity, SOC, GRC, and AI Governance.
 
 - **Browse All Training:** [Explore RKMIDIGILABS Training](/training)
-- **Register Your Interest:** [Contact Page](/contact) | Email: **rkmvedant@gmail.com** | Mobile: **9371650121**
+- **Register Your Interest:** [Contact Page](/contact) | Email: **rkmvedant@gmail.com** | Mobile: **8421801742**

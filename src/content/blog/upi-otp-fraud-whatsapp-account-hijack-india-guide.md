@@ -40,4 +40,4 @@ Dialing unknown `*21*` or `*401*` codes shared by "delivery agents" can silently
 Want to learn how to protect yourself, your parents, and your workplace from real mobile and payment attacks? RKMIDIGILABS is hosting a **Free Live Cybersecurity Awareness Session on Zoom — Coming Soon**.
 
 - **Explore Training Programs:** [View Training Courses](/training)
-- **For Upcoming Zoom Date & Details:** [Contact Us](/contact) | Email: **rkmvedant@gmail.com** | Mobile: **9371650121**
+- **For Upcoming Zoom Date & Details:** [Contact Us](/contact) | Email: **rkmvedant@gmail.com** | Mobile: **8421801742**

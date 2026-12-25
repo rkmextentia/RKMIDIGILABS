@@ -33,4 +33,4 @@ Even if an organization restores from backup, attackers threaten to publish stol
 Every learner can begin with our **₹0 starter previews and free live Zoom awareness session** before choosing a structured track.
 
 - **Explore Courses (Starts at ₹0):** [RKMIDIGILABS Courses](/courses)
-- **Contact for Full Cohort Details:** [Contact Page](/contact) | Call/WhatsApp: **+91 9371650121** | Email: **rkmvedant@gmail.com**
+- **Contact for Full Cohort Details:** [Contact Page](/contact) | Call/WhatsApp: **+91 8421801742** | Email: **rkmvedant@gmail.com**

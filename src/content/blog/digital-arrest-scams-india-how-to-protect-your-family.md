@@ -35,4 +35,4 @@ There is **no legal concept called "digital arrest"** under Indian law. Real pol
 RKMIDIGILABS is announcing a **Free Live Cybersecurity Awareness Session on Zoom (Coming Soon)** specifically for Indian families, students, working professionals, and business teams — covering live scam recognition, account hardening, and practical protection steps.
 
 - **Explore Training Programs:** [View all 9 active training courses](/training)
-- **Reserve Interest / Details:** [Contact Us](/contact) | Email: **rkmvedant@gmail.com** | Mobile: **9371650121**
+- **Reserve Interest / Details:** [Contact Us](/contact) | Email: **rkmvedant@gmail.com** | Mobile: **8421801742**

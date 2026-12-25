@@ -32,4 +32,4 @@ With accessible generative AI tools, scammers no longer need complex studios to 
 Join our upcoming **Free Live Zoom Session (Coming Soon)** to see practical ways Indian families and companies can recognize AI-powered scams and protect themselves confidently.
 
 - **Explore Training:** [View Training Programs](/training)
-- **Contact for Zoom Updates:** [Contact Us](/contact) | Email: **rkmvedant@gmail.com** | Mobile: **9371650121**
+- **Contact for Zoom Updates:** [Contact Us](/contact) | Email: **rkmvedant@gmail.com** | Mobile: **8421801742**

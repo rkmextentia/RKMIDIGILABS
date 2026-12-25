@@ -30,4 +30,4 @@ While headlines focus on major server breaches, the **highest daily volume of cy
 Build practical defense habits right away with our **₹0 starter previews** and **Free Live Zoom Session — Coming Soon**.
 
 - **Explore Courses (Starts at ₹0):** [RKMIDIGILABS Courses](/courses)
-- **Training & Guidance:** [Contact Page](/contact) | Call/WhatsApp: **+91 9371650121** | Email: **rkmvedant@gmail.com**
+- **Training & Guidance:** [Contact Page](/contact) | Call/WhatsApp: **+91 8421801742** | Email: **rkmvedant@gmail.com**

@@ -319,7 +319,7 @@ export class RajeshConversationEngine {
     if (low.includes('book') || low.includes('meeting') || low.includes('consult') || low.includes('call')) {
       return [
         { label: 'Jump to Booking Calendar →', type: 'scroll', target: '#book-meeting' },
-        { label: 'WhatsApp +91 9371650121', type: 'whatsapp', value: 'Hi Rajesh, I would like to book a Cybersecurity / GRC consultation.' },
+        { label: 'WhatsApp +91 8421801742', type: 'whatsapp', value: 'Hi Rajesh, I would like to book a Cybersecurity / GRC consultation.' },
       ];
     }
     if (low.includes('train') || low.includes('aigp') || low.includes('course') || low.includes('cert')) {
@@ -344,7 +344,7 @@ export class RajeshConversationEngine {
     // 1. Booking & Contact Intent
     if (low.includes('book') || low.includes('schedule') || low.includes('meeting') || low.includes('consult') || low.includes('price') || low.includes('cost')) {
       return {
-        text: `You can book a direct 30–45 minute consultation with Principal Lead **Rajesh Kishinchand Bhagia** (10:00 AM – 7:00 PM IST, EST overlap supported), or reach out via WhatsApp (+91 9371650121) and email (rkmvedant@gmail.com).`,
+        text: `You can book a direct 30–45 minute consultation with Principal Lead **Rajesh Kishinchand Bhagia** (10:00 AM – 7:00 PM IST, EST overlap supported), or reach out via WhatsApp (+91 8421801742) and email (rkmvedant@gmail.com).`,
         speakText: `You can book a consultation directly with Rajesh Kishinchand Bhagia between 10 AM and 7 PM Indian Standard Time, or connect on WhatsApp.`,
         speakVariants: {
           'exec-mumbai': 'Certainly! You can book a 30 to 45 minute consultation directly with Rajesh Kishinchand Bhagia between 10 AM and 7 PM IST, or ping him straight on WhatsApp.',
@@ -357,7 +357,7 @@ export class RajeshConversationEngine {
         actions: [
           { label: 'Select Slot on Calendar →', type: 'scroll', target: '#book-meeting' },
           { label: 'Open Quick Enquiry Form', type: 'modal', service: 'Executive Cybersecurity & GRC Consultation' },
-          { label: 'WhatsApp +91 9371650121', type: 'whatsapp', value: 'Hi Rajesh Kishinchand Bhagia, I would like to schedule a consultation.' },
+          { label: 'WhatsApp +91 8421801742', type: 'whatsapp', value: 'Hi Rajesh Kishinchand Bhagia, I would like to schedule a consultation.' },
         ],
       };
     }

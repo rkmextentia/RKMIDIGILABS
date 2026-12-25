@@ -14,10 +14,10 @@ export interface TrainingCourse {
 
 export const TRAINING_CONTACT = {
   email: 'rkmvedant@gmail.com',
-  mobile: '9371650121',
-  mobileDisplay: '+91 9371650121',
-  telHref: 'tel:+919371650121',
-  whatsappHref: 'https://wa.me/919371650121',
+  mobile: '8421801742',
+  mobileDisplay: '+91 8421801742',
+  telHref: 'tel:+918421801742',
+  whatsappHref: 'https://wa.me/918421801742',
 };
 
 export const TRAINING_COURSES: TrainingCourse[] = [
@@ -65,7 +65,7 @@ export const TRAINING_COURSES: TrainingCourse[] = [
     ],
     seoTitle: 'SOC Training — SIEM & Incident Response | RKMIDIGILABS',
     seoDescription:
-      'Practical SOC Training for L1/L2 analysts covering SIEM triage, MITRE ATT&CK, threat detection & incident response. Contact 9371650121 for details.',
+      'Practical SOC Training for L1/L2 analysts covering SIEM triage, MITRE ATT&CK, threat detection & incident response. Contact 8421801742 for details.',
   },
   {
     slug: 'servicenow-grc',
@@ -111,7 +111,7 @@ export const TRAINING_COURSES: TrainingCourse[] = [
     ],
     seoTitle: 'RMF Training — NIST SP 800-37 & 800-53 | RKMIDIGILABS',
     seoDescription:
-      'Structured RMF Training covering Prepare through Monitor under NIST SP 800-37 Rev. 2, 800-53 controls & POA&M workflows. Contact 9371650121.',
+      'Structured RMF Training covering Prepare through Monitor under NIST SP 800-37 Rev. 2, 800-53 controls & POA&M workflows. Contact 8421801742.',
   },
   {
     slug: 'aigp',
@@ -134,7 +134,7 @@ export const TRAINING_COURSES: TrainingCourse[] = [
     ],
     seoTitle: 'AIGP Training — AI Governance & ISO 42001 | RKMIDIGILABS',
     seoDescription:
-      'Independent AIGP Training aligned with IAPP AIGP domains, EU AI Act, NIST AI RMF & ISO 42001. Contact rkmvedant@gmail.com or 9371650121.',
+      'Independent AIGP Training aligned with IAPP AIGP domains, EU AI Act, NIST AI RMF & ISO 42001. Contact rkmvedant@gmail.com or 8421801742.',
   },
   {
     slug: 'cissp',
@@ -157,7 +157,7 @@ export const TRAINING_COURSES: TrainingCourse[] = [
     ],
     seoTitle: 'CISSP Training — 8 Security Domains Prep | RKMIDIGILABS',
     seoDescription:
-      'Structured CISSP Training covering all 8 ISC2 domains from risk management to security operations. Contact rkmvedant@gmail.com or 9371650121.',
+      'Structured CISSP Training covering all 8 ISC2 domains from risk management to security operations. Contact rkmvedant@gmail.com or 8421801742.',
   },
   {
     slug: 'cism',
@@ -180,7 +180,7 @@ export const TRAINING_COURSES: TrainingCourse[] = [
     ],
     seoTitle: 'CISM Training — Security Management Prep | RKMIDIGILABS',
     seoDescription:
-      'Executive CISM Training covering governance, risk, security program & incident management domains. Contact rkmvedant@gmail.com or 9371650121.',
+      'Executive CISM Training covering governance, risk, security program & incident management domains. Contact rkmvedant@gmail.com or 8421801742.',
   },
   {
     slug: 'sap-pp-training',
@@ -203,7 +203,7 @@ export const TRAINING_COURSES: TrainingCourse[] = [
     ],
     seoTitle: 'SAP PP Training — Production Planning & MRP | RKMIDIGILABS',
     seoDescription:
-      'Practical SAP PP Training covering BOM, routing, MRP, production orders & ERP integration. Contact rkmvedant@gmail.com or 9371650121.',
+      'Practical SAP PP Training covering BOM, routing, MRP, production orders & ERP integration. Contact rkmvedant@gmail.com or 8421801742.',
   },
   {
     slug: 'odoo-erp-training',
@@ -226,6 +226,6 @@ export const TRAINING_COURSES: TrainingCourse[] = [
     ],
     seoTitle: 'Odoo ERP Training — Functional Modules & Setup | RKMIDIGILABS',
     seoDescription:
-      'Hands-on Odoo ERP Training covering CRM, Sales, Inventory, Purchase & Accounting workflows. Contact rkmvedant@gmail.com or 9371650121.',
+      'Hands-on Odoo ERP Training covering CRM, Sales, Inventory, Purchase & Accounting workflows. Contact rkmvedant@gmail.com or 8421801742.',
   },
 ];
