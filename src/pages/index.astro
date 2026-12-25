@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BookMeetingSection from '../components/BookMeetingSection.astro';
 import ZoomGroupBanner from '../components/ZoomGroupBanner.astro';
 import { TRAINING_COURSES } from '../lib/training-data';
-import { PRODUCTS } from '../lib/products-data';
 import { getCollection } from 'astro:content';
 
 const recentPosts = (await getCollection('blog'))
@@ -11,34 +10,63 @@ const recentPosts = (await getCollection('blog'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
 
-const trainingCaseStudies = [
+const outcomeCards = [
   {
-    index: '01',
-    track: 'CYBERSECURITY & SOC TRAINING',
-    title: 'Enterprise Cybersecurity, SOC Operations & Incident Response Readiness',
-    summary: 'Applied project covering phishing defense, SIEM log correlation, alert triage, and incident escalation aligned directly with our Cybersecurity Training and SOC Training cohorts.',
+    headline: 'Audit-ready governance workflows',
+    description: 'Turning complex ISO 27001, ISO 42001, SOC 2, and NIST RMF obligations into clear, repeatable policies and evidence checklists while keeping your team in control.',
+    cta: 'Explore GRC & RMF',
     href: '/training',
   },
   {
-    index: '02',
-    track: 'SERVICENOW GRC & RMF',
-    title: 'ServiceNow GRC & NIST RMF Control Implementation',
-    summary: 'Structured implementation walking through policy workflows, risk registers, and all 7 NIST SP 800-37 RMF steps from Prepare and Categorize through Continuous Monitoring.',
+    headline: 'Faster threat triage & defense',
+    description: 'Equipping analysts and everyday employees to spot phishing, ransomware, and cloud misconfigurations early — reducing incident chaos before breaches escalate.',
+    cta: 'Explore Cyber & SOC',
     href: '/training',
   },
   {
-    index: '03',
-    track: 'AIGP, CISSP & CISM',
-    title: 'AI Governance & Security Leadership Certification Blueprint',
-    summary: 'Role-based leadership project aligning AI risk assessments with the IAPP AIGP body of knowledge alongside CISSP domains and CISM governance management.',
+    headline: 'Practical AI & ERP readiness',
+    description: 'Building role-based capability across IAPP AIGP AI risk governance, CISSP/CISM leadership, SAP PP production planning, and Odoo ERP workflows.',
+    cta: 'Explore all 9 courses',
     href: '/training',
   },
+];
+
+const businessUseCases = [
   {
-    index: '04',
-    track: 'SAP PP & ODOO ERP',
-    title: 'SAP PP Production Planning & Odoo ERP Workflow Implementation',
-    summary: 'Hands-on configuration covering SAP PP master data, BOMs, MRP runs, and production orders plus Odoo ERP CRM, Sales, Purchase, Inventory, and Accounting flows.',
-    href: '/training',
+    num: '01',
+    name: 'Cybersecurity',
+    objective: 'Reduce breach & human-error exposure',
+    solution: 'Trains employees and IT teams to recognize phishing, protect credentials with MFA, harden endpoints and cloud access, and stop everyday attacks before financial or data loss occurs.',
+  },
+  {
+    num: '02',
+    name: 'SOC',
+    objective: 'Detect & contain incidents earlier',
+    solution: 'Builds structured Security Operations capability — monitoring SIEM logs, correlating alerts, triaging true threats quickly, and running clear escalation playbooks to minimize downtime.',
+  },
+  {
+    num: '03',
+    name: 'GRC',
+    objective: 'Pass audits & accelerate enterprise deals',
+    solution: 'Replaces spreadsheet chaos with ServiceNow GRC workflows, centralized risk registers, mapped control libraries, and continuous compliance evidence ready for buyer and regulator reviews.',
+  },
+  {
+    num: '04',
+    name: 'AIGP',
+    objective: 'Deploy AI safely & lawfully',
+    solution: 'Aligns product, legal, and IT leaders around global AI regulations, bias and impact assessments, transparency requirements, and human oversight so AI initiatives scale without regulatory risk.',
+  },
+  {
+    num: '05',
+    name: 'CISSP',
+    objective: 'Align security architecture with business goals',
+    solution: 'Equips senior engineers and security leads to design resilient networks, IAM controls, and risk-informed architecture decisions across all 8 ISC2 domains — protecting revenue and reputation.',
+  },
+  {
+    num: '06',
+    name: 'RMF',
+    objective: 'Standardize risk decisions across systems',
+    solution: 'Operationalizes all 7 NIST SP 800-37 Risk Management Framework steps — from Prepare and Categorize through Assess, Authorize, and Continuous Monitoring — for defensible system approvals.',
   },
 ];
 
@@ -227,65 +255,44 @@ const jsonLdFaq = {
     </div>
   </section>
 
-  <!-- BAND 4: TRAINING CASE STUDIES (Strictly Mapped to Our 9 Training Tracks) -->
-  <section id="case-studies-showcase" class="relative overflow-hidden bg-[#041133] text-white py-16 lg:py-24 border-b border-[#163F93]">
-    <!-- Subtle architectural cyber backdrop image -->
-    <img
-      src="/images/cand-cyber.jpg"
-      alt=""
-      width="1600"
-      height="900"
-      loading="lazy"
-      decoding="async"
-      aria-hidden="true"
-      class="absolute inset-0 w-full h-full object-cover opacity-[0.11] pointer-events-none"
-    />
-
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div class="max-w-2xl">
-          <div class="w-10 h-1 bg-[#EA580C] mb-5"></div>
-          <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#FFB300] mb-2">
-            Training Case Studies
-          </p>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-            Applied projects across every track we teach
-          </h2>
+  <!-- BAND 4: OUTCOMES WE HELP DELIVER (Thoughtworks-Style 3-Card Layout) -->
+  <section id="outcomes" class="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#041133] leading-[1.12]">
+          <span class="text-[#EA580C]">Outcomes we help build</span> for banks, enterprises, SMEs and teams
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
+          Modern organizations operate systems they cannot switch off. Our training and advisory programs focus on practical capability — without hype or fabricated metrics.
+        </p>
+        <div class="mt-6">
+          <a
+            href="/training"
+            class="inline-flex items-center gap-1.5 text-sm font-bold text-[#041133] hover:text-[#EA580C] transition-colors"
+          >
+            <span>Explore training programs</span>
+            <span aria-hidden="true" class="text-[#EA580C]">›</span>
+          </a>
         </div>
-        <a
-          href="/training"
-          class="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-[#FFB300] underline underline-offset-4 shrink-0 transition-colors"
-        >
-          <span>Explore Training</span>
-          <span aria-hidden="true">→</span>
-        </a>
       </div>
 
-      <!-- Clean Editorial Ruled Rows (Zero Cluttered Boxes) -->
-      <div class="border-t border-white/20">
-        {trainingCaseStudies.map((cs) => (
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {outcomeCards.map((card) => (
           <a
-            href={cs.href}
-            class="group block py-8 border-b border-white/20 transition-colors hover:bg-white/[0.04] px-2 -mx-2"
+            href={card.href}
+            class="group bg-[#F1F3F5] hover:bg-[#EAECEF] transition-colors p-8 flex flex-col justify-between border-b-[5px] border-[#EA580C]"
           >
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start lg:items-center">
-              <div class="lg:col-span-3">
-                <span class="text-xs font-mono text-[#FFB300] font-bold">{cs.index}</span>
-                <div class="text-xl sm:text-2xl font-black text-sky-300 leading-snug tracking-tight uppercase mt-1">{cs.track}</div>
-              </div>
-              <div class="lg:col-span-4">
-                <h3 class="text-xl sm:text-2xl font-black text-white leading-snug group-hover:text-[#FFB300] transition-colors">
-                  {cs.title}
-                </h3>
-              </div>
-              <div class="lg:col-span-4">
-                <p class="text-sm text-slate-300 leading-relaxed">
-                  {cs.summary}
-                </p>
-              </div>
-              <div class="lg:col-span-1 flex lg:justify-end text-xl font-bold text-[#FFB300] group-hover:translate-x-1.5 transition-transform">
-                →
-              </div>
+            <div>
+              <h3 class="text-2xl sm:text-3xl font-black text-[#041133] leading-tight tracking-tight">
+                {card.headline}
+              </h3>
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                {card.description}
+              </p>
+            </div>
+            <div class="mt-8 inline-flex items-center gap-1.5 text-sm font-bold text-[#041133] group-hover:text-[#EA580C] transition-colors">
+              <span>{card.cta}</span>
+              <span aria-hidden="true" class="text-[#EA580C] group-hover:translate-x-1 transition-transform">›</span>
             </div>
           </a>
         ))}
@@ -293,41 +300,58 @@ const jsonLdFaq = {
     </div>
   </section>
 
-  <!-- BAND 5: 5 IN-HOUSE PLATFORMS (Minimal White Strip) -->
-  <section class="py-16 bg-white border-b border-slate-200">
+  <!-- BAND 5: 6 BUSINESS-OBJECTIVE USE CASES -->
+  <section id="business-use-cases" class="py-16 lg:py-24 bg-[#F7F8FA] border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div class="max-w-2xl">
+          <div class="w-10 h-1 bg-[#EA580C] mb-4"></div>
           <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-[#0047AB] mb-2">
-            Tools &amp; Platforms
+            Business Use Cases • 6 Core Disciplines
           </p>
-          <h2 class="text-2xl sm:text-3xl font-black text-[#041133] tracking-tight">
-            Five platforms supporting our practice
+          <h2 class="text-3xl sm:text-4xl font-black text-[#041133] tracking-tight leading-tight">
+            How each track solves real business objectives
           </h2>
         </div>
-        <a href="/products" class="text-sm font-bold text-[#041133] hover:text-[#EA580C] underline underline-offset-4">
-          View all 5 products →
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-1.5 text-sm font-bold text-[#041133] hover:text-[#EA580C] underline underline-offset-4 shrink-0 transition-colors"
+        >
+          <span>Discuss your use case</span>
+          <span aria-hidden="true">→</span>
         </a>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-slate-200">
-        {PRODUCTS.map((p) => (
-          <a
-            href={`/products/${p.slug}`}
-            class="group p-6 border-r border-b border-slate-200 hover:bg-slate-50 transition-colors flex flex-col justify-between"
-          >
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {businessUseCases.map((uc) => (
+          <article class="bg-white border border-slate-200 border-t-4 border-t-[#041133] hover:border-t-[#EA580C] p-7 transition-colors flex flex-col justify-between">
             <div>
-              <div class="text-[10px] font-mono font-bold uppercase text-[#EA580C] mb-2">
-                {p.category}
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-mono font-bold text-[#EA580C]">{uc.num}</span>
+                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
+                  Use Case
+                </span>
               </div>
-              <h3 class="text-base font-black text-[#041133] group-hover:text-[#0047AB] leading-snug">
-                {p.shortName}
+              <h3 class="text-2xl font-black text-[#041133] tracking-tight">
+                {uc.name}
               </h3>
+              <p class="mt-2 text-xs font-mono font-bold uppercase tracking-wide text-[#0047AB]">
+                Objective: {uc.objective}
+              </p>
+              <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+                {uc.solution}
+              </p>
             </div>
-            <div class="mt-6 text-xs font-bold text-[#041133] group-hover:text-[#EA580C]">
-              Explore →
+            <div class="mt-6 pt-4 border-t border-slate-100">
+              <a
+                href="/training"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-[#041133] hover:text-[#EA580C] transition-colors"
+              >
+                <span>Explore {uc.name} training</span>
+                <span aria-hidden="true" class="text-[#EA580C]">›</span>
+              </a>
             </div>
-          </a>
+          </article>
         ))}
       </div>
     </div>
