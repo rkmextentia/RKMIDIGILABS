@@ -2591,31 +2591,54 @@ const staticPosts = staticCollection.map(p => ({
   const panelsWrap = document.getElementById('admin-enquiries-panels');
   const contactPanel = document.getElementById('panel-contact-enquiries');
   const consultPanel = document.getElementById('panel-consult-enquiries');
+  const sectionArticles = document.getElementById('section-articles');
+  const sectionCourses = document.getElementById('section-courses');
+  const sectionStudents = document.getElementById('section-students');
+  const sectionInquiries = document.getElementById('section-inquiries');
 
-  document.getElementById('quick-contact-enq-btn')?.addEventListener('click', () => {
-    panelsWrap?.classList.remove('hidden');
-    contactPanel?.classList.remove('hidden');
-    renderEnquiryTable('contact');
-    contactPanel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  });
-  document.getElementById('quick-consult-enq-btn')?.addEventListener('click', () => {
-    panelsWrap?.classList.remove('hidden');
-    consultPanel?.classList.remove('hidden');
-    renderEnquiryTable('consult');
-    consultPanel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  });
-  document.getElementById('quick-blog-btn')?.addEventListener('click', () => {
-    document.getElementById('tab-btn-articles')?.click();
-    document.getElementById('section-articles')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  });
-  document.getElementById('close-contact-panel-btn')?.addEventListener('click', () => {
+  function hideAllAdminSections() {
     contactPanel?.classList.add('hidden');
-    if (consultPanel?.classList.contains('hidden')) panelsWrap?.classList.add('hidden');
-  });
-  document.getElementById('close-consult-panel-btn')?.addEventListener('click', () => {
     consultPanel?.classList.add('hidden');
-    if (contactPanel?.classList.contains('hidden')) panelsWrap?.classList.add('hidden');
+    panelsWrap?.classList.add('hidden');
+    sectionArticles?.classList.add('hidden');
+    sectionCourses?.classList.add('hidden');
+    sectionStudents?.classList.add('hidden');
+    sectionInquiries?.classList.add('hidden');
+  }
+
+  function showOnlyAdminSection(target: 'contact' | 'consult' | 'blog') {
+    hideAllAdminSections();
+    if (target === 'contact') {
+      panelsWrap?.classList.remove('hidden');
+      contactPanel?.classList.remove('hidden');
+      renderEnquiryTable('contact');
+      contactPanel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else if (target === 'consult') {
+      panelsWrap?.classList.remove('hidden');
+      consultPanel?.classList.remove('hidden');
+      renderEnquiryTable('consult');
+      consultPanel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else {
+      sectionArticles?.classList.remove('hidden');
+      sectionArticles?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  document.getElementById('quick-contact-enq-btn')?.addEventListener('click', () => showOnlyAdminSection('contact'));
+  document.getElementById('quick-consult-enq-btn')?.addEventListener('click', () => showOnlyAdminSection('consult'));
+  document.getElementById('quick-blog-btn')?.addEventListener('click', () => showOnlyAdminSection('blog'));
+
+  // Also ensure clicking any tab bar button hides the Contact/Consultation enquiry panels
+  ['tab-btn-articles', 'tab-btn-courses', 'tab-btn-students', 'tab-btn-inquiries'].forEach((btnId) => {
+    document.getElementById(btnId)?.addEventListener('click', () => {
+      contactPanel?.classList.add('hidden');
+      consultPanel?.classList.add('hidden');
+      panelsWrap?.classList.add('hidden');
+    });
   });
+
+  document.getElementById('close-contact-panel-btn')?.addEventListener('click', () => showOnlyAdminSection('blog'));
+  document.getElementById('close-consult-panel-btn')?.addEventListener('click', () => showOnlyAdminSection('blog'));
   document.getElementById('add-sample-contact-btn')?.addEventListener('click', () => openEnqModal('contact', null));
   document.getElementById('add-sample-consult-btn')?.addEventListener('click', () => openEnqModal('consult', null));
   document.getElementById('enq-modal-close')?.addEventListener('click', () => document.getElementById('enq-crud-modal')?.classList.add('hidden'));
