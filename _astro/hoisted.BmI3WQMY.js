@@ -1,0 +1,1 @@
+import"./hoisted.DCoB97Me.js";document.querySelectorAll("[data-copy-post]").forEach(t=>{t.addEventListener("click",async()=>{const o=t.getAttribute("data-copy-post")||"";try{await navigator.clipboard.writeText(o);const e=t.textContent;t.textContent="Copied Post ✓",setTimeout(()=>{t.textContent=e},2e3)}catch{}})});
