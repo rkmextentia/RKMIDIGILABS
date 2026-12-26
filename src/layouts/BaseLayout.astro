@@ -48,16 +48,51 @@ const {
     />
   </head>
   <body class="festive-bg text-slate-900 flex flex-col min-h-screen overflow-x-hidden">
+    <!-- Auto-revert festive theme back to original on January 2, 2027 (00:00 IST) -->
+    <script is:inline>
+      (function () {
+        try {
+          var cutoff = Date.parse('2027-01-02T00:00:00+05:30');
+          var params = new URLSearchParams(window.location.search);
+          var now = params.get('preview_date') ? Date.parse(params.get('preview_date')) : Date.now();
+          if (!isNaN(now) && now >= cutoff) {
+            document.documentElement.classList.add('festive-expired');
+            document.body.classList.remove('festive-bg');
+            document.body.classList.add('bg-white');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Festive Christmas & New Year Top Banner -->
     <div
       id="festive-season-banner"
       role="banner"
-      class="w-full text-center text-white text-xs sm:text-sm font-bold tracking-wide py-2 px-4 border-b-2 border-amber-400/80 shadow-sm"
-      style="background: linear-gradient(90deg, #7F1D1D 0%, #B91C1C 30%, #14532D 70%, #0F3D24 100%);"
+      class="festive-only relative w-full overflow-hidden text-center text-white text-xs sm:text-sm font-bold tracking-wide py-2.5 px-4 border-b-2 border-amber-400/90 shadow-md"
+      style="background: linear-gradient(90deg, #7F1D1D 0%, #B91C1C 28%, #991B1B 48%, #14532D 72%, #0F3D24 100%);"
     >
-      <span aria-hidden="true">🎄</span>
-      <span class="mx-2">Merry Christmas and Happy New Year!</span>
-      <span aria-hidden="true">✨</span>
+      <span class="festive-lights-strip" aria-hidden="true"></span>
+      <span class="relative z-10 inline-flex items-center justify-center flex-wrap gap-2">
+        <span aria-hidden="true">🎄</span>
+        <span>Merry Christmas and Happy New Year!</span>
+        <span aria-hidden="true">✨</span>
+        <span class="hidden sm:inline text-amber-200 font-mono text-[11px] font-semibold">• Season&apos;s Greetings from RKMIDIGILABS</span>
+        <span aria-hidden="true">🎉</span>
+      </span>
+    </div>
+
+    <!-- Subtle Decorative Falling Snowflakes & Gold Sparkles (pointer-events: none) -->
+    <div id="festive-snow-layer" class="festive-only festive-snow-layer" aria-hidden="true">
+      <span class="snowflake" style="left:4%; animation-duration:11s; animation-delay:0s; font-size:14px;">❄</span>
+      <span class="snowflake sparkle" style="left:12%; animation-duration:14s; animation-delay:2s; font-size:12px;">✦</span>
+      <span class="snowflake" style="left:21%; animation-duration:12s; animation-delay:4s; font-size:16px;">❅</span>
+      <span class="snowflake sparkle" style="left:33%; animation-duration:15s; animation-delay:1s; font-size:11px;">✦</span>
+      <span class="snowflake" style="left:45%; animation-duration:13s; animation-delay:3.5s; font-size:15px;">❄</span>
+      <span class="snowflake sparkle" style="left:57%; animation-duration:16s; animation-delay:0.5s; font-size:13px;">✧</span>
+      <span class="snowflake" style="left:68%; animation-duration:12.5s; animation-delay:2.5s; font-size:15px;">❅</span>
+      <span class="snowflake sparkle" style="left:79%; animation-duration:14.5s; animation-delay:4.5s; font-size:12px;">✦</span>
+      <span class="snowflake" style="left:88%; animation-duration:11.5s; animation-delay:1.8s; font-size:16px;">❄</span>
+      <span class="snowflake sparkle" style="left:95%; animation-duration:13.5s; animation-delay:3s; font-size:11px;">✧</span>
     </div>
     {showTopBanner && <TopBanner />}
     <Header />

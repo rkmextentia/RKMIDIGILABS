@@ -51,30 +51,40 @@
   }
 }
 
-/* Christmas & New Year Seasonal Background ONLY (preserves all cards, text & brand colors) */
+/* Christmas & New Year Seasonal Background & Elements (Auto-reverts Jan 2, 2027 IST) */
+.festive-expired .festive-only {
+  display: none !important;
+}
+
 .festive-bg {
-  background-color: #FFFDFB;
+  background-color: #FFFBF5;
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(220, 38, 38, 0.08) 0%, transparent 32%),
-    radial-gradient(circle at 88% 12%, rgba(21, 128, 61, 0.09) 0%, transparent 34%),
-    radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.09) 0%, transparent 38%),
-    radial-gradient(rgba(217, 119, 6, 0.18) 1.25px, transparent 1.25px),
-    radial-gradient(rgba(185, 28, 28, 0.12) 1.5px, transparent 1.5px),
-    radial-gradient(rgba(21, 128, 61, 0.12) 1.5px, transparent 1.5px);
+    radial-gradient(circle at 8% 12%, rgba(220, 38, 38, 0.14) 0%, transparent 32%),
+    radial-gradient(circle at 92% 10%, rgba(21, 128, 61, 0.15) 0%, transparent 34%),
+    radial-gradient(circle at 50% 52%, rgba(245, 158, 11, 0.11) 0%, transparent 42%),
+    radial-gradient(circle at 18% 88%, rgba(21, 128, 61, 0.11) 0%, transparent 34%),
+    radial-gradient(circle at 84% 86%, rgba(185, 28, 28, 0.11) 0%, transparent 34%),
+    radial-gradient(rgba(217, 119, 6, 0.24) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(185, 28, 28, 0.15) 1.8px, transparent 1.8px),
+    radial-gradient(rgba(21, 128, 61, 0.15) 1.8px, transparent 1.8px);
   background-size:
     100% 100%,
     100% 100%,
     100% 100%,
-    96px 96px,
-    144px 144px,
-    120px 120px;
+    100% 100%,
+    100% 100%,
+    88px 88px,
+    136px 136px,
+    112px 112px;
   background-position:
     0 0,
     0 0,
     0 0,
     0 0,
-    48px 36px,
-    24px 72px;
+    0 0,
+    0 0,
+    44px 30px,
+    22px 64px;
   background-attachment: fixed;
 }
 
@@ -83,7 +93,75 @@
 .festive-bg main > section.bg-slate-50,
 .festive-bg main > section.bg-\[\#F7F8FA\],
 .festive-bg main > section.bg-\[\#EEF2F9\] {
-  background-color: rgba(255, 253, 250, 0.78);
+  background-color: rgba(255, 251, 245, 0.72);
+}
+
+/* Twinkling fairy-light dots across top festive banner */
+.festive-lights-strip {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(253, 224, 71, 0.65) 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.45) 1.2px, transparent 1.8px);
+  background-size: 64px 20px, 96px 26px;
+  background-position: 0 3px, 28px 8px;
+  opacity: 0.6;
+  animation: festiveTwinkle 2.8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes festiveTwinkle {
+  from { opacity: 0.3; }
+  to { opacity: 0.85; }
+}
+
+/* Non-intrusive falling snowflakes & gold New Year sparkles */
+.festive-snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 40;
+}
+
+.snowflake {
+  position: fixed;
+  top: -28px;
+  color: rgba(56, 189, 248, 0.72);
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
+  user-select: none;
+  animation-name: festiveFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.snowflake.sparkle {
+  color: rgba(245, 158, 11, 0.8);
+  text-shadow: 0 0 6px rgba(253, 224, 71, 0.7);
+}
+
+@keyframes festiveFall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% { opacity: 0.85; }
+  88% { opacity: 0.7; }
+  100% {
+    transform: translate3d(28px, 108vh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-lights-strip,
+  .snowflake {
+    animation: none !important;
+  }
+  .festive-snow-layer {
+    display: none;
+  }
 }
 
 /* Crisp high-contrast black typography */
