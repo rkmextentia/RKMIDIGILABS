@@ -47,7 +47,18 @@ const {
       noindex={noindex}
     />
   </head>
-  <body class="bg-white text-slate-900 flex flex-col min-h-screen overflow-x-hidden">
+  <body class="festive-bg text-slate-900 flex flex-col min-h-screen overflow-x-hidden">
+    <!-- Festive Christmas & New Year Top Banner -->
+    <div
+      id="festive-season-banner"
+      role="banner"
+      class="w-full text-center text-white text-xs sm:text-sm font-bold tracking-wide py-2 px-4 border-b-2 border-amber-400/80 shadow-sm"
+      style="background: linear-gradient(90deg, #7F1D1D 0%, #B91C1C 30%, #14532D 70%, #0F3D24 100%);"
+    >
+      <span aria-hidden="true">🎄</span>
+      <span class="mx-2">Merry Christmas and Happy New Year!</span>
+      <span aria-hidden="true">✨</span>
+    </div>
     {showTopBanner && <TopBanner />}
     <Header />
     <main class="flex-1">
