@@ -62,38 +62,14 @@ const productsSchema = {
         </p>
 
         <div class="flex flex-wrap gap-3">
-          <a
-            href="#product-catalog"
-            data-cta="products_hero_explore"
-            class="px-5 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs sm:text-sm font-bold shadow-lg transition-colors"
-          >
-            Explore All 5 Products ↓
-          </a>
-          <a
-            href="/#book-meeting"
+          <button
+            type="button"
+            onclick="window.openInquiryModal && window.openInquiryModal('Live Product Demo Request', 'LIVE DEMO', 'Request a live demo of RKMIDIGILABS products.')"
             data-cta="products_hero_demo"
-            class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-lg transition-colors"
+            class="px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs sm:text-sm font-bold shadow-lg transition-colors cursor-pointer"
           >
-            Book a Live Product Demo
-          </a>
-          <a
-            href="https://wa.me/918421801742?text=Hello%20RKMIDIGILABS%2C%20I%20would%20like%20a%20demo%20of%20your%205%20newly%20launched%20products."
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cta="products_hero_whatsapp"
-            class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-xs sm:text-sm font-bold transition-colors"
-          >
-            WhatsApp Product Desk
-          </a>
-        </div>
-
-        <!-- Quick Product Anchor Pills -->
-        <div class="mt-8 pt-6 border-t border-slate-700/60 flex flex-wrap gap-2 text-xs font-mono">
-          {PRODUCTS.map(p => (
-            <a href={`/products/${p.slug}`} class="px-3 py-1.5 rounded-lg bg-[#091529] hover:bg-[#132645] text-sky-300 border border-blue-900/60 transition-colors">
-              {p.shortName} →
-            </a>
-          ))}
+            Request for Live Demo
+          </button>
         </div>
       </div>
     </div>
@@ -149,31 +125,15 @@ const productsSchema = {
                 ))}
               </div>
 
-              <!-- CTAs -->
+              <!-- CTA -->
               <div class="pt-3 flex flex-wrap items-center gap-3">
-                <a
-                  href={`/products/${product.slug}`}
-                  data-cta={`product_page_${product.slug}`}
-                  class="px-4 py-2.5 rounded-xl bg-[#0A2563] hover:bg-slate-800 text-white text-xs font-bold transition-colors"
-                >
-                  Open {product.shortName} Page →
-                </a>
-                {product.liveTryHref && (
-                  <a
-                    href={product.liveTryHref}
-                    data-cta={`product_live_${product.slug}`}
-                    class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-colors"
-                  >
-                    {product.liveTryLabel || 'Launch Live Simulator'}
-                  </a>
-                )}
                 <button
                   type="button"
                   onclick={`window.openInquiryModal && window.openInquiryModal('Product Demo & Licensing: ${product.name}', 'PRODUCT DEMO', 'Schedule a personalized walkthrough and licensing quote for ${product.shortName}.')`}
                   data-cta={`product_demo_btn_${product.slug}`}
-                  class="px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold transition-colors cursor-pointer"
+                  class="px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold transition-colors cursor-pointer"
                 >
-                  Request Live Demo
+                  Request for Live Demo
                 </button>
               </div>
             </div>
@@ -188,70 +148,4 @@ const productsSchema = {
     </div>
   </section>
 
-  <!-- LinkedIn & Industry Channel Promotion Toolkit -->
-  <section id="channel-promotion" class="py-14 bg-[#071122] text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-8">
-        <span class="text-xs font-mono font-bold uppercase tracking-wider text-sky-400">
-          LinkedIn &amp; Industry Outreach Kit
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">
-          Share &amp; Promote All 5 RKMIDIGILABS Tools Across LinkedIn &amp; GRC Communities
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
-          Copy pre-crafted LinkedIn product launch announcements with canonical UTM-ready links or open the one-click LinkedIn Share composer directly for each tool.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {PRODUCTS.map(product => {
-          const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://rkmidigilabs.vercel.app/products/${product.slug}?utm_source=linkedin&utm_medium=social&utm_campaign=product_launch`)}`;
-          return (
-            <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 flex flex-col justify-between">
-              <div>
-                <div class="text-[11px] font-mono text-emerald-400 font-bold mb-1">{product.shortName}</div>
-                <p class="text-xs text-slate-300 whitespace-pre-line bg-slate-950/80 border border-slate-800 rounded-xl p-3 mb-4 leading-relaxed max-h-40 overflow-y-auto">
-                  {product.linkedinPostDraft}
-                </p>
-              </div>
-              <div class="flex items-center gap-2">
-                <button
-                  type="button"
-                  data-copy-post={product.linkedinPostDraft}
-                  class="flex-1 py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700 transition-colors cursor-pointer"
-                >
-                  Copy LinkedIn Post
-                </button>
-                <a
-                  href={shareUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cta={`linkedin_share_${product.slug}`}
-                  class="py-2 px-3 rounded-lg bg-[#0A66C2] hover:bg-[#0955a3] text-white text-xs font-bold transition-colors"
-                >
-                  Share on LinkedIn ↗
-                </a>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <script>
-    document.querySelectorAll<HTMLButtonElement>('[data-copy-post]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const text = btn.getAttribute('data-copy-post') || '';
-        try {
-          await navigator.clipboard.writeText(text);
-          const orig = btn.textContent;
-          btn.textContent = 'Copied Post ✓';
-          setTimeout(() => {
-            btn.textContent = orig;
-          }, 2000);
-        } catch (_) {}
-      });
-    });
-  </script>
 </BaseLayout>
