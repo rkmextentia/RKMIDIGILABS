@@ -300,13 +300,16 @@ const jsonLdFaq = {
             </button>
 
             <div id="hc-confirmation" class="hidden mt-5 p-4 bg-emerald-50 border border-emerald-300 text-xs text-slate-800 space-y-3">
-              <div class="font-bold text-emerald-800">Ready to send your consultation request:</div>
+              <div id="hc-status-msg" class="font-bold text-emerald-800">Sending your consultation request to rkmvedant@gmail.com...</div>
               <div class="flex flex-wrap gap-2.5">
-                <a id="hc-wa-link" href="https://wa.me/918421801742" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold transition-colors">
-                  Send on WhatsApp (8421801742) ↗
+                <a id="hc-gmail-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=rkmvedant%40gmail.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold transition-colors">
+                  Open in Gmail ↗
                 </a>
                 <a id="hc-mail-link" href="mailto:rkmvedant@gmail.com" class="px-3.5 py-2 bg-[#041133] hover:bg-[#0047AB] text-white font-bold transition-colors">
-                  Send via Email ↗
+                  Send via Email App ↗
+                </a>
+                <a id="hc-wa-link" href="https://wa.me/918421801742" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold transition-colors">
+                  WhatsApp (8421801742) ↗
                 </a>
               </div>
             </div>
@@ -369,39 +372,85 @@ const jsonLdFaq = {
   <script>
     const careerForm = document.getElementById('home-career-form') as HTMLFormElement | null;
     const confirmation = document.getElementById('hc-confirmation');
+    const statusMsg = document.getElementById('hc-status-msg');
     const waLink = document.getElementById('hc-wa-link') as HTMLAnchorElement | null;
     const mailLink = document.getElementById('hc-mail-link') as HTMLAnchorElement | null;
+    const gmailLink = document.getElementById('hc-gmail-link') as HTMLAnchorElement | null;
 
-    careerForm?.addEventListener('submit', (e) => {
+    careerForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const submitBtn = careerForm.querySelector('button[type="submit"]') as HTMLButtonElement | null;
       const name = (document.getElementById('hc-name') as HTMLInputElement)?.value.trim() || '';
       const phone = (document.getElementById('hc-phone') as HTMLInputElement)?.value.trim() || '';
       const email = (document.getElementById('hc-email') as HTMLInputElement)?.value.trim() || '';
       const track = (document.getElementById('hc-track') as HTMLSelectElement)?.value || 'General Career Guidance';
       const country = (document.getElementById('hc-country') as HTMLSelectElement)?.value || 'India';
+      const refId = `CONS-${Date.now().toString().slice(-6)}`;
+      const timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+      const subject = `[RKMIDIGILABS Consultation #${refId}] ${track} — ${name}`;
 
-      const msg = `Hi RKMIDIGILABS,\n\nI would like a FREE Career Consultation.\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nTrack: ${track}\nCountry: ${country}`;
+      const msg =
+`========================================
+RKMIDIGILABS — CONSULTATION REQUEST
+========================================
+Reference ID : ${refId}
+Submitted At : ${timestamp} IST
+Track        : ${track}
+Country      : ${country}
+----------------------------------------
+Full Name    : ${name}
+Phone        : ${phone}
+Email        : ${email}
+========================================
+Sent via https://rkmidigilabs.vercel.app/`;
 
       try {
         const key = 'rkmidigi_consultation_enquiries';
         const existing = JSON.parse(localStorage.getItem(key) || '[]');
-        existing.unshift({
-          id: `CONS-${Date.now().toString().slice(-6)}`,
-          timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
-          name,
-          phone,
-          email,
-          track,
-          country,
-          status: 'New',
-          notes: ''
-        });
+        existing.unshift({ id: refId, timestamp, name, phone, email, track, country, status: 'New', notes: '' });
         localStorage.setItem(key, JSON.stringify(existing));
       } catch {}
 
       if (waLink) waLink.href = `https://wa.me/918421801742?text=${encodeURIComponent(msg)}`;
-      if (mailLink) mailLink.href = `mailto:rkmvedant@gmail.com?subject=${encodeURIComponent(`Career Consultation Request: ${track}`)}&body=${encodeURIComponent(msg)}`;
+      if (mailLink) mailLink.href = `mailto:rkmvedant@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+      if (gmailLink) gmailLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent('rkmvedant@gmail.com')}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+
       confirmation?.classList.remove('hidden');
+      if (statusMsg) statusMsg.textContent = 'Sending your consultation request to rkmvedant@gmail.com...';
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/rkmvedant@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            _subject: subject,
+            _template: 'table',
+            _replyto: email,
+            _captcha: 'false',
+            'Reference ID': refId,
+            'Submitted (IST)': timestamp,
+            'Full Name': name,
+            'Phone / WhatsApp': phone,
+            'Email': email,
+            'Interested Track': track,
+            'Country': country,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && (data.success === true || data.success === 'true')) {
+          if (statusMsg) statusMsg.textContent = `✓ Sent to rkmvedant@gmail.com (Ref: ${refId}).`;
+          careerForm.reset();
+        } else if (typeof data.message === 'string' && /activat/i.test(data.message)) {
+          if (statusMsg) statusMsg.textContent = 'Action needed once: Check rkmvedant@gmail.com inbox (and Spam) to click the FormSubmit activation link. You can also click "Open in Gmail" or WhatsApp below.';
+        } else {
+          if (statusMsg) statusMsg.textContent = 'Could not send automatically right now — click "Open in Gmail" or "WhatsApp" below to send immediately.';
+        }
+      } catch {
+        if (statusMsg) statusMsg.textContent = 'Network blocked automatic send — click "Open in Gmail" or "WhatsApp" below to send immediately.';
+      } finally {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Request Free Consultation →'; }
+      }
     });
   </script>
 
