@@ -299,19 +299,8 @@ const jsonLdFaq = {
               Request Free Consultation →
             </button>
 
-            <div id="hc-confirmation" class="hidden mt-5 p-4 bg-emerald-50 border border-emerald-300 text-xs text-slate-800 space-y-3">
+            <div id="hc-confirmation" class="hidden mt-5 p-4 bg-emerald-50 border border-emerald-300 text-xs text-slate-800">
               <div id="hc-status-msg" class="font-bold text-emerald-800">Sending your consultation request to rkmvedant@gmail.com...</div>
-              <div class="flex flex-wrap gap-2.5">
-                <a id="hc-gmail-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=rkmvedant%40gmail.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold transition-colors">
-                  Open in Gmail ↗
-                </a>
-                <a id="hc-mail-link" href="mailto:rkmvedant@gmail.com" class="px-3.5 py-2 bg-[#041133] hover:bg-[#0047AB] text-white font-bold transition-colors">
-                  Send via Email App ↗
-                </a>
-                <a id="hc-wa-link" href="https://wa.me/918421801742" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold transition-colors">
-                  WhatsApp (8421801742) ↗
-                </a>
-              </div>
             </div>
           </form>
         </div>
@@ -439,15 +428,15 @@ Sent via https://rkmidigilabs.vercel.app/`;
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok && (data.success === true || data.success === 'true')) {
-          if (statusMsg) statusMsg.textContent = `✓ Sent to rkmvedant@gmail.com (Ref: ${refId}).`;
+          if (statusMsg) statusMsg.textContent = `✓ Sent successfully to rkmvedant@gmail.com (Ref: ${refId}).`;
           careerForm.reset();
         } else if (typeof data.message === 'string' && /activat/i.test(data.message)) {
-          if (statusMsg) statusMsg.textContent = 'Action needed once: Check rkmvedant@gmail.com inbox (and Spam) to click the FormSubmit activation link. You can also click "Open in Gmail" or WhatsApp below.';
+          if (statusMsg) statusMsg.textContent = 'One-time setup required: Please open rkmvedant@gmail.com (Inbox/Spam) and click the FormSubmit activation link so future emails deliver automatically.';
         } else {
-          if (statusMsg) statusMsg.textContent = 'Could not send automatically right now — click "Open in Gmail" or "WhatsApp" below to send immediately.';
+          if (statusMsg) statusMsg.textContent = 'Unable to send automatically right now. Please try again in a moment.';
         }
       } catch {
-        if (statusMsg) statusMsg.textContent = 'Network blocked automatic send — click "Open in Gmail" or "WhatsApp" below to send immediately.';
+        if (statusMsg) statusMsg.textContent = 'Network error — could not send email automatically. Please try again.';
       } finally {
         if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Request Free Consultation →'; }
       }

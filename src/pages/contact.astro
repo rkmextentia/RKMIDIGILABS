@@ -129,21 +129,10 @@ import BookMeetingSection from '../components/BookMeetingSection.astro';
       <!-- Submission Status & Template Preview -->
       <div id="cp-status" class="hidden mt-6 p-5 sm:p-6 rounded-xl bg-emerald-50 border border-emerald-300 text-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="cp-status-title" class="font-black text-emerald-800">✓ Enquiry Prepared &amp; Dispatched</span>
+          <span id="cp-status-title" class="font-black text-emerald-800">Sending your message to rkmvedant@gmail.com...</span>
           <span id="cp-ref-id" class="text-[11px] font-mono font-bold text-[#041133]"></span>
         </div>
         <div id="cp-status-summary" class="text-xs font-mono text-slate-800 bg-white p-4 rounded-lg border border-slate-200 whitespace-pre-wrap leading-relaxed"></div>
-        <div class="flex flex-wrap gap-3">
-          <a id="cp-gmail-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=rkmvedant%40gmail.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold transition-colors">
-            Open in Gmail ↗
-          </a>
-          <a id="cp-mailto-btn" href="mailto:rkmvedant@gmail.com" class="px-4 py-2.5 rounded-lg bg-[#041133] hover:bg-[#0047AB] text-white text-xs font-bold transition-colors">
-            Open in Email App ↗
-          </a>
-          <a id="cp-wa-btn" href="https://wa.me/918421801742" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition-colors">
-            Send on WhatsApp (8421801742) ↗
-          </a>
-        </div>
       </div>
     </section>
 
@@ -294,12 +283,12 @@ Sent via https://rkmidigilabs.vercel.app/contact`;
           if (statusTitle) statusTitle.textContent = `✓ Message Sent to rkmvedant@gmail.com (Ref: ${refId})`;
           form.reset();
         } else if (typeof data.message === 'string' && /activat/i.test(data.message)) {
-          if (statusTitle) statusTitle.textContent = 'Action needed once: Check rkmvedant@gmail.com (and Spam) to activate FormSubmit. Use "Open in Gmail" or WhatsApp below meanwhile.';
+          if (statusTitle) statusTitle.textContent = 'One-time setup required: Open rkmvedant@gmail.com (Inbox/Spam) and click the FormSubmit activation link.';
         } else {
-          if (statusTitle) statusTitle.textContent = '✓ Enquiry Formatted — Click "Open in Gmail", Email App, or WhatsApp to Send';
+          if (statusTitle) statusTitle.textContent = 'Unable to send automatically right now. Please try again in a moment.';
         }
       } catch {
-        if (statusTitle) statusTitle.textContent = '✓ Enquiry Formatted — Click "Open in Email App" or WhatsApp to Send';
+        if (statusTitle) statusTitle.textContent = 'Network error — could not send email automatically. Please try again.';
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Send Message →';
