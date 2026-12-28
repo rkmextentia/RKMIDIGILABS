@@ -235,18 +235,72 @@
       }
     });
 
-    // Form submission tracking: Inquiry Modal & Book a Meeting
+    // Form submission tracking: Inquiry Modal, Book a Meeting, Contact & Consultation
     document.addEventListener('submit', function(e) {
       const form = e.target;
       if (!form || !form.id) return;
       if (form.id === 'service-inquiry-form') {
         recordEvent('enquiry_submit', 'Service Inquiry Modal');
+        recordDaily('enquiry');
       } else if (form.id === 'bm-meeting-form') {
         recordEvent('meeting_booking', 'Rajesh Kishinchand Bhagia Direct');
+        recordDaily('enquiry');
+      } else if (form.id === 'contact-page-form') {
+        recordEvent('enquiry_submit', 'Contact Us Form');
+        recordDaily('enquiry');
+      } else if (form.id === 'home-career-form') {
+        recordEvent('enquiry_submit', 'Request a Consultation Form');
+        recordDaily('enquiry');
       }
+    });
+
+    // Zero-cost per-day analytics for Admin Studio (IST date key)
+    const DAILY_KEY = 'rkmidigi_daily_analytics_v1';
+    const DAILY_SESSION_KEY = 'rkmidigi_daily_session_v1';
+    const todayKey = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+
+    function loadDaily() {
+      try {
+        const all = JSON.parse(localStorage.getItem(DAILY_KEY) || '{}');
+        if (!all[todayKey]) all[todayKey] = { visitors: 0, pageViews: 0, clicks: 0, enquiries: 0, pages: {} };
+        return all;
+      } catch (_) {
+        return { [todayKey]: { visitors: 0, pageViews: 0, clicks: 0, enquiries: 0, pages: {} } };
+      }
+    }
+
+    function recordDaily(kind) {
+      try {
+        const path = window.location.pathname || '/';
+        if (path.startsWith('/admin')) return;
+        const all = loadDaily();
+        const d = all[todayKey];
+        if (!d.pages[path]) d.pages[path] = { views: 0, clicks: 0 };
+        if (kind === 'view') {
+          d.pageViews += 1;
+          d.pages[path].views += 1;
+          if (sessionStorage.getItem(DAILY_SESSION_KEY) !== todayKey) {
+            d.visitors += 1;
+            sessionStorage.setItem(DAILY_SESSION_KEY, todayKey);
+          }
+        } else if (kind === 'click') {
+          d.clicks += 1;
+          d.pages[path].clicks += 1;
+        } else if (kind === 'enquiry') {
+          d.enquiries += 1;
+        }
+        localStorage.setItem(DAILY_KEY, JSON.stringify(all));
+      } catch (_) {}
+    }
+
+    recordDaily('view');
+    document.addEventListener('click', function(e) {
+      const target = e.target && e.target.closest ? e.target.closest('a, button') : null;
+      if (target) recordDaily('click');
     });
 
     window.rkmiTrack = recordEvent;
     window.rkmiGetAnalytics = loadStats;
+    window.rkmiGetDailyAnalytics = loadDaily;
   })();
 </script>

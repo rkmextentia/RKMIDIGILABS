@@ -104,6 +104,22 @@ const staticPosts = staticCollection.map(p => ({
           <span>Blog</span>
         </button>
 
+        <button
+          type="button"
+          id="quick-analytics-btn"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>Analytics</span>
+        </button>
+
+        <button
+          type="button"
+          id="quick-email-mkt-btn"
+          class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>Email Marketing</span>
+        </button>
+
         <!-- Logout Button -->
         <button 
           type="button" 
@@ -277,6 +293,133 @@ const staticPosts = staticCollection.map(p => ({
             <button type="submit" class="px-5 py-2 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold cursor-pointer">Save Changes</button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- ADMIN ANALYTICS & EMAIL MARKETING PANELS (Strictly One Section at a Time) -->
+    <div id="panel-analytics" class="hidden mb-8 bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-6 py-4 bg-emerald-50 border-b border-emerald-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-black text-[#041133]">Today&apos;s Website Analytics (<span id="an-today-date">--</span> IST)</h2>
+          <p class="text-xs text-slate-600">First-party browser-local telemetry (₹0 cost) — connect GA4 / Search Console for cross-device traffic.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="an-refresh-btn" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-900 text-xs font-bold hover:bg-emerald-100 cursor-pointer">Refresh</button>
+          <button type="button" id="an-reset-btn" class="px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-100 cursor-pointer">Reset Today</button>
+          <button type="button" id="close-analytics-panel-btn" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-300 cursor-pointer">Close</button>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-mono font-bold uppercase text-slate-500">Visited Today</div>
+            <div id="an-visitors-today" class="text-3xl font-black text-[#041133] mt-1">0</div>
+            <div class="text-[11px] text-slate-500 mt-1">Unique sessions today (this browser)</div>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-mono font-bold uppercase text-sky-700">Pages Visited / Clicked</div>
+            <div id="an-pages-clicked" class="text-3xl font-black text-sky-700 mt-1">0</div>
+            <div id="an-views-clicks-detail" class="text-[11px] text-slate-500 mt-1">0 views • 0 clicks today</div>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-mono font-bold uppercase text-[#EA580C]">Enquiries / Invitations Today</div>
+            <div id="an-enquiries-today" class="text-3xl font-black text-[#EA580C] mt-1">0</div>
+            <div class="text-[11px] text-slate-500 mt-1">Contact, consultation &amp; booking submits</div>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-700 uppercase font-mono border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">Page Path</th>
+                <th class="py-3 px-4 text-right">Views Today</th>
+                <th class="py-3 px-4 text-right">Clicks Today</th>
+              </tr>
+            </thead>
+            <tbody id="an-pages-tbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-email-marketing" class="hidden mb-8 bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <div class="px-6 py-4 bg-amber-50 border-b border-amber-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-black text-[#041133]">Email Marketing Studio</h2>
+          <p class="text-xs text-slate-600">Build campaigns, load enquiry recipients, export CSV for Brevo/Mailchimp, or send free BCC batches via Gmail.</p>
+        </div>
+        <button type="button" id="close-email-mkt-panel-btn" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-300 cursor-pointer">Close</button>
+      </div>
+
+      <div class="p-6 space-y-6 text-xs">
+        <!-- Recipient Loader -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="em-load-contact-btn" class="px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 font-bold hover:bg-sky-100 cursor-pointer">+ Load Contact Enquiries</button>
+          <button type="button" id="em-load-consult-btn" class="px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-900 font-bold hover:bg-indigo-100 cursor-pointer">+ Load Consultation Enquiries</button>
+          <button type="button" id="em-export-csv-btn" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-800 font-bold hover:bg-slate-100 cursor-pointer">Export Recipients CSV</button>
+          <button type="button" id="em-clear-recipients-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-slate-200 cursor-pointer">Clear</button>
+        </div>
+
+        <form id="em-campaign-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-mono font-bold text-slate-700 mb-1">Template Preset</label>
+              <select id="em-template" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white">
+                <option value="custom">Custom Campaign</option>
+                <option value="zoom">Free Live Zoom Session Announcement</option>
+                <option value="alert">Latest Cyberattack Alert Briefing</option>
+                <option value="batch">New Training Batch Launch</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono font-bold text-slate-700 mb-1">Campaign Subject *</label>
+              <input id="em-subject" type="text" required placeholder="e.g. Free Cybersecurity Awareness Zoom Session" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-mono font-bold text-slate-700 mb-1">Recipients (comma-separated emails, sent via BCC)</label>
+            <textarea id="em-recipients" rows="2" placeholder="user1@example.com, user2@example.com" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono"></textarea>
+          </div>
+
+          <div>
+            <label class="block font-mono font-bold text-slate-700 mb-1">Email Body *</label>
+            <textarea id="em-body" rows="6" required placeholder="Write your newsletter, alert, or invitation..." class="w-full px-3 py-2 rounded-lg border border-slate-300"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="submit" class="px-4 py-2 rounded-lg bg-[#0A2563] hover:bg-[#163F93] text-white font-bold cursor-pointer">Save Campaign Draft</button>
+            <button type="button" id="em-open-gmail-btn" class="px-4 py-2 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold cursor-pointer">Open BCC in Gmail ↗</button>
+            <button type="button" id="em-open-mailto-btn" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer">Open in Email App (BCC) ↗</button>
+          </div>
+        </form>
+
+        <!-- External ESP Integration Provision -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="font-bold text-[#041133]">External Email Provider Provision (Optional — Brevo / MailerLite / Resend / Webhook)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="em-provider-name" type="text" placeholder="Provider (e.g. Brevo Free Tier)" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
+            <input id="em-provider-webhook" type="url" placeholder="https://your-webhook-or-esp-endpoint" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
+          </div>
+          <button type="button" id="em-save-provider-btn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer">Save Provider Config</button>
+        </div>
+
+        <!-- Saved Campaigns Table -->
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-700 uppercase font-mono border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-4">Date</th>
+                <th class="py-2.5 px-4">Subject</th>
+                <th class="py-2.5 px-4">Recipients</th>
+                <th class="py-2.5 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="em-campaigns-tbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
       </div>
     </div>
 
@@ -2810,6 +2953,8 @@ const staticPosts = staticCollection.map(p => ({
   const panelsWrap = document.getElementById('admin-enquiries-panels');
   const contactPanel = document.getElementById('panel-contact-enquiries');
   const consultPanel = document.getElementById('panel-consult-enquiries');
+  const analyticsPanel = document.getElementById('panel-analytics');
+  const emailMktPanel = document.getElementById('panel-email-marketing');
   const sectionArticles = document.getElementById('section-articles');
   const sectionCourses = document.getElementById('section-courses');
   const sectionStudents = document.getElementById('section-students');
@@ -2819,13 +2964,15 @@ const staticPosts = staticCollection.map(p => ({
     contactPanel?.classList.add('hidden');
     consultPanel?.classList.add('hidden');
     panelsWrap?.classList.add('hidden');
+    analyticsPanel?.classList.add('hidden');
+    emailMktPanel?.classList.add('hidden');
     sectionArticles?.classList.add('hidden');
     sectionCourses?.classList.add('hidden');
     sectionStudents?.classList.add('hidden');
     sectionInquiries?.classList.add('hidden');
   }
 
-  function showOnlyAdminSection(target: 'contact' | 'consult' | 'blog') {
+  function showOnlyAdminSection(target: 'contact' | 'consult' | 'blog' | 'analytics' | 'email-marketing') {
     hideAllAdminSections();
     if (target === 'contact') {
       panelsWrap?.classList.remove('hidden');
@@ -2837,6 +2984,14 @@ const staticPosts = staticCollection.map(p => ({
       consultPanel?.classList.remove('hidden');
       renderEnquiryTable('consult');
       consultPanel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else if (target === 'analytics') {
+      analyticsPanel?.classList.remove('hidden');
+      renderDailyAnalytics();
+      analyticsPanel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else if (target === 'email-marketing') {
+      emailMktPanel?.classList.remove('hidden');
+      renderEmailCampaigns();
+      emailMktPanel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } else {
       sectionArticles?.classList.remove('hidden');
       sectionArticles?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2846,14 +3001,207 @@ const staticPosts = staticCollection.map(p => ({
   document.getElementById('quick-contact-enq-btn')?.addEventListener('click', () => showOnlyAdminSection('contact'));
   document.getElementById('quick-consult-enq-btn')?.addEventListener('click', () => showOnlyAdminSection('consult'));
   document.getElementById('quick-blog-btn')?.addEventListener('click', () => showOnlyAdminSection('blog'));
+  document.getElementById('quick-analytics-btn')?.addEventListener('click', () => showOnlyAdminSection('analytics'));
+  document.getElementById('quick-email-mkt-btn')?.addEventListener('click', () => showOnlyAdminSection('email-marketing'));
+  document.getElementById('close-analytics-panel-btn')?.addEventListener('click', () => showOnlyAdminSection('blog'));
+  document.getElementById('close-email-mkt-panel-btn')?.addEventListener('click', () => showOnlyAdminSection('blog'));
 
-  // Also ensure clicking any tab bar button hides the Contact/Consultation enquiry panels
+  // Also ensure clicking any tab bar button hides the Contact/Consultation/Analytics/Email Marketing panels
   ['tab-btn-articles', 'tab-btn-courses', 'tab-btn-students', 'tab-btn-inquiries'].forEach((btnId) => {
     document.getElementById(btnId)?.addEventListener('click', () => {
       contactPanel?.classList.add('hidden');
       consultPanel?.classList.add('hidden');
       panelsWrap?.classList.add('hidden');
+      analyticsPanel?.classList.add('hidden');
+      emailMktPanel?.classList.add('hidden');
     });
+  });
+
+  // ---- TODAY'S ANALYTICS RENDERER ----
+  const DAILY_KEY = 'rkmidigi_daily_analytics_v1';
+  function getTodayKey() { return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); }
+
+  function renderDailyAnalytics() {
+    const today = getTodayKey();
+    const dateEl = document.getElementById('an-today-date');
+    if (dateEl) dateEl.textContent = today;
+    let all: Record<string, any> = {};
+    try { all = JSON.parse(localStorage.getItem(DAILY_KEY) || '{}'); } catch {}
+    const d = all[today] || { visitors: 0, pageViews: 0, clicks: 0, enquiries: 0, pages: {} };
+
+    // Count saved Contact + Consultation enquiries stamped with today's Indian date if present
+    const contactCount = loadList(CONTACT_KEY).length;
+    const consultCount = loadList(CONSULT_KEY).length;
+    const enqTotal = Math.max(d.enquiries || 0, 0);
+
+    const vEl = document.getElementById('an-visitors-today');
+    const pEl = document.getElementById('an-pages-clicked');
+    const detEl = document.getElementById('an-views-clicks-detail');
+    const eEl = document.getElementById('an-enquiries-today');
+    if (vEl) vEl.textContent = String(d.visitors || 0);
+    if (pEl) pEl.textContent = String((d.pageViews || 0) + (d.clicks || 0));
+    if (detEl) detEl.textContent = `${d.pageViews || 0} views • ${d.clicks || 0} clicks today (Saved total: ${contactCount + consultCount} enquiries)`;
+    if (eEl) eEl.textContent = String(enqTotal);
+
+    const tbody = document.getElementById('an-pages-tbody');
+    if (!tbody) return;
+    const entries = Object.entries(d.pages || {}).sort((a: any, b: any) => (b[1].views + b[1].clicks) - (a[1].views + a[1].clicks));
+    if (entries.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="3" class="py-6 text-center text-slate-500">No page activity recorded yet today in this browser. Visit public pages to see live counts.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = entries.map(([path, stats]: any) => `
+      <tr class="hover:bg-slate-50">
+        <td class="py-2.5 px-4 font-mono font-bold text-[#041133]">${path}</td>
+        <td class="py-2.5 px-4 text-right font-mono">${stats.views || 0}</td>
+        <td class="py-2.5 px-4 text-right font-mono">${stats.clicks || 0}</td>
+      </tr>
+    `).join('');
+  }
+
+  document.getElementById('an-refresh-btn')?.addEventListener('click', renderDailyAnalytics);
+  document.getElementById('an-reset-btn')?.addEventListener('click', () => {
+    if (!confirm("Reset today's local analytics counts?")) return;
+    try {
+      const all = JSON.parse(localStorage.getItem(DAILY_KEY) || '{}');
+      delete all[getTodayKey()];
+      localStorage.setItem(DAILY_KEY, JSON.stringify(all));
+      renderDailyAnalytics();
+      showToast("Today's local analytics reset.");
+    } catch {}
+  });
+
+  // ---- EMAIL MARKETING STUDIO ----
+  const EM_KEY = 'rkmidigi_email_campaigns_v1';
+  const EM_PROV_KEY = 'rkmidigi_email_provider_v1';
+  const emTemplates: Record<string, { subject: string; body: string }> = {
+    zoom: {
+      subject: 'Free Live Cybersecurity Awareness Zoom Session — RKMIDIGILABS',
+      body: 'Hello,\n\nYou are invited to our Free Live Cybersecurity & Digital Defense Zoom Session.\n\nWe will cover practical protection against banking frauds, phishing, and ransomware threats.\n\nRegister or reply here:\nEmail: rkmvedant@gmail.com\nWhatsApp: +91 8421801742\nWebsite: https://rkmidigilabs.vercel.app/\n\nWarm regards,\nRKMIDIGILABS',
+    },
+    alert: {
+      subject: 'Cybersecurity Alert Briefing — Protect Yourself & Your Team',
+      body: 'Hello,\n\nRead our latest cyber threat briefing on https://rkmidigilabs.vercel.app/blog\n\nToday, digital defense is essential for every individual and organization. Connect with RKMIDIGILABS for free guidance.\n\nEmail: rkmvedant@gmail.com\nWhatsApp: +91 8421801742\n\nRegards,\nRKMIDIGILABS',
+    },
+    batch: {
+      subject: 'Upcoming Training Cohorts — Cybersecurity, SOC, GRC, AIGP & ERP',
+      body: 'Hello,\n\nNew training batches are open across Cybersecurity, SOC, ServiceNow GRC, RMF, AIGP, CISSP, CISM, SAP PP & Odoo ERP.\n\nExplore: https://rkmidigilabs.vercel.app/training\nContact: rkmvedant@gmail.com | +91 8421801742\n\nBest regards,\nRKMIDIGILABS',
+    },
+  };
+
+  document.getElementById('em-template')?.addEventListener('change', (e) => {
+    const val = (e.target as HTMLSelectElement).value;
+    const tpl = emTemplates[val];
+    if (!tpl) return;
+    (document.getElementById('em-subject') as HTMLInputElement).value = tpl.subject;
+    (document.getElementById('em-body') as HTMLTextAreaElement).value = tpl.body;
+  });
+
+  function mergeRecipients(newEmails: string[]) {
+    const box = document.getElementById('em-recipients') as HTMLTextAreaElement | null;
+    if (!box) return;
+    const existing = box.value.split(/[,\n;]+/).map((s) => s.trim()).filter(Boolean);
+    const merged = Array.from(new Set([...existing, ...newEmails.map((s) => s.trim()).filter(Boolean)]));
+    box.value = merged.join(', ');
+    showToast(`Loaded ${merged.length} unique recipient email(s).`);
+  }
+
+  document.getElementById('em-load-contact-btn')?.addEventListener('click', () => {
+    mergeRecipients(loadList(CONTACT_KEY).map((x: any) => x.email).filter(Boolean));
+  });
+  document.getElementById('em-load-consult-btn')?.addEventListener('click', () => {
+    mergeRecipients(loadList(CONSULT_KEY).map((x: any) => x.email).filter(Boolean));
+  });
+  document.getElementById('em-clear-recipients-btn')?.addEventListener('click', () => {
+    (document.getElementById('em-recipients') as HTMLTextAreaElement).value = '';
+  });
+  document.getElementById('em-export-csv-btn')?.addEventListener('click', () => {
+    const emails = (document.getElementById('em-recipients') as HTMLTextAreaElement).value.split(/[,\n;]+/).map((s) => s.trim()).filter(Boolean);
+    if (!emails.length) { showToast('No recipients to export.', true); return; }
+    const csv = ['email', ...emails].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = 'rkmidigilabs-email-recipients.csv';
+    a.click();
+  });
+
+  document.getElementById('em-open-gmail-btn')?.addEventListener('click', () => {
+    const bcc = (document.getElementById('em-recipients') as HTMLTextAreaElement).value.trim();
+    const su = (document.getElementById('em-subject') as HTMLInputElement).value.trim();
+    const body = (document.getElementById('em-body') as HTMLTextAreaElement).value.trim();
+    window.open(`https://mail.google.com/mail/?view=cm&fs=1&bcc=${encodeURIComponent(bcc)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener');
+  });
+  document.getElementById('em-open-mailto-btn')?.addEventListener('click', () => {
+    const bcc = (document.getElementById('em-recipients') as HTMLTextAreaElement).value.trim();
+    const su = (document.getElementById('em-subject') as HTMLInputElement).value.trim();
+    const body = (document.getElementById('em-body') as HTMLTextAreaElement).value.trim();
+    window.location.href = `mailto:rkmvedant@gmail.com?bcc=${encodeURIComponent(bcc)}&subject=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
+  });
+
+  document.getElementById('em-save-provider-btn')?.addEventListener('click', () => {
+    const name = (document.getElementById('em-provider-name') as HTMLInputElement).value.trim();
+    const webhook = (document.getElementById('em-provider-webhook') as HTMLInputElement).value.trim();
+    localStorage.setItem(EM_PROV_KEY, JSON.stringify({ name, webhook }));
+    showToast('Email provider config saved locally.');
+  });
+
+  function renderEmailCampaigns() {
+    try {
+      const prov = JSON.parse(localStorage.getItem(EM_PROV_KEY) || '{}');
+      if (prov.name) (document.getElementById('em-provider-name') as HTMLInputElement).value = prov.name;
+      if (prov.webhook) (document.getElementById('em-provider-webhook') as HTMLInputElement).value = prov.webhook;
+    } catch {}
+    const list = loadList(EM_KEY);
+    const tbody = document.getElementById('em-campaigns-tbody');
+    if (!tbody) return;
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="4" class="py-6 text-center text-slate-500">No saved campaigns yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = list.map((c: any) => `
+      <tr class="hover:bg-slate-50">
+        <td class="py-2.5 px-4 font-mono text-slate-600">${c.date || ''}</td>
+        <td class="py-2.5 px-4 font-bold text-[#041133]">${c.subject || '-'}</td>
+        <td class="py-2.5 px-4 font-mono">${c.count || 0}</td>
+        <td class="py-2.5 px-4 text-right space-x-1 whitespace-nowrap">
+          <button type="button" data-em-load="${c.id}" class="px-2 py-1 rounded bg-sky-50 border border-sky-200 text-sky-900 font-bold cursor-pointer">Load</button>
+          <button type="button" data-em-del="${c.id}" class="px-2 py-1 rounded bg-rose-50 border border-rose-200 text-rose-700 font-bold cursor-pointer">Delete</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  document.getElementById('em-campaign-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const subject = (document.getElementById('em-subject') as HTMLInputElement).value.trim();
+    const recipients = (document.getElementById('em-recipients') as HTMLTextAreaElement).value.trim();
+    const body = (document.getElementById('em-body') as HTMLTextAreaElement).value.trim();
+    const count = recipients ? recipients.split(/[,\n;]+/).map((s) => s.trim()).filter(Boolean).length : 0;
+    const list = loadList(EM_KEY);
+    list.unshift({ id: `EM-${Date.now().toString().slice(-6)}`, date: new Date().toLocaleDateString('en-IN'), subject, recipients, body, count });
+    saveList(EM_KEY, list);
+    renderEmailCampaigns();
+    showToast('Email campaign draft saved.');
+  });
+
+  document.addEventListener('click', (e) => {
+    const loadBtn = (e.target as HTMLElement)?.closest('[data-em-load]') as HTMLElement | null;
+    if (loadBtn) {
+      const item = loadList(EM_KEY).find((x: any) => x.id === loadBtn.dataset.emLoad);
+      if (item) {
+        (document.getElementById('em-subject') as HTMLInputElement).value = item.subject || '';
+        (document.getElementById('em-recipients') as HTMLTextAreaElement).value = item.recipients || '';
+        (document.getElementById('em-body') as HTMLTextAreaElement).value = item.body || '';
+        showToast('Campaign loaded into editor.');
+      }
+      return;
+    }
+    const delBtn = (e.target as HTMLElement)?.closest('[data-em-del]') as HTMLElement | null;
+    if (delBtn && confirm('Delete this saved campaign?')) {
+      saveList(EM_KEY, loadList(EM_KEY).filter((x: any) => x.id !== delBtn.dataset.emDel));
+      renderEmailCampaigns();
+      showToast('Campaign deleted.');
+    }
   });
 
   document.getElementById('close-contact-panel-btn')?.addEventListener('click', () => showOnlyAdminSection('blog'));
