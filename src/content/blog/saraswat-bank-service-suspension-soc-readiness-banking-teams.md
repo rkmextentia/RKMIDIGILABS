@@ -4,7 +4,7 @@ date: 2026-12-27
 category: "India Cyber Safety"
 tags: ["Saraswat Bank", "Banking Cyberattack", "SOC Training", "Digital Defense", "India Cyber Safety"]
 summary: "Why Saraswat Co-operative Bank's precautionary pause of digital services is a serious reminder for every banking crew and SOC team to act with urgency, discipline, and verified readiness."
-image: "/images/cand-cyber.jpg"
+image: "/images/blog-soc-banking-readiness.jpg"
 featured: true
 published: true
 readTime: "6 min read"

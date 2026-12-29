@@ -4,7 +4,7 @@ date: 2026-12-28
 category: "India Cyber Safety"
 tags: ["Bank of Maharashtra", "Cyber Fraud", "Digital Forensics", "SOC Training", "Mule Accounts", "Maker-Checker", "India Cyber Safety"]
 summary: "A cybersecurity breakdown of how Pune Police traced ₹92.54 crore across 65,000+ bank accounts and 57 banks to make the first arrests in the Bank of Maharashtra cyber fraud case — and what every defender must learn from it."
-image: "/images/cand-cyber.jpg"
+image: "/images/blog-bom-forensics-tracing.jpg"
 featured: true
 published: true
 readTime: "7 min read"
