@@ -1,0 +1,355 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const pageTitle = "Top 5 SOC Interview Questions, Solutions & Explanations | RKMIDIGILABS";
+const pageDescription = "Practice the top 5 SOC Analyst (L1/L2) interview questions with multiple-choice options, verified solutions, and clear practical explanations.";
+
+const questions = [
+  {
+    number: "01",
+    topic: "SIEM & Alert Triage",
+    question: "A SIEM alerts on 45 failed login attempts followed by 1 successful login from an unfamiliar IP address on a corporate employee account at 2:30 AM. What is the BEST first step for a Tier-1 SOC Analyst?",
+    options: [
+      { key: "A", text: "Immediately close the alert as a false positive because only one login succeeded." },
+      { key: "B", text: "Validate the alert context (IP reputation, geo-location, MFA status, and user activity) and escalate / isolate if unauthorized." },
+      { key: "C", text: "Shut down the entire company network immediately." },
+      { key: "D", text: "Wait 7 days to see if the user complains about suspicious activity." }
+    ],
+    answer: "B",
+    solutionText: "Option B — Validate the alert context and escalate / isolate if unauthorized.",
+    explanation: "45 failed logins followed by 1 success strongly matches a brute-force or password-spraying attack. A Tier-1 SOC analyst should NOT blindly close it or trigger a full-company outage; instead, correlate logs (source IP reputation, VPN/impossible travel, MFA logs, endpoint telemetry, and post-login actions) and immediately escalate or trigger account containment (session revoke / password reset) if the login is unauthorized."
+  },
+  {
+    number: "02",
+    topic: "True Positive vs. False Positive",
+    question: "Which of the following BEST defines a 'False Positive' in a Security Operations Center (SOC)?",
+    options: [
+      { key: "A", text: "A real cyberattack that the SIEM completely failed to detect." },
+      { key: "B", text: "A real cyberattack that triggered a high-severity alert." },
+      { key: "C", text: "A benign or legitimate activity that mistakenly triggered a security alert." },
+      { key: "D", text: "A normal activity that correctly generated no alert." }
+    ],
+    answer: "C",
+    solutionText: "Option C — A benign or legitimate activity that mistakenly triggered a security alert.",
+    explanation: "In SOC triage, understanding the 4 outcomes is fundamental: True Positive (real threat, alert fired), False Positive (benign event, alert fired — e.g., an authorized vulnerability scan triggering an IDS rule), False Negative (real threat, NO alert fired — the most dangerous blind spot), and True Negative (benign event, no alert)."
+  },
+  {
+    number: "03",
+    topic: "Phishing & Email Header Analysis",
+    question: "When analyzing a suspected phishing email, a user claims it came from 'IT Support <support@company-bank.com>'. Which email header field should you inspect to identify the TRUE originating mail server IP?",
+    options: [
+      { key: "A", text: "Subject" },
+      { key: "B", text: "To" },
+      { key: "C", text: "Received (reading from bottom to top)" },
+      { key: "D", text: "CC" }
+    ],
+    answer: "C",
+    solutionText: "Option C — Received (reading from bottom to top).",
+    explanation: "The 'From' display name and header can easily be spoofed. Each mail server that handles the email prepends a 'Received:' header at the top, so reading 'Received' headers from the bottom to the top lets a SOC analyst trace the earliest originating mail server IP, alongside checking SPF, DKIM, and DMARC authentication results."
+  },
+  {
+    number: "04",
+    topic: "Incident Response Lifecycle",
+    question: "An endpoint triggers a confirmed ransomware alert actively encrypting files on a finance workstation. According to standard Incident Response (NIST SP 800-61), which immediate action comes FIRST?",
+    options: [
+      { key: "A", text: "Wipe and reimage the machine immediately before collecting any evidence." },
+      { key: "B", text: "Isolate (contain) the infected endpoint from the network while keeping volatile state for investigation." },
+      { key: "C", text: "Email the entire company asking if anyone clicked a link." },
+      { key: "D", text: "Pay the ransom immediately to restore files faster." }
+    ],
+    answer: "B",
+    solutionText: "Option B — Isolate (contain) the infected endpoint from the network.",
+    explanation: "In NIST Incident Response (Preparation → Detection & Analysis → Containment, Eradication & Recovery → Post-Incident Activity), containment stops lateral movement and shared-drive encryption immediately. Disconnecting/isolating the host via EDR without immediately wiping it preserves vital forensic artifacts (running processes, ransom notes, C2 connections, memory) needed for root-cause analysis and eradication."
+  },
+  {
+    number: "05",
+    topic: "MITRE ATT&CK & Threat Hunting",
+    question: "An attacker gains access to a Windows endpoint and runs encoded PowerShell commands to download a secondary payload and establish persistence via a scheduled task. Which framework helps SOC teams map these attacker behaviors consistently?",
+    options: [
+      { key: "A", text: "ISO 9001 Quality Management" },
+      { key: "B", text: "MITRE ATT&CK" },
+      { key: "C", text: "PCI-DSS Cardholder Storage Rules" },
+      { key: "D", text: "ITIL Change Advisory Calendar" }
+    ],
+    answer: "B",
+    solutionText: "Option B — MITRE ATT&CK.",
+    explanation: "MITRE ATT&CK is the industry-standard knowledge base of adversary Tactics, Techniques, and Procedures (TTPs). Here, encoded PowerShell maps to Execution (Command and Scripting Interpreter: PowerShell), downloading a payload maps to Command and Control (Ingress Tool Transfer), and creating a scheduled task maps to Persistence. SOC teams use it to build SIEM detection rules, close coverage gaps, and communicate clearly during investigations."
+  }
+];
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <section class="bg-white min-h-screen py-14 sm:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Header -->
+      <div class="border-b border-slate-200 pb-8 mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
+          Interview Questions • SOC
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Top 5 SOC Interview Questions
+        </h1>
+        <p class="mt-3 text-base text-slate-600 leading-relaxed max-w-2xl">
+          Test yourself with the 5 most essential SOC Analyst (L1/L2) interview questions. Select an option to check your answer, then reveal the <strong>solution</strong> and <strong>explanation</strong>.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            id="toggle-all-solutions"
+            class="px-4 py-2 rounded-lg text-xs font-bold bg-[#041133] hover:bg-[#0d2259] text-white transition-colors cursor-pointer"
+          >
+            Reveal All Solutions
+          </button>
+          <button
+            type="button"
+            id="reset-quiz-btn"
+            class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors cursor-pointer"
+          >
+            Reset Quiz
+          </button>
+          <span id="quiz-score-badge" class="ml-auto text-xs font-mono font-bold text-slate-600 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-lg">
+            Score: 0 / 5 answered
+          </span>
+        </div>
+      </div>
+
+      <!-- 5 Questions -->
+      <div class="space-y-8" id="soc-questions-list">
+        {questions.map((q) => (
+          <article
+            class="soc-question-card rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden"
+            data-answer={q.answer}
+            data-number={q.number}
+          >
+            <div class="p-6 sm:p-7">
+              <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#041133] text-white font-mono text-xs font-extrabold">
+                  {q.number}
+                </span>
+                <span class="px-2.5 py-1 rounded-md bg-orange-50 border border-orange-200 text-orange-700 text-[11px] font-bold uppercase tracking-wide">
+                  {q.topic}
+                </span>
+              </div>
+
+              <h2 class="text-lg font-bold text-slate-900 leading-snug mb-5">
+                {q.question}
+              </h2>
+
+              <!-- Options -->
+              <div class="space-y-2.5">
+                {q.options.map((opt) => (
+                  <button
+                    type="button"
+                    class="soc-option-btn w-full text-left flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/60 hover:border-blue-300 transition-all cursor-pointer"
+                    data-option={opt.key}
+                  >
+                    <span class="opt-key shrink-0 w-7 h-7 rounded-lg bg-white border border-slate-300 flex items-center justify-center text-xs font-extrabold text-slate-700">
+                      {opt.key}
+                    </span>
+                    <span class="text-sm text-slate-800 leading-relaxed pt-0.5">{opt.text}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <button
+                  type="button"
+                  class="toggle-solution-btn inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-900 cursor-pointer"
+                >
+                  <span>Show Solution &amp; Explanation</span>
+                  <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <span class="question-feedback text-xs font-bold hidden"></span>
+              </div>
+
+              <!-- Solution & Explanation Box -->
+              <div class="solution-panel hidden mt-5 rounded-xl border border-emerald-200 bg-emerald-50/60 p-5 space-y-3">
+                <div>
+                  <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 rounded-md mb-1.5">
+                    Solution
+                  </span>
+                  <p class="text-sm font-bold text-emerald-950">{q.solutionText}</p>
+                </div>
+                <div class="border-t border-emerald-200/80 pt-3">
+                  <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+                    Explanation
+                  </span>
+                  <p class="text-sm text-slate-700 leading-relaxed">{q.explanation}</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Final Contact CTA -->
+      <div class="mt-12 rounded-2xl border-2 border-[#041133]/10 bg-slate-50 p-8 sm:p-10 text-center">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-orange-700 bg-orange-100 border border-orange-200 px-3 py-1 rounded-full mb-3">
+          RKMIDIGILABS • SOC Career Prep
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Want to get ready for a SOC interview?
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
+          Connect with <strong>RKMIDIGILABS</strong> for hands-on SOC lab guidance, real-world alert triage practice, mock interview preparation, and career mentoring.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="/contact"
+            class="inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-bold bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-sm transition-colors"
+          >
+            Contact Us →
+          </a>
+          <a
+            href="https://wa.me/918421801742"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors"
+          >
+            WhatsApp: +91 8421801742
+          </a>
+          <a
+            href="mailto:rkmvedant@gmail.com"
+            class="inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-bold bg-[#041133] hover:bg-[#0d2259] text-white shadow-sm transition-colors"
+          >
+            Email: rkmvedant@gmail.com
+          </a>
+        </div>
+
+        <p class="mt-4 text-xs text-slate-500">
+          Direct mentorship by <strong>Rajesh Kishinchand Bhagia</strong> • <a href="/#book-meeting" class="underline font-semibold text-blue-700 hover:text-blue-900">Book a Free Consultation</a>
+        </p>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const cards = Array.from(document.querySelectorAll('.soc-question-card'));
+  const scoreBadge = document.getElementById('quiz-score-badge');
+  const toggleAllBtn = document.getElementById('toggle-all-solutions');
+  const resetBtn = document.getElementById('reset-quiz-btn');
+
+  const userSelections = new Map<string, string>();
+  let allRevealed = false;
+
+  function updateScore() {
+    let correct = 0;
+    let answered = userSelections.size;
+    cards.forEach((card) => {
+      const num = card.getAttribute('data-number') || '';
+      const ans = card.getAttribute('data-answer') || '';
+      if (userSelections.get(num) === ans) correct++;
+    });
+    if (scoreBadge) {
+      scoreBadge.textContent = answered === 0
+        ? 'Score: 0 / 5 answered'
+        : `Score: ${correct} / ${answered} correct (${answered}/5 answered)`;
+    }
+  }
+
+  cards.forEach((card) => {
+    const num = card.getAttribute('data-number') || '';
+    const answer = card.getAttribute('data-answer') || '';
+    const optionBtns = Array.from(card.querySelectorAll('.soc-option-btn'));
+    const solutionPanel = card.querySelector('.solution-panel');
+    const toggleBtn = card.querySelector('.toggle-solution-btn');
+    const feedback = card.querySelector('.question-feedback');
+
+    optionBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const picked = btn.getAttribute('data-option') || '';
+        userSelections.set(num, picked);
+
+        // Reset styles in this card
+        optionBtns.forEach((b) => {
+          b.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-red-400', 'bg-red-50');
+          const keyEl = b.querySelector('.opt-key');
+          keyEl?.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600', 'bg-red-500', 'border-red-500');
+        });
+
+        // Style picked option
+        const isCorrect = picked === answer;
+        if (isCorrect) {
+          btn.classList.add('border-emerald-500', 'bg-emerald-50');
+          btn.querySelector('.opt-key')?.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+          if (feedback) {
+            feedback.textContent = 'Correct!';
+            feedback.className = 'question-feedback text-xs font-bold text-emerald-700';
+          }
+        } else {
+          btn.classList.add('border-red-400', 'bg-red-50');
+          btn.querySelector('.opt-key')?.classList.add('bg-red-500', 'text-white', 'border-red-500');
+          const rightBtn = card.querySelector(`.soc-option-btn[data-option="${answer}"]`);
+          rightBtn?.classList.add('border-emerald-500', 'bg-emerald-50');
+          rightBtn?.querySelector('.opt-key')?.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+          if (feedback) {
+            feedback.textContent = `Incorrect — Correct answer: ${answer}`;
+            feedback.className = 'question-feedback text-xs font-bold text-red-600';
+          }
+        }
+
+        // Automatically show solution & explanation after selecting an option
+        solutionPanel?.classList.remove('hidden');
+        const label = toggleBtn?.querySelector('span');
+        if (label) label.textContent = 'Hide Solution & Explanation';
+        toggleBtn?.querySelector('svg')?.classList.add('rotate-180');
+
+        updateScore();
+      });
+    });
+
+    toggleBtn?.addEventListener('click', () => {
+      if (!solutionPanel) return;
+      const isHidden = solutionPanel.classList.contains('hidden');
+      solutionPanel.classList.toggle('hidden');
+      const label = toggleBtn.querySelector('span');
+      if (label) label.textContent = isHidden ? 'Hide Solution & Explanation' : 'Show Solution & Explanation';
+      toggleBtn.querySelector('svg')?.classList.toggle('rotate-180', isHidden);
+    });
+  });
+
+  toggleAllBtn?.addEventListener('click', () => {
+    allRevealed = !allRevealed;
+    cards.forEach((card) => {
+      const solutionPanel = card.querySelector('.solution-panel');
+      const toggleBtn = card.querySelector('.toggle-solution-btn');
+      const label = toggleBtn?.querySelector('span');
+      solutionPanel?.classList.toggle('hidden', !allRevealed);
+      if (label) label.textContent = allRevealed ? 'Hide Solution & Explanation' : 'Show Solution & Explanation';
+      toggleBtn?.querySelector('svg')?.classList.toggle('rotate-180', allRevealed);
+    });
+    if (toggleAllBtn) {
+      toggleAllBtn.textContent = allRevealed ? 'Hide All Solutions' : 'Reveal All Solutions';
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    userSelections.clear();
+    allRevealed = false;
+    if (toggleAllBtn) toggleAllBtn.textContent = 'Reveal All Solutions';
+    cards.forEach((card) => {
+      const optionBtns = Array.from(card.querySelectorAll('.soc-option-btn'));
+      optionBtns.forEach((b) => {
+        b.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-red-400', 'bg-red-50');
+        const keyEl = b.querySelector('.opt-key');
+        keyEl?.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600', 'bg-red-500', 'border-red-500');
+      });
+      card.querySelector('.solution-panel')?.classList.add('hidden');
+      const feedback = card.querySelector('.question-feedback');
+      if (feedback) {
+        feedback.textContent = '';
+        feedback.className = 'question-feedback text-xs font-bold hidden';
+      }
+      const toggleBtn = card.querySelector('.toggle-solution-btn');
+      const label = toggleBtn?.querySelector('span');
+      if (label) label.textContent = 'Show Solution & Explanation';
+      toggleBtn?.querySelector('svg')?.classList.remove('rotate-180');
+    });
+    updateScore();
+  });
+</script>

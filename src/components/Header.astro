@@ -135,6 +135,7 @@ const isAiGovActive = currentPath.startsWith('/frameworks') || currentPath.start
 const isProductsActive = currentPath.startsWith('/products');
 const isTelemetryActive = currentPath.startsWith('/telemetry');
 const isTrainingActive = currentPath.startsWith('/training') || currentPath.startsWith('/videos') || currentPath.startsWith('/courses') || currentPath.startsWith('/corporate-training') || currentPath.startsWith('/specialised-training') || currentPath.startsWith('/dashboard');
+const isInterviewActive = currentPath.startsWith('/interview-questions');
 ---
 
 <header class="sticky top-0 z-50 bg-[#041133]/95 backdrop-blur-md text-white border-b-2 border-[#F97316]/45 shadow-md">
@@ -204,6 +205,30 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
         >
           Blog
         </a>
+
+        <!-- Interview Questions (Dropdown with SOC subsection) -->
+        <div class="relative group">
+          <a
+            href="/interview-questions/soc"
+            class={`px-2.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors inline-flex items-center gap-1 ${isInterviewActive ? 'text-white bg-blue-600/25 border border-sky-400/30' : 'text-slate-200 hover:text-white hover:bg-[#0f1f3a]'}`}
+          >
+            <span>Interview Questions</span>
+            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-400 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <div class="absolute left-0 top-full pt-2 w-60 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 transform translate-y-1 group-hover:translate-y-0 z-50">
+            <div class="bg-[#071A4A] border border-blue-900/70 rounded-xl shadow-2xl p-2 space-y-1">
+              <a href="/interview-questions/soc" class="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#132645] transition-colors group/item">
+                <div class="p-1.5 rounded-md bg-[#041133] border border-slate-800 shrink-0">
+                  <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-white group-hover/item:text-sky-400 transition-colors">SOC</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Top 5 SOC Analyst Questions, Solutions &amp; Explanations</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
 
         <!-- 7. Contact -->
         <a
@@ -325,6 +350,10 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
       <a href="/products" class="block px-3 py-2 rounded-lg text-amber-300 font-bold hover:text-white hover:bg-[#132645]">Our Products</a>
       <a href="/products" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Training</a>
       <a href="/blog" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Blog</a>
+      <div class="rounded-lg bg-[#041133]/60 border border-slate-800/80 px-3 py-2">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Interview Questions</div>
+        <a href="/interview-questions/soc" class="block mt-1.5 pl-2 py-1 text-slate-200 hover:text-white border-l-2 border-emerald-400/60">SOC (Top 5 Questions)</a>
+      </div>
       <a href="/contact" class="block px-3 py-2 rounded-lg text-slate-200 hover:text-white hover:bg-[#132645]">Contact Us</a>
       <a href="/telemetry" class="block px-3 py-2 rounded-lg text-sky-300 hover:text-white hover:bg-[#132645]">Live Cyber Lab</a>
       <a href="/login" class="block px-3 py-2 rounded-lg text-sky-300 font-bold hover:text-white hover:bg-[#132645]">Student Login / Sign Up</a>
@@ -460,6 +489,7 @@ const isTrainingActive = currentPath.startsWith('/training') || currentPath.star
     { name: "Enterprise Case Studies", href: "/case-studies", tags: "fintech healthtech saas outcomes" },
     { name: "Learning Resources & Toolkits", href: "/resources", tags: "checklists fria templates genai policy glossary" },
     { name: "Blog & Analysis", href: "/blog", tags: "articles dispatches videos" },
+    { name: "SOC Interview Questions (Top 5)", href: "/interview-questions/soc", tags: "soc interview questions answers explanation siem triage l1 l2 analyst" },
     { name: "Create Social Media Post (Studio)", href: "/social-studio", tags: "linkedin facebook instagram twitter x post image generator logo branding" },
     { name: "Contact RKMIDIGILABS", href: "/contact", tags: "book consultation whatsapp email rkmvedant" },
     { name: "Privacy Policy", href: "/privacy-policy", tags: "privacy policy dpdp act data protection gdpr" },
