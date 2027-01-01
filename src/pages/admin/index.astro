@@ -503,20 +503,6 @@ const staticPosts = staticCollection.map(p => ({
               <option value="Unpublished">Unpublished (Drafts)</option>
             </select>
           </div>
-
-          <div class="flex items-center gap-1.5">
-            <span class="text-xs font-mono text-slate-500 font-bold shrink-0">Category:</span>
-            <select 
-              id="category-filter"
-              class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
-            >
-              <option value="All">All Categories</option>
-              <option value="AI Governance">AI Governance</option>
-              <option value="Enterprise GRC">Enterprise GRC</option>
-              <option value="Corporate Training">Corporate Training</option>
-              <option value="Regulatory Alerts">Regulatory Alerts</option>
-            </select>
-          </div>
         </div>
       </div>
 
@@ -1695,27 +1681,23 @@ const staticPosts = staticCollection.map(p => ({
 
   // Filter & Search
   const searchInput = document.getElementById('search-input') as HTMLInputElement;
-  const categoryFilter = document.getElementById('category-filter') as HTMLSelectElement;
   const statusFilter = document.getElementById('status-filter') as HTMLSelectElement;
 
   function applyFilter() {
     const q = (searchInput?.value || '').toLowerCase().trim();
-    const cat = categoryFilter?.value || 'All';
     const st = statusFilter?.value || 'All';
 
     const filtered = allPosts.filter(p => {
       const matchesSearch = !q || p.title.toLowerCase().includes(q) || p.slug.toLowerCase().includes(q) || (p.tags && p.tags.some((t: string) => t.toLowerCase().includes(q)));
-      const matchesCat = cat === 'All' || p.category === cat;
       const isPub = p.published !== false;
       const matchesStatus = st === 'All' || (st === 'Published' && isPub) || (st === 'Unpublished' && !isPub);
-      return matchesSearch && matchesCat && matchesStatus;
+      return matchesSearch && matchesStatus;
     });
 
     renderPosts(filtered);
   }
 
   if (searchInput) searchInput.addEventListener('input', applyFilter);
-  if (categoryFilter) categoryFilter.addEventListener('change', applyFilter);
   if (statusFilter) statusFilter.addEventListener('change', applyFilter);
 
   // --- Social Settings Modal Logic ---
